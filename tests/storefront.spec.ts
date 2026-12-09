@@ -1,0 +1,237 @@
+import { test, expect } from "@playwright/test";
+
+const routes = [
+  "/", "/details", "/checkout", "/payment/success", "/payment/failed",
+  "/download", "/order-recovery", "/sample", "/support", "/about", "/privacy", "/terms", "/refund-policy", "/license",
+];
+
+test.describe("routes", () => {
+  for (const r of routes) {
+    test(`${r} renders with one h1 and no horizontal overflow`, async ({ page }) => {
+      const res = await page.goto(r);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test("unknown route shows custom 404", async ({ page }) => {
+    const res = await page.goto("/does-not-exist");
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: /doesn.t exist/i })).toBeVisible();
+  });
+});
+
+test("every internal link resolves", async ({ page, request }) => {
+  await page.goto("/");
+  const hrefs = await page.$$eval("a[href^='/']", (as) => [...new Set(as.map((a) => (a as HTMLAnchorElement).getAttribute("href")!.split("#")[0] || "/"))]);
+  for (const h of hrefs) {
+    const res = await request.get(h);
+    expect(res.status(), h).toBe(200);
+  }
+});
+
+test("in-page nav anchors exist", async ({ page }) => {
+  await page.goto("/");
+  for (const id of ["overview", "included", "preview", "how-it-works", "pricing", "faq", "sample", "launch-list"]) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+});
+
+test.describe("pre-launch mode", () => {
+  test("banner shown and no purchase CTA", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByText(/not on sale yet/i).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.locator("a[href^='/checkout']")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /get the complete blueprint/i })).toHaveCount(0);
+  });
+
+  test("checkout page refuses sale", async ({ page }) => {
+    await page.goto("/checkout");
+    await expect(page.getByText(/not on sale yet/i).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByRole("button", { name: /pay .* securely/i })).toHaveCount(0);
+  });
+
+  test("payment routes refuse to sell without configuration", async ({ request }) => {
+    const cfg = await (await request.get("/api/checkout/config")).json();
+    expect(cfg).toMatchObject({ mode: "closed", reason: "not_configured" });
+    const start = await request.post("/api/checkout", { data: { region: "in", name: "A", email: "a@example.com", acceptTerms: true } });
+    expect(start.status()).toBe(409);
+    expect((await request.post("/api/webhooks/razorpay", { data: {} })).status()).toBe(503);
+    expect((await request.post("/api/download", { data: { token: "A".repeat(43) } })).status()).toBe(503);
+    expect((await request.get("/api/download/file")).status()).toBe(404);
+  });
+
+  test("structured data has no offers, ratings or reviews", async ({ page }) => {
+    await page.goto("/");
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+    expect(ld["@type"]).toBe("Product");
+    expect(ld.offers).toBeUndefined();
+    expect(ld.aggregateRating).toBeUndefined();
+    expect(ld.review).toBeUndefined();
+  });
+
+  test("no money-back guarantee language", async ({ page }) => {
+    for (const r of ["/", "/refund-policy"]) {
+      await page.goto(r);
+      await expect(page.getByText(/money-back|satisfaction guarantee|guaranteed refund/i)).toHaveCount(0);
+    }
+  });
+});
+
+test.describe("regional pricing", () => {
+  test("switches currency and persists the choice", async ({ page }) => {
+    await page.goto("/#pricing");
+    const card = page.locator("#pricing");
+    await card.getByRole("radio", { name: /india/i }).click();
+    await expect(card.getByText("₹499").first()).toBeVisible();
+    await card.getByRole("radio", { name: /international/i }).click();
+    await expect(card.getByText("$9.99").first()).toBeVisible();
+    await expect(card.getByText(/Gumroad/)).toBeVisible();
+    await page.reload();
+    await expect(page.locator("#pricing").getByRole("radio", { name: /international/i })).toHaveAttribute("aria-checked", "true");
+  });
+
+  test("India time zone suggests INR", async ({ browser }) => {
+    const ctx = await browser.newContext({ timezoneId: "Asia/Kolkata" });
+    const page = await ctx.newPage();
+    await page.goto("/#pricing");
+    await expect(page.locator("#pricing").getByRole("radio", { name: /india/i })).toHaveAttribute("aria-checked", "true");
+    await ctx.close();
+  });
+
+  test("other time zones suggest USD", async ({ browser }) => {
+    const ctx = await browser.newContext({ timezoneId: "Europe/London", locale: "en-GB" });
+    const page = await ctx.newPage();
+    await page.goto("/#pricing");
+    await expect(page.locator("#pricing").getByRole("radio", { name: /international/i })).toHaveAttribute("aria-checked", "true");
+    await ctx.close();
+  });
+});
+
+test("FAQ accordion is keyboard operable", async ({ page }) => {
+  await page.goto("/#faq");
+  const q = page.getByRole("button", { name: "Is coding knowledge required?" });
+  await expect(q).toHaveAttribute("aria-expanded", "false");
+  await q.focus();
+  await page.keyboard.press("Enter");
+  await expect(q).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByText(/written for non-technical business owners/)).toBeVisible();
+});
+
+test("automation audit updates its result", async ({ page }) => {
+  await page.goto("/#audit");
+  const result = page.locator("aside[aria-labelledby='audit-result']");
+  await expect(result.getByText("Responding to customer enquiries")).toBeVisible();
+  await page.getByLabel("Nature of the work: Responding to customer enquiries").selectOption("personal");
+  await expect(result.getByText("Responding to customer enquiries")).toHaveCount(0);
+  await expect(result.getByText(/doesn.t estimate time or money/)).toBeVisible();
+});
+
+test("closed launch list shows a status, not a form (no fake success)", async ({ page, request }) => {
+  await page.goto("/#pricing");
+  const box = page.locator("#launch-list");
+  await expect(box.getByRole("status")).toContainText(/opens soon/i);
+  await expect(box.locator("input[type=email]")).toHaveCount(0);
+  const res = await request.post("/api/interest", { data: { email: "test@example.com" } });
+  expect(res.status()).toBe(503);
+});
+
+test("pre-launch CTA points to planned pricing while sign-up is closed", async ({ page }) => {
+  await page.goto("/");
+  const cta = page.locator("#overview").getByRole("link", { name: /see planned pricing/i });
+  await expect(cta).toHaveAttribute("href", "/#pricing");
+  await expect(page.getByRole("link", { name: /join the launch list/i })).toHaveCount(0);
+});
+
+test("compact placeholders: chapters, previews and sample", async ({ page }) => {
+  await page.goto("/");
+  // 14 numbered chips, no 14 repeated "to be confirmed" rows
+  await expect(page.locator("#chapters ol[aria-label='Chapters'] li")).toHaveCount(14);
+  await expect(page.getByText(/title to be confirmed/i)).toHaveCount(0);
+  // one preview panel, not six empty tabs
+  await expect(page.locator("#preview [role=tab]")).toHaveCount(0);
+  await expect(page.locator("#preview").getByText(/previews are in final review/i)).toBeVisible();
+  // "coming soon" phrasing is not repeated across the page
+  expect(await page.getByText(/coming soon/i).count()).toBeLessThanOrEqual(1);
+  await page.goto("/sample");
+  await expect(page.getByText(/sample pdf in final review/i)).toBeVisible();
+});
+
+test("owner-confirmed counts are shown without planned labels", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/planned specification/i)).toHaveCount(0);
+  expect(await page.locator("#included").getByText(/planned/i).count()).toBe(0);
+  for (const t of ["Chapters", "AI prompts", "Automation workflows", "Agent configurations"]) {
+    await expect(page.getByLabel("Product contents at a glance").getByText(t, { exact: true })).toBeVisible();
+  }
+  await expect(page.locator("#pricing").getByText("87-page premium eBook (14 chapters)")).toBeVisible();
+  await expect(page.locator("#pricing").getByText("9 bonus resources")).toBeVisible();
+  await page.goto("/details");
+  await expect(page.getByText("Automate Your Business. Build Your AI Workforce. Work Smarter.")).toBeVisible();
+  await expect(page.getByText("Edition 1.0")).toBeVisible();
+});
+
+test("support form is replaced by a status while no database is configured", async ({ page }) => {
+  await page.goto("/support");
+  await expect(page.getByText(/contact form isn.t connected yet/i)).toBeVisible();
+  await expect(page.locator("textarea")).toHaveCount(0);
+});
+
+test("legal pages are marked as drafts", async ({ page }) => {
+  for (const r of ["/privacy", "/terms", "/refund-policy", "/license"]) {
+    await page.goto(r);
+    await expect(page.getByText(/draft, not yet approved/i)).toBeVisible();
+  }
+});
+
+test("admin is closed when no credentials are configured", async ({ request }) => {
+  const res = await request.get("/admin");
+  expect(res.status()).toBe(404);
+});
+
+test.describe("SEO", () => {
+  test("title, description and canonical", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle("The AI Business Automation Blueprint | ProdX Digital");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /practical AI business automation/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https?:\/\/[^/]+\/?$/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+  });
+
+  test("non-production builds are not indexable", async ({ request, page }) => {
+    const res = await request.get("/");
+    expect(res.headers()["x-robots-tag"]).toContain("noindex");
+    await page.goto("/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toMatch(/Disallow: \//);
+  });
+});
+
+test("mobile menu opens, closes with Escape", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "mobile only");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.locator("#mobile-menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#mobile-menu")).toHaveCount(0);
+});
+
+test.describe("single-product site", () => {
+  test("old catalogue URLs redirect permanently", async ({ request }) => {
+    const a = await request.get("/products", { maxRedirects: 0 });
+    expect(a.status()).toBe(308);
+    expect(a.headers()["location"]).toMatch(/\/$/);
+    const b = await request.get("/products/ai-business-automation-blueprint", { maxRedirects: 0 });
+    expect(b.status()).toBe(308);
+    expect(b.headers()["location"]).toMatch(/\/details$/);
+  });
+
+  test("no links to a product catalogue", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("a[href^='/products']")).toHaveCount(0);
+    await expect(page.getByText(/all products/i)).toHaveCount(0);
+  });
+});
