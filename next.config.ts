@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     ];
   },
   cacheComponents: true,
+  // 90 keeps small text in interior page previews readable.
+  images: { qualities: [75, 90] },
   partialPrefetching: true,
   turbopack: {
     rules: {

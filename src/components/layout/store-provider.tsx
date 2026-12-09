@@ -1,11 +1,21 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { regions, formatPrice, isRegionKey, type RegionKey, type RegionPricing } from "@/config/pricing";
 import type { LaunchMode } from "@/lib/launch-types";
 
+/**
+ * India checkout state, read from /api/checkout/config (server-side
+ * checkoutAvailability() is the only authority). "loading" until it answers;
+ * any error is treated as closed.
+ */
+export type CheckoutState = "loading" | "test" | "live" | "closed";
+
 interface StoreState {
   mode: LaunchMode;
+  checkout: CheckoutState;
+  /** India price, the only region with checkout for the initial launch. */
+  indiaPrice: string;
   /** Whether launch-list sign-up is connected and switched on. */
   launchListOpen: boolean;
   region: RegionKey;
@@ -56,10 +66,20 @@ export function StoreProvider({ mode, launchListOpen, children }: { mode: Launch
     listeners.forEach((l) => l());
   }, []);
 
+  const [checkout, setCheckout] = useState<CheckoutState>("loading");
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/checkout/config", { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<{ mode?: string }>) : { mode: "closed" }))
+      .then((c) => alive && setCheckout(c.mode === "test" || c.mode === "live" ? c.mode : "closed"))
+      .catch(() => alive && setCheckout("closed"));
+    return () => { alive = false; };
+  }, []);
+
   const value = useMemo<StoreState>(() => {
     const pricing = regions[region];
-    return { mode, launchListOpen, region, pricing, price: formatPrice(pricing), suggested, setRegion };
-  }, [mode, launchListOpen, region, suggested, setRegion]);
+    return { mode, checkout, indiaPrice: formatPrice(regions.in), launchListOpen, region, pricing, price: formatPrice(pricing), suggested, setRegion };
+  }, [mode, checkout, launchListOpen, region, suggested, setRegion]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

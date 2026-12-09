@@ -9,6 +9,20 @@
  * `visibleCount`). In pre-launch mode they are shown, labelled as planned.
  */
 
+import importedAssets from "./assets.json";
+
+/** Shape of src/config/assets.json, written by scripts/import-assets.mjs from the owner's files. */
+interface ImportedImage { src: string; width: number; height: number; alt: string }
+interface ImportedAssets {
+  cover: ImportedImage | null;
+  mockup: ImportedImage | null;
+  sample: { file: string; pages: number } | null;
+  previews: (ImportedImage & { tab: string })[];
+  chapters: { number: number; title: string; description?: string | null }[];
+  bonuses: { title: string; description: string | null }[];
+}
+const assets = importedAssets as unknown as ImportedAssets;
+
 export type ResourceKey =
   | "ebook"
   | "prompts"
@@ -123,20 +137,20 @@ export const product = {
    * public/samples/ai-business-automation-blueprint-sample.pdf.
    */
   sample: {
-    file: null as string | null, // "/samples/ai-business-automation-blueprint-sample.pdf"
-    pages: 7 as number | null,
+    file: (assets.sample?.file ?? null) as string | null,
+    pages: (assets.sample?.pages ?? 7) as number | null,
   },
 
   /**
    * Approved cover art (path under /public, portrait ~2:3, e.g. "/product/cover.webp").
    * Leave null to keep the typographic placeholder cover in the bundle mockup.
    */
-  coverImage: null as string | null,
+  coverImage: (assets.cover?.src ?? null) as string | null,
   /**
    * Approved full bundle render. When set, it replaces the CSS mockup entirely
    * and the "illustrative" caption is removed.
    */
-  bundleImage: null as { src: string; width: number; height: number; alt: string } | null,
+  bundleImage: (assets.mockup ?? assets.cover ?? null) as { src: string; width: number; height: number; alt: string } | null,
 } as const;
 
 export const resources: Resource[] = [
@@ -189,7 +203,9 @@ export const resources: Resource[] = [
     key: "bonuses",
     title: "Bonus resources",
     description:
-      "Nine bonus resources that support implementation, including the six Excel workbooks above. Full list published with the approved manifest.",
+      assets.bonuses.length > 0
+        ? "Nine bonus resources that support implementation, including the six Excel workbooks above. Each one is listed below."
+        : "Nine bonus resources that support implementation, including the six Excel workbooks above. Full list published with the approved manifest.",
     benefit: "Extra tools to put the method into practice.",
     count: product.counts.bonuses,
     previewTab: "implementation",
@@ -202,17 +218,26 @@ export const resources: Resource[] = [
  */
 export const chapters: Chapter[] = Array.from({ length: product.counts.chapters.value }, (_, i) => ({
   number: i + 1,
-  title: null,
-  description: null,
+  title: assets.chapters.find((c) => c.number === i + 1)?.title ?? null,
+  description: assets.chapters.find((c) => c.number === i + 1)?.description ?? null,
   outcomes: [],
   relatedResources: [],
 }));
 
-export const previewTabs: PreviewTab[] = [
-  { key: "ebook", label: "eBook pages", assets: [] },
-  { key: "workbooks", label: "Excel workbooks", assets: [] },
-  { key: "prompts", label: "AI prompts", assets: [] },
-  { key: "workflows", label: "Automation workflows", assets: [] },
-  { key: "agents", label: "Agent configurations", assets: [] },
-  { key: "implementation", label: "Implementation resources", assets: [] },
-];
+const previewsFor = (tab: PreviewTabKey): PreviewAsset[] =>
+  assets.previews.filter((p) => p.tab === tab).map(({ src, alt, width, height }) => ({ src, alt, width, height }));
+
+/** Tabs without approved assets are hidden once any real preview exists (no empty tabs). */
+export const previewTabs: PreviewTab[] = (
+  [
+    { key: "ebook", label: "eBook pages", assets: previewsFor("ebook") },
+    { key: "workflows", label: "Workflow maps", assets: previewsFor("workflows") },
+    { key: "workbooks", label: "Excel workbooks", assets: previewsFor("workbooks") },
+    { key: "prompts", label: "AI prompts", assets: previewsFor("prompts") },
+    { key: "agents", label: "Agent configurations", assets: previewsFor("agents") },
+    { key: "implementation", label: "Implementation resources", assets: previewsFor("implementation") },
+  ] satisfies PreviewTab[]
+).filter((t, _, all) => t.assets.length > 0 || all.every((x) => x.assets.length === 0));
+
+/** The nine bonus resources, from the approved manifest. Empty until imported. */
+export const bonusItems: { title: string; description: string | null }[] = assets.bonuses;

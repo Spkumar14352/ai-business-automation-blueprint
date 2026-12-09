@@ -4,7 +4,7 @@ import { Check, Info } from "lucide-react";
 import { useStore } from "@/components/layout/store-provider";
 import { RegionSelect } from "@/components/layout/region-select";
 import { product, resources } from "@/config/product";
-import { PrimaryCta } from "./cta";
+import { PrimaryCta, useCheckoutCta } from "./cta";
 import { InterestForm } from "./interest-form";
 
 const notes = [
@@ -15,7 +15,8 @@ const notes = [
 ];
 
 export function Pricing({ counts }: { counts: Record<string, number | null> }) {
-  const { mode, price, pricing, suggested, launchListOpen } = useStore();
+  const { price, pricing, region, suggested, launchListOpen } = useStore();
+  const cta = useCheckoutCta();
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section">
       <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
@@ -38,7 +39,7 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
             <p className="pb-2 font-mono text-xs uppercase tracking-[0.1em] text-muted">{pricing.currency}<br />one-time</p>
           </div>
           <p className="mt-3 text-sm text-faint">
-            {mode === "live" ? `Secure checkout via ${pricing.providerLabel}.` : `Planned launch price. Checkout will be via ${pricing.providerLabel}.`}
+            {region === "in" && cta.open ? `Secure checkout via ${pricing.providerLabel}${cta.state === "test" ? " (test mode)" : ""}.` : region === "intl" ? "International checkout via Gumroad (USD) is not open yet." : `Planned launch price. Checkout will be via ${pricing.providerLabel}.`}
           </p>
 
           <ul className="mt-6 grid gap-2 border-t border-line pt-5 text-sm sm:grid-cols-2 md:mt-8 md:gap-2.5 md:pt-6">
@@ -55,8 +56,11 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
           {resources.some((r) => r.count && !r.count.approved) && <p className="mt-3 font-mono text-[0.66rem] uppercase tracking-[0.1em] text-faint">Quantities are planned and confirmed at launch</p>}
 
           <div className="mt-6 border-t border-line pt-6 md:mt-8 md:pt-8" id="launch-list">
-            {mode === "live" ? (
-              <PrimaryCta showPrice />
+            {cta.open ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <PrimaryCta note />
+                {region === "intl" && <p className="basis-full text-xs text-faint">Checkout is in Indian rupees (Razorpay). USD checkout opens later.</p>}
+              </div>
             ) : (
               <>
                 <p className="mb-1 font-semibold">Not on sale yet</p>

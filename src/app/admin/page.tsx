@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { OrdersPanel } from "./orders-panel";
+import { DiagnosticsPanel } from "./diagnostics-panel";
 import { CircleCheck, CircleDashed } from "lucide-react";
 import { getLaunchMode, readinessChecks } from "@/lib/launch";
 import { product } from "@/config/product";
@@ -44,6 +45,7 @@ export default function AdminPage() {
           <p className="mt-2 text-muted">{Object.entries(policies.approved).map(([k, v]) => `${k}: ${v ? "yes" : "no"}`).join(" · ")}</p>
         </section>
       </div>
+      <Suspense fallback={<p className="mt-8 text-sm text-faint">Checking configuration…</p>}><DiagnosticsPanel /></Suspense>
       <Suspense fallback={<p className="mt-8 text-sm text-faint">Loading orders…</p>}><OrdersPanel /></Suspense>
     </div>
   );

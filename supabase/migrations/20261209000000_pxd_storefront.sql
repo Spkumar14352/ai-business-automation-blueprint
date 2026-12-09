@@ -1,12 +1,12 @@
 -- ProdX Digital storefront: orders, payment events, delivery and contact tables.
 --
 -- NOT APPLIED to any hosted project. Apply it to a NEW Supabase project for this
--- storefront (recommended), not to the older shared ProdXStore project.
+-- site (recommended), not to the older shared ProdXStore project.
 -- Every object uses the pxd_ prefix and touches nothing existing.
 --
 -- Security model: RLS on, no anon/authenticated policies. Only the server
 -- (service role, from Next.js route handlers) reads or writes these tables.
--- Verified locally against PostgreSQL 16 (see docs/reports/phase-2/sql.txt).
+-- Verified against PostgreSQL 16 with tests/sql/verify-migration.sql.
 
 create extension if not exists pgcrypto;
 

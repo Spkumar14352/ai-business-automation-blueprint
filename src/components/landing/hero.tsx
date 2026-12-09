@@ -31,7 +31,7 @@ export function Hero() {
             <span className="hidden sm:inline">{product.summary}</span>
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-3">
-            <PrimaryCta />
+            <PrimaryCta note />
             <ButtonLink href="/#sample" variant="secondary" size="lg" className="max-sm:h-12 max-sm:px-4">
               <span className="sm:hidden">Free sample</span><span className="hidden sm:inline">Explore a free sample</span>
             </ButtonLink>

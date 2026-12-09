@@ -99,3 +99,19 @@ export function verifyWebhookSignature(rawBody: string, signature: string | null
   if (!webhookSecret || !signature) return false;
   return safeEqualHex(hmacHex(webhookSecret, rawBody), signature);
 }
+
+/**
+ * Admin diagnostics: confirms the configured keys authenticate, with a
+ * read-only request (GET /v1/orders?count=1). Never returns key material.
+ */
+export async function pingRazorpay(): Promise<{ ok: boolean; detail: string }> {
+  const k = razorpayKeys();
+  if (!k.keyId || !k.keySecret) return { ok: false, detail: "keys not set" };
+  try {
+    await call<unknown>("GET", "/orders?count=1");
+    return { ok: true, detail: `authenticated (${k.testMode ? "test" : "live"} keys)` };
+  } catch (e) {
+    const m = (e as Error).message;
+    return { ok: false, detail: m.endsWith("_401") ? "keys rejected by Razorpay (401)" : "Razorpay API unreachable or error" };
+  }
+}

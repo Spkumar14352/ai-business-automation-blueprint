@@ -1,5 +1,5 @@
 // Local stand-in for the Razorpay REST API used by payment tests.
-// Implements only POST /v1/orders and GET /v1/payments/:id, with Basic auth
+// Implements only POST /v1/orders, GET /v1/orders (key check) and GET /v1/payments/:id, with Basic auth
 // checked against the test key. Tests register payments via POST /__payments.
 import { createServer } from "node:http";
 
@@ -28,6 +28,7 @@ createServer(async (req, res) => {
     orders.set(order.id, order);
     return send(res, 200, order);
   }
+  if (url.pathname === "/v1/orders" && req.method === "GET") return send(res, 200, { entity: "collection", count: Math.min(orders.size, 1), items: [...orders.values()].slice(-1) });
   const m = url.pathname.match(/^\/v1\/payments\/(pay_[A-Za-z0-9]+)$/);
   if (m && req.method === "GET") {
     const p = payments.get(m[1]);

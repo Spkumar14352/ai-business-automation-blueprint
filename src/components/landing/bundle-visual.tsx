@@ -10,8 +10,8 @@ export function BundleVisual() {
   const real = product.bundleImage;
   if (real) {
     return (
-      <figure className="relative mx-auto w-full max-w-[560px]">
-        <Image src={real.src} alt={real.alt} width={real.width} height={real.height} priority className="h-auto w-full" />
+      <figure className="relative mx-auto w-full max-w-[640px]">
+        <Image src={real.src} alt={real.alt} width={real.width} height={real.height} priority sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
       </figure>
     );
   }

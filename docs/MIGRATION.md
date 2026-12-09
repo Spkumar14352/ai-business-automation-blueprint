@@ -72,3 +72,7 @@ No domain was added, no DNS changed and nothing was purchased during this migrat
 | Storefront Playwright (desktop + Pixel 7) | 95 passed, 19 skipped by design | `playwright.txt` |
 | Payment and delivery Playwright (Razorpay API mock) | 29 passed | `payments.txt` |
 | No paid files public or in git | pass | `check-private.txt` |
+
+## 6. Follow-up: checkout buttons, diagnostics, asset pipeline
+
+See `docs/OWNER-SETUP.md` (remaining owner steps) and `docs/reports/fix/README.md` (verification).

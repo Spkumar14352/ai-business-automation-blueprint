@@ -27,8 +27,9 @@ export const testEnv = {
   EMAIL_OUTBOX_FILE: `${data}/outbox.jsonl`,
   NEXT_PUBLIC_SITE_URL: `http://localhost:${port}`,
   RATE_LIMIT_DISABLED: "yes",
-  ADMIN_USER: "",
-  ADMIN_PASSWORD: "",
+  // Fake local-only admin login so the diagnostics panel can be tested.
+  ADMIN_USER: "owner",
+  ADMIN_PASSWORD: "local-test-admin-password",
 };
 
 export default defineConfig({
