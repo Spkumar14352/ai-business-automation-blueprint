@@ -41,8 +41,9 @@ export function isSupportFormOpen(): boolean {
  * Live purchase availability depends on these checks AND on release.salesEnabled /
  * release.published (both false in code), AND, at request time, on
  * checkoutAvailability() in src/lib/payments/availability.ts, which refuses
- * live keys anywhere but a live production deployment. India (Razorpay) and
- * International (Gumroad) are checked separately.
+ * live keys anywhere but a live production deployment. These checks cover the
+ * India (Razorpay) launch only; International (Gumroad) stays disabled and is
+ * reported separately in /admin (internationalCheckout), so it never blocks India.
  */
 export function readinessChecks(): ReadinessCheck[] {
   const env = process.env;
@@ -63,7 +64,6 @@ export function readinessChecks(): ReadinessCheck[] {
       label: "Razorpay keys and webhook secret configured",
       ok: Boolean(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET && env.RAZORPAY_WEBHOOK_SECRET),
     },
-    { id: "gumroad", label: "Gumroad checkout URL configured", ok: Boolean(env.GUMROAD_PRODUCT_URL) },
     {
       id: "supabase",
       label: "Supabase service connection configured",
@@ -98,4 +98,16 @@ export function isIndexable(): boolean {
 
 export function siteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+}
+
+/**
+ * International (USD, Gumroad) checkout. Disabled for the initial India launch:
+ * it opens only when a Gumroad URL is set AND INTL_SALES_ENABLED=yes AND the
+ * site is live. It is independent of India checkout.
+ */
+export function internationalCheckout(): { open: boolean; reason: string } {
+  if (!process.env.GUMROAD_PRODUCT_URL) return { open: false, reason: "GUMROAD_PRODUCT_URL not set" };
+  if (process.env.INTL_SALES_ENABLED !== "yes") return { open: false, reason: "INTL_SALES_ENABLED is not yes" };
+  if (!isLive()) return { open: false, reason: "site is not live" };
+  return { open: true, reason: "open" };
 }

@@ -7,6 +7,7 @@ import { Logo } from "./logo";
 import { RegionSelect } from "./region-select";
 import { useStore } from "./store-provider";
 import { buttonClass } from "@/components/ui/button";
+import { useCheckoutCta } from "@/components/landing/cta";
 
 export const navLinks = [
   { href: "/#overview", label: "Overview" },
@@ -18,7 +19,8 @@ export const navLinks = [
 ];
 
 export function Header() {
-  const { mode, price, launchListOpen } = useStore();
+  const { mode, price } = useStore();
+  const checkoutCta = useCheckoutCta();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -38,8 +40,8 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const cta = mode === "live" ? "Get the Blueprint" : launchListOpen ? "Join the launch list" : "See pricing";
-  const ctaHref = mode === "prelaunch" && launchListOpen ? "/#launch-list" : "/#pricing";
+  const cta = checkoutCta.open ? checkoutCta.label : checkoutCta.short === "Launch list" ? "Join the launch list" : checkoutCta.short;
+  const ctaHref = checkoutCta.href;
 
   return (
     <header className={`sticky top-0 z-40 transition-colors ${scrolled || open ? "border-b border-line bg-ink/90 backdrop-blur-md" : "border-b border-transparent"}`}>
@@ -60,7 +62,7 @@ export function Header() {
           <Link href={ctaHref} className={buttonClass("primary", "sm")}>{cta}</Link>
         </div>
         <div className="flex items-center gap-2 lg:hidden">
-          <Link href="/#pricing" className="inline-flex h-10 items-center rounded-[4px] border border-lime/50 px-3 font-mono text-xs text-lime" aria-label={`Pricing: ${price}${mode === "prelaunch" ? ", planned" : ""}`}>
+          <Link href="/#pricing" className="inline-flex h-10 items-center rounded-[4px] border border-lime/50 px-3 font-mono text-xs text-lime" aria-label={`Pricing: ${price}${mode === "prelaunch" && !checkoutCta.open ? ", planned" : ""}`}>
             {price}
           </Link>
         <button

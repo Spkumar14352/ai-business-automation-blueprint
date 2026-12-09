@@ -1,0 +1,48 @@
+
+> ai-business-automation-blueprint@0.1.0 test:payments
+> playwright test -c playwright.payments.config.ts --reporter=line
+
+
+Running 35 tests using 1 worker
+
+[1/35] [desktop] › tests/payments/payments.spec.ts:17:7 › checkout configuration › reports Razorpay TEST mode and the server price
+[2/35] [desktop] › tests/payments/payments.spec.ts:26:7 › checkout configuration › checkout page shows the test-mode banner and terms checkbox @mobile
+[3/35] [desktop] › tests/payments/payments.spec.ts:35:7 › checkout configuration › price is server-controlled: a client amount is ignored
+[4/35] [desktop] › tests/payments/payments.spec.ts:47:7 › checkout configuration › terms acceptance and a valid email are required
+[5/35] [desktop] › tests/payments/payments.spec.ts:57:7 › landing page purchase buttons (Razorpay TEST mode) › header, hero, pricing and final CTA all offer test checkout to /checkout?region=in
+[6/35] [desktop] › tests/payments/payments.spec.ts:77:7 › landing page purchase buttons (Razorpay TEST mode) › mobile hero and sticky bar offer test checkout @mobile
+[7/35] [desktop] › tests/payments/payments.spec.ts:91:7 › landing page purchase buttons (Razorpay TEST mode) › a buyer can complete a test purchase starting from the landing page
+[8/35] [desktop] › tests/payments/payments.spec.ts:111:7 › admin diagnostics › requires the admin login
+[9/35] [desktop] › tests/payments/payments.spec.ts:115:7 › admin diagnostics › shows checkout mode and readiness without any secret values
+[10/35] [desktop] › tests/payments/payments.spec.ts:141:7 › successful payment and delivery › browser checkout → verified payment → confirmation → emails → ZIP download
+[11/35] [desktop] › tests/payments/payments.spec.ts:174:7 › successful payment and delivery › a second checkout for the same email is refused (no double charge)
+[12/35] [desktop] › tests/payments/payments.spec.ts:180:7 › successful payment and delivery › duplicate webhook delivery is processed once
+[13/35] [desktop] › tests/payments/payments.spec.ts:194:7 › successful payment and delivery › a second captured payment on a paid order is flagged, not re-delivered
+[WebServer] [orders] duplicate payment pay_DUP1796809881087 on PXD-D969A8175C: refund it in the Razorpay dashboard
+
+[14/35] [desktop] › tests/payments/payments.spec.ts:206:7 › duplicate payment protection › repeated checkout clicks reuse one unpaid Razorpay order
+[15/35] [desktop] › tests/payments/payments.spec.ts:216:7 › duplicate payment protection › two separate orders paid by the same buyer: the second is flagged duplicate and not delivered
+[WebServer] [orders] PXD-73CDD7B324 is a duplicate purchase (pay_P21796809881175): refund it in the Razorpay dashboard
+
+[16/35] [desktop] › tests/payments/payments.spec.ts:238:7 › failed and cancelled payments › failed payment → failed page, order failed, nothing delivered
+[17/35] [desktop] › tests/payments/payments.spec.ts:250:7 › failed and cancelled payments › closing the payment window → cancelled page and order
+[18/35] [desktop] › tests/payments/payments.spec.ts:260:7 › failed and cancelled payments › a cancelled order still completes if Razorpay later captures it
+[19/35] [desktop] › tests/payments/payments.spec.ts:270:7 › failed and cancelled payments › payment.failed webhook marks an unpaid order failed
+[20/35] [desktop] › tests/payments/payments.spec.ts:279:7 › payment verification › a forged checkout signature is rejected and nothing is delivered
+[21/35] [desktop] › tests/payments/payments.spec.ts:291:7 › payment verification › a valid signature for an authorized (not captured) payment does not deliver
+[22/35] [desktop] › tests/payments/payments.spec.ts:306:7 › payment verification › a payment from another order can't be replayed against this one
+[23/35] [desktop] › tests/payments/payments.spec.ts:316:7 › payment verification › webhooks with a bad signature are rejected
+[24/35] [desktop] › tests/payments/payments.spec.ts:322:7 › payment verification › an amount mismatch is never fulfilled
+[25/35] [desktop] › tests/payments/payments.spec.ts:331:7 › payment verification › order status needs the checkout token; a URL alone proves nothing
+[26/35] [desktop] › tests/payments/payments.spec.ts:350:7 › download access › unauthorized downloads are refused
+[27/35] [desktop] › tests/payments/payments.spec.ts:362:7 › download access › a signed file URL expires
+[28/35] [desktop] › tests/payments/payments.spec.ts:372:7 › download access › expired download access is refused with recovery guidance
+[29/35] [desktop] › tests/payments/payments.spec.ts:383:7 › download access › order recovery issues a fresh link and retires the old one
+[30/35] [desktop] › tests/payments/payments.spec.ts:398:7 › download access › the download limit is enforced
+[31/35] [desktop] › tests/payments/payments.spec.ts:410:7 › refunds › a full refund revokes download access and notifies the buyer
+[32/35] [desktop] › tests/payments/payments.spec.ts:441:7 › refunds › a partial refund keeps access
+[33/35] [desktop] › tests/payments/payments.spec.ts:456:5 › the paid ZIP is not in /public or tracked by git
+[34/35] [mobile] › tests/payments/payments.spec.ts:26:7 › checkout configuration › checkout page shows the test-mode banner and terms checkbox @mobile
+[35/35] [mobile] › tests/payments/payments.spec.ts:77:7 › landing page purchase buttons (Razorpay TEST mode) › mobile hero and sticky bar offer test checkout @mobile
+  1 skipped
+  34 passed (16.6s)

@@ -84,7 +84,7 @@ export function PreviewStudio() {
               {active.assets.map((a, i) => (
                 <li key={a.src}>
                   <button type="button" onClick={() => setLightbox(i)} className="group relative block w-full overflow-hidden rounded-card border border-line bg-card" aria-label={`Open preview: ${a.alt}`}>
-                    <Image src={a.src} alt={a.alt} width={a.width} height={a.height} className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]" />
+                    <Image src={a.src} alt={a.alt} width={a.width} height={a.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]" />
                     <span className="absolute right-3 top-3 grid size-8 place-items-center rounded-[3px] bg-ink/80"><Expand aria-hidden className="size-4" /></span>
                   </button>
                 </li>
@@ -154,7 +154,7 @@ function Lightbox({ assets, index, onIndex, onClose }: { assets: typeof previewT
       </div>
       <div className="relative flex-1 overflow-auto">
         <div className="flex min-h-full items-center justify-center p-6">
-          <Image src={a.src} alt={a.alt} width={a.width} height={a.height} style={{ transform: `scale(${zoom})` }} className="max-h-[80vh] w-auto origin-center transition-transform" />
+          <Image key={a.src} src={a.src} alt={a.alt} width={a.width} height={a.height} loading="eager" sizes="100vw" quality={90} style={{ transform: `scale(${zoom})` }} className="h-auto max-h-[80vh] w-auto max-w-full origin-center object-contain transition-transform" />
         </div>
       </div>
       {assets.length > 1 && (

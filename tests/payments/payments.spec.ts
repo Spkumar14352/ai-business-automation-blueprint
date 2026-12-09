@@ -51,6 +51,90 @@ test.describe("checkout configuration", () => {
   });
 });
 
+test.describe("landing page purchase buttons (Razorpay TEST mode)", () => {
+  const LABEL = /Test Checkout — ₹499/;
+
+  test("header, hero, pricing and final CTA all offer test checkout to /checkout?region=in", async ({ page }) => {
+    await page.goto("/");
+    const header = page.locator("header").getByRole("link", { name: LABEL });
+    await expect(header).toBeVisible();
+    await expect(header).toHaveAttribute("href", "/checkout?region=in");
+    const hero = page.locator("#overview").getByRole("link", { name: LABEL });
+    await expect(hero).toBeVisible();
+    await expect(hero).toHaveAttribute("href", "/checkout?region=in");
+    await expect(page.locator("#overview").getByText(/no real money will be charged/i)).toBeVisible();
+    const pricing = page.locator("#pricing").getByRole("link", { name: LABEL });
+    await pricing.scrollIntoViewIfNeeded();
+    await expect(pricing).toBeVisible();
+    await expect(page.locator("#pricing").getByText(/no real money will be charged/i)).toBeVisible();
+    const final = page.locator("section[aria-labelledby='final-title']");
+    await expect(final.getByRole("link", { name: LABEL })).toHaveAttribute("href", "/checkout?region=in");
+    await expect(final.getByText(/no real money will be charged/i)).toBeVisible();
+    await expect(page.getByRole("link", { name: /buy now/i })).toHaveCount(0);
+    await page.screenshot({ path: "test-results/evidence/landing-test-checkout-desktop.png" });
+  });
+
+  test("mobile hero and sticky bar offer test checkout @mobile", async ({ page }) => {
+    test.skip(!test.info().project.name.startsWith("mobile"), "sticky bar is mobile-only");
+    await page.goto("/");
+    const hero = page.locator("#overview").getByRole("link", { name: LABEL });
+    await expect(hero).toBeVisible();
+    await page.screenshot({ path: "test-results/evidence/landing-test-checkout-mobile.png" });
+    await page.locator("#faq").scrollIntoViewIfNeeded();
+    const bar = page.locator("div.fixed.bottom-0");
+    await expect(bar.getByRole("link", { name: LABEL })).toBeVisible();
+    await expect(bar.getByText(/no real charge/i)).toBeVisible();
+    await page.waitForTimeout(400); // let the slide-in transition finish for the evidence screenshot
+    await page.screenshot({ path: "test-results/evidence/sticky-test-checkout-mobile.png" });
+  });
+
+  test("a buyer can complete a test purchase starting from the landing page", async ({ page, request }) => {
+    const email = uniqueEmail("landing");
+    await fakeRazorpay(page, "success", request);
+    await page.goto("/");
+    await page.locator("#overview").getByRole("link", { name: LABEL }).click();
+    await expect(page).toHaveURL(/\/checkout\?region=in$/);
+    await expect(page.getByTestId("test-mode-banner")).toBeVisible();
+    await page.getByLabel("Full name").fill("Landing Buyer");
+    await page.getByLabel("Email for delivery").fill(email);
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: /pay .* securely/i }).click();
+    await expect(page).toHaveURL(/\/payment\/success\?order=/);
+    const order = readStore().orders.find((o) => o.buyer_email === email)!;
+    expect(order).toMatchObject({ status: "paid", amount_minor: PRICE, currency: "INR", test_mode: true });
+  });
+});
+
+test.describe("admin diagnostics", () => {
+  const auth = { Authorization: `Basic ${Buffer.from(`${testEnv.ADMIN_USER}:${testEnv.ADMIN_PASSWORD}`).toString("base64")}` };
+
+  test("requires the admin login", async ({ request }) => {
+    expect((await request.get("/admin")).status()).toBe(401);
+  });
+
+  test("shows checkout mode and readiness without any secret values", async ({ page, request }) => {
+    const res = await request.get("/admin", { headers: auth });
+    expect(res.status()).toBe(200);
+    const html = await res.text();
+    for (const secret of [testEnv.RAZORPAY_KEY_SECRET, testEnv.RAZORPAY_WEBHOOK_SECRET, testEnv.DOWNLOAD_TOKEN_SECRET, testEnv.RAZORPAY_KEY_ID, testEnv.ADMIN_PASSWORD]) {
+      expect(html).not.toContain(secret);
+    }
+    await page.setExtraHTTPHeaders(auth);
+    await page.goto("/admin");
+    const d = page.getByTestId("diagnostics");
+    await expect(d.getByText("Test checkout open (Razorpay TEST, no real money)")).toBeVisible();
+    for (const g of ["Payment gateway (Razorpay)", "Database (Supabase)", "Private product storage", "Transactional email", "Site and admin"]) {
+      await expect(d.getByRole("heading", { name: g })).toBeVisible();
+    }
+    await expect(d.getByText("authenticated (test keys)")).toBeVisible();
+    await expect(d.getByText("found", { exact: true })).toBeVisible();
+    await expect(d.getByText(/Live release blockers/)).toBeVisible();
+    await expect(d.getByText(/release.salesEnabled is false/)).toBeVisible();
+    await expect(d.getByText("Gumroad", { exact: false }).first()).toBeVisible();
+    await page.screenshot({ path: "test-results/evidence/admin-diagnostics-desktop.png", fullPage: true });
+  });
+});
+
 test.describe("successful payment and delivery", () => {
   const email = uniqueEmail("success");
 

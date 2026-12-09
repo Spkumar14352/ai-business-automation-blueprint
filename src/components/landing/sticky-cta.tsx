@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { useStore } from "@/components/layout/store-provider";
-import { PrimaryCta } from "./cta";
+import { PrimaryCta, useCheckoutCta } from "./cta";
 
 /**
  * Mobile-only bottom bar. Appears after the hero and hides near pricing and
  * the footer so it never covers the form or links it duplicates.
  */
 export function StickyCta() {
-  const { price, mode } = useStore();
+  const { indiaPrice } = useStore();
+  const cta = useCheckoutCta();
   const [show, setShow] = useState(false);
   useEffect(() => {
     const pricing = document.getElementById("pricing");
@@ -28,7 +29,7 @@ export function StickyCta() {
   return (
     <div aria-hidden={!show} className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 backdrop-blur-md transition-transform duration-200 md:hidden ${show ? "translate-y-0" : "pointer-events-none invisible translate-y-full"}`} style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <div className="container-x flex items-center justify-between gap-3 py-3">
-        <p className="text-sm leading-tight"><span className="block font-semibold">{price}</span><span className="text-xs text-faint">{mode === "live" ? "One-time" : "Not on sale yet"}</span></p>
+        <p className="text-sm leading-tight"><span className="block font-semibold">{indiaPrice}</span><span className={`text-xs ${cta.state === "test" ? "text-warning" : "text-faint"}`}>{cta.state === "test" ? "Test mode · no real charge" : cta.state === "live" ? "One-time" : "Not on sale yet"}</span></p>
         <div className={show ? "" : "invisible"}><PrimaryCta size="md" /></div>
       </div>
     </div>
