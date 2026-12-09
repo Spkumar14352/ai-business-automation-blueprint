@@ -1,0 +1,121 @@
+
+> ai-business-automation-blueprint@0.1.0 test:e2e
+> playwright test --reporter=line
+
+
+Running 112 tests using 1 worker
+
+[1/112] [desktop] › tests/responsive.spec.ts:15:9 › responsive › 320px: no overflow, hero readable, CTA and price in first screen
+[2/112] [desktop] › tests/responsive.spec.ts:40:9 › responsive › 320px: navigation and pricing card
+[3/112] [desktop] › tests/responsive.spec.ts:15:9 › responsive › 360px: no overflow, hero readable, CTA and price in first screen
+[4/112] [desktop] › tests/responsive.spec.ts:40:9 › responsive › 360px: navigation and pricing card
+[5/112] [desktop] › tests/responsive.spec.ts:15:9 › responsive › 390px: no overflow, hero readable, CTA and price in first screen
+[6/112] [desktop] › tests/responsive.spec.ts:40:9 › responsive › 390px: navigation and pricing card
+[7/112] [desktop] › tests/responsive.spec.ts:15:9 › responsive › 414px: no overflow, hero readable, CTA and price in first screen
+[8/112] [desktop] › tests/responsive.spec.ts:40:9 › responsive › 414px: navigation and pricing card
+[9/112] [desktop] › tests/responsive.spec.ts:15:9 › responsive › 768px: no overflow, hero readable, CTA and price in first screen
+[10/112] [desktop] › tests/responsive.spec.ts:40:9 › responsive › 768px: navigation and pricing card
+[11/112] [desktop] › tests/responsive.spec.ts:15:9 › responsive › 1024px: no overflow, hero readable, CTA and price in first screen
+[12/112] [desktop] › tests/responsive.spec.ts:40:9 › responsive › 1024px: navigation and pricing card
+[13/112] [desktop] › tests/responsive.spec.ts:15:9 › responsive › 1440px: no overflow, hero readable, CTA and price in first screen
+[14/112] [desktop] › tests/responsive.spec.ts:40:9 › responsive › 1440px: navigation and pricing card
+[15/112] [desktop] › tests/responsive.spec.ts:62:7 › responsive › mobile sticky CTA hides at the top, shows mid-page, hides at pricing
+[16/112] [desktop] › tests/responsive.spec.ts:72:7 › responsive › automation assessment works with keyboard on mobile width
+[17/112] [desktop] › tests/responsive.spec.ts:80:7 › responsive › keyboard focus is visible on interactive elements
+[18/112] [desktop] › tests/responsive.spec.ts:88:7 › responsive › reduced motion disables smooth scrolling and transitions
+[19/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › / renders with one h1 and no horizontal overflow
+[20/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /details renders with one h1 and no horizontal overflow
+[21/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /payment/success renders with one h1 and no horizontal overflow
+[22/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /payment/failed renders with one h1 and no horizontal overflow
+[23/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /download renders with one h1 and no horizontal overflow
+[24/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /order-recovery renders with one h1 and no horizontal overflow
+[25/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /sample renders with one h1 and no horizontal overflow
+[26/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /support renders with one h1 and no horizontal overflow
+[27/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /about renders with one h1 and no horizontal overflow
+[28/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /privacy renders with one h1 and no horizontal overflow
+[29/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /terms renders with one h1 and no horizontal overflow
+[30/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /refund-policy renders with one h1 and no horizontal overflow
+[31/112] [desktop] › tests/storefront.spec.ts:12:9 › routes › /license renders with one h1 and no horizontal overflow
+[32/112] [desktop] › tests/storefront.spec.ts:21:7 › routes › unknown route shows custom 404
+[33/112] [desktop] › tests/storefront.spec.ts:28:5 › every internal link resolves
+[34/112] [desktop] › tests/storefront.spec.ts:37:5 › in-page nav anchors exist
+[35/112] [desktop] › tests/storefront.spec.ts:45:7 › pre-launch mode › banner shown and no purchase CTA
+[36/112] [desktop] › tests/storefront.spec.ts:52:7 › pre-launch mode › /checkout redirects to the central ProdXStore checkout
+[37/112] [desktop] › tests/storefront.spec.ts:60:7 › pre-launch mode › payment routes refuse to sell without configuration
+[38/112] [desktop] › tests/storefront.spec.ts:71:7 › pre-launch mode › structured data has no offers, ratings or reviews
+[39/112] [desktop] › tests/storefront.spec.ts:80:7 › pre-launch mode › no money-back guarantee language
+[40/112] [desktop] › tests/storefront.spec.ts:89:7 › regional pricing › switches currency and persists the choice
+[41/112] [desktop] › tests/storefront.spec.ts:101:7 › regional pricing › India time zone suggests INR
+[42/112] [desktop] › tests/storefront.spec.ts:109:7 › regional pricing › other time zones suggest USD
+[43/112] [desktop] › tests/storefront.spec.ts:118:5 › FAQ accordion is keyboard operable
+[44/112] [desktop] › tests/storefront.spec.ts:128:5 › automation audit updates its result
+[45/112] [desktop] › tests/storefront.spec.ts:137:5 › closed launch list shows a status, not a form (no fake success)
+[46/112] [desktop] › tests/storefront.spec.ts:146:5 › every purchase button goes to the central ProdXStore checkout
+[47/112] [desktop] › tests/storefront.spec.ts:164:5 › compact placeholders: chapters, previews and sample
+[48/112] [desktop] › tests/storefront.spec.ts:178:5 › owner-confirmed counts are shown without planned labels
+[49/112] [desktop] › tests/storefront.spec.ts:192:5 › support form is replaced by a status while no database is configured
+[50/112] [desktop] › tests/storefront.spec.ts:198:5 › legal pages are marked as drafts
+[51/112] [desktop] › tests/storefront.spec.ts:205:5 › admin is closed when no credentials are configured
+[52/112] [desktop] › tests/storefront.spec.ts:211:7 › SEO › title, description and canonical
+[53/112] [desktop] › tests/storefront.spec.ts:219:7 › SEO › non-production builds are not indexable
+[54/112] [desktop] › tests/storefront.spec.ts:229:5 › mobile menu opens, closes with Escape
+[55/112] [desktop] › tests/storefront.spec.ts:239:7 › single-product site › old catalogue URLs redirect permanently
+[56/112] [desktop] › tests/storefront.spec.ts:248:7 › single-product site › no links to a product catalogue
+[57/112] [mobile] › tests/responsive.spec.ts:15:9 › responsive › 320px: no overflow, hero readable, CTA and price in first screen
+[58/112] [mobile] › tests/responsive.spec.ts:40:9 › responsive › 320px: navigation and pricing card
+[59/112] [mobile] › tests/responsive.spec.ts:15:9 › responsive › 360px: no overflow, hero readable, CTA and price in first screen
+[60/112] [mobile] › tests/responsive.spec.ts:40:9 › responsive › 360px: navigation and pricing card
+[61/112] [mobile] › tests/responsive.spec.ts:15:9 › responsive › 390px: no overflow, hero readable, CTA and price in first screen
+[62/112] [mobile] › tests/responsive.spec.ts:40:9 › responsive › 390px: navigation and pricing card
+[63/112] [mobile] › tests/responsive.spec.ts:15:9 › responsive › 414px: no overflow, hero readable, CTA and price in first screen
+[64/112] [mobile] › tests/responsive.spec.ts:40:9 › responsive › 414px: navigation and pricing card
+[65/112] [mobile] › tests/responsive.spec.ts:15:9 › responsive › 768px: no overflow, hero readable, CTA and price in first screen
+[66/112] [mobile] › tests/responsive.spec.ts:40:9 › responsive › 768px: navigation and pricing card
+[67/112] [mobile] › tests/responsive.spec.ts:15:9 › responsive › 1024px: no overflow, hero readable, CTA and price in first screen
+[68/112] [mobile] › tests/responsive.spec.ts:40:9 › responsive › 1024px: navigation and pricing card
+[69/112] [mobile] › tests/responsive.spec.ts:15:9 › responsive › 1440px: no overflow, hero readable, CTA and price in first screen
+[70/112] [mobile] › tests/responsive.spec.ts:40:9 › responsive › 1440px: navigation and pricing card
+[71/112] [mobile] › tests/responsive.spec.ts:62:7 › responsive › mobile sticky CTA hides at the top, shows mid-page, hides at pricing
+[72/112] [mobile] › tests/responsive.spec.ts:72:7 › responsive › automation assessment works with keyboard on mobile width
+[73/112] [mobile] › tests/responsive.spec.ts:80:7 › responsive › keyboard focus is visible on interactive elements
+[74/112] [mobile] › tests/responsive.spec.ts:88:7 › responsive › reduced motion disables smooth scrolling and transitions
+[75/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › / renders with one h1 and no horizontal overflow
+[76/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /details renders with one h1 and no horizontal overflow
+[77/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /payment/success renders with one h1 and no horizontal overflow
+[78/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /payment/failed renders with one h1 and no horizontal overflow
+[79/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /download renders with one h1 and no horizontal overflow
+[80/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /order-recovery renders with one h1 and no horizontal overflow
+[81/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /sample renders with one h1 and no horizontal overflow
+[82/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /support renders with one h1 and no horizontal overflow
+[83/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /about renders with one h1 and no horizontal overflow
+[84/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /privacy renders with one h1 and no horizontal overflow
+[85/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /terms renders with one h1 and no horizontal overflow
+[86/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /refund-policy renders with one h1 and no horizontal overflow
+[87/112] [mobile] › tests/storefront.spec.ts:12:9 › routes › /license renders with one h1 and no horizontal overflow
+[88/112] [mobile] › tests/storefront.spec.ts:21:7 › routes › unknown route shows custom 404
+[89/112] [mobile] › tests/storefront.spec.ts:28:5 › every internal link resolves
+[90/112] [mobile] › tests/storefront.spec.ts:37:5 › in-page nav anchors exist
+[91/112] [mobile] › tests/storefront.spec.ts:45:7 › pre-launch mode › banner shown and no purchase CTA
+[92/112] [mobile] › tests/storefront.spec.ts:52:7 › pre-launch mode › /checkout redirects to the central ProdXStore checkout
+[93/112] [mobile] › tests/storefront.spec.ts:60:7 › pre-launch mode › payment routes refuse to sell without configuration
+[94/112] [mobile] › tests/storefront.spec.ts:71:7 › pre-launch mode › structured data has no offers, ratings or reviews
+[95/112] [mobile] › tests/storefront.spec.ts:80:7 › pre-launch mode › no money-back guarantee language
+[96/112] [mobile] › tests/storefront.spec.ts:89:7 › regional pricing › switches currency and persists the choice
+[97/112] [mobile] › tests/storefront.spec.ts:101:7 › regional pricing › India time zone suggests INR
+[98/112] [mobile] › tests/storefront.spec.ts:109:7 › regional pricing › other time zones suggest USD
+[99/112] [mobile] › tests/storefront.spec.ts:118:5 › FAQ accordion is keyboard operable
+[100/112] [mobile] › tests/storefront.spec.ts:128:5 › automation audit updates its result
+[101/112] [mobile] › tests/storefront.spec.ts:137:5 › closed launch list shows a status, not a form (no fake success)
+[102/112] [mobile] › tests/storefront.spec.ts:146:5 › every purchase button goes to the central ProdXStore checkout
+[103/112] [mobile] › tests/storefront.spec.ts:164:5 › compact placeholders: chapters, previews and sample
+[104/112] [mobile] › tests/storefront.spec.ts:178:5 › owner-confirmed counts are shown without planned labels
+[105/112] [mobile] › tests/storefront.spec.ts:192:5 › support form is replaced by a status while no database is configured
+[106/112] [mobile] › tests/storefront.spec.ts:198:5 › legal pages are marked as drafts
+[107/112] [mobile] › tests/storefront.spec.ts:205:5 › admin is closed when no credentials are configured
+[108/112] [mobile] › tests/storefront.spec.ts:211:7 › SEO › title, description and canonical
+[109/112] [mobile] › tests/storefront.spec.ts:219:7 › SEO › non-production builds are not indexable
+[110/112] [mobile] › tests/storefront.spec.ts:229:5 › mobile menu opens, closes with Escape
+[111/112] [mobile] › tests/storefront.spec.ts:239:7 › single-product site › old catalogue URLs redirect permanently
+[112/112] [mobile] › tests/storefront.spec.ts:248:7 › single-product site › no links to a product catalogue
+  19 skipped
+  93 passed (52.9s)

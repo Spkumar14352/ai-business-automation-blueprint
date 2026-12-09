@@ -74,7 +74,7 @@ export function InterestForm({ source, cta = "Notify me at launch", compact = fa
       </div>
       <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <label className="flex items-start gap-2.5 text-sm text-muted">
-        <input type="checkbox" name="consent" className="mt-0.5 size-4 accent-[#c9e64a]" />
+        <input type="checkbox" name="consent" className="mt-0.5 size-4 accent-[#ff800e]" />
         <span>Also send me occasional product updates from ProdX Digital. Optional; unsubscribe any time.</span>
       </label>
       <p className="text-xs text-faint">We&apos;ll use your email to tell you when the product launches. See our <a href="/privacy" className="underline underline-offset-2 hover:text-paper">Privacy Policy</a>.</p>

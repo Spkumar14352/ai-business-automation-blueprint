@@ -1,3 +1,6 @@
+> **Superseded (9 Dec 2026).** Payments moved to the central ProdXStore checkout. See `docs/CENTRAL-CHECKOUT.md`.
+> The Razorpay, webhook and download steps below no longer apply to this site. The product-files steps (§1) still do.
+
 # Owner setup: test checkout on the Vercel preview
 
 Everything in the code is done. These are the remaining owner actions, in order. Never paste a secret into

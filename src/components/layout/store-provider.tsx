@@ -3,6 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { regions, formatPrice, isRegionKey, type RegionKey, type RegionPricing } from "@/config/pricing";
 import type { LaunchMode } from "@/lib/launch-types";
+import { centralCheckout } from "@/config/product";
+
+const CENTRAL_URL = centralCheckout.url;
 
 /**
  * India checkout state, read from /api/checkout/config (server-side
@@ -14,6 +17,8 @@ export type CheckoutState = "loading" | "test" | "live" | "closed";
 interface StoreState {
   mode: LaunchMode;
   checkout: CheckoutState;
+  /** Where purchase buttons go: the central ProdXStore checkout (or the local test checkout). */
+  checkoutUrl: string;
   /** India price, the only region with checkout for the initial launch. */
   indiaPrice: string;
   /** Whether launch-list sign-up is connected and switched on. */
@@ -67,19 +72,24 @@ export function StoreProvider({ mode, launchListOpen, children }: { mode: Launch
   }, []);
 
   const [checkout, setCheckout] = useState<CheckoutState>("loading");
+  const [checkoutUrl, setCheckoutUrl] = useState<string>(CENTRAL_URL);
   useEffect(() => {
     let alive = true;
     fetch("/api/checkout/config", { cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<{ mode?: string }>) : { mode: "closed" }))
-      .then((c) => alive && setCheckout(c.mode === "test" || c.mode === "live" ? c.mode : "closed"))
+      .then((r) => (r.ok ? (r.json() as Promise<{ mode?: string; url?: string }>) : { mode: "closed", url: undefined }))
+      .then((c) => {
+        if (!alive) return;
+        setCheckout(c.mode === "test" || c.mode === "live" ? c.mode : "closed");
+        if (c.url) setCheckoutUrl(c.url);
+      })
       .catch(() => alive && setCheckout("closed"));
     return () => { alive = false; };
   }, []);
 
   const value = useMemo<StoreState>(() => {
     const pricing = regions[region];
-    return { mode, checkout, indiaPrice: formatPrice(regions.in), launchListOpen, region, pricing, price: formatPrice(pricing), suggested, setRegion };
-  }, [mode, checkout, launchListOpen, region, suggested, setRegion]);
+    return { mode, checkout, checkoutUrl, indiaPrice: formatPrice(regions.in), launchListOpen, region, pricing, price: formatPrice(pricing), suggested, setRegion };
+  }, [mode, checkout, checkoutUrl, launchListOpen, region, suggested, setRegion]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

@@ -13,10 +13,10 @@ function escape(s: string): string {
 function layout(title: string, paragraphs: string[], cta?: { label: string; href: string }): string {
   const body = paragraphs.map((p) => `<p style="margin:0 0 16px;line-height:1.6">${escape(p)}</p>`).join("");
   const button = cta
-    ? `<p style="margin:24px 0"><a href="${escape(cta.href)}" style="background:#C9E64A;color:#0C0E0B;padding:12px 20px;text-decoration:none;font-weight:600;display:inline-block">${escape(cta.label)}</a></p>`
+    ? `<p style="margin:24px 0"><a href="${escape(cta.href)}" style="background:#ff800e;color:#151412;padding:12px 20px;text-decoration:none;font-weight:600;display:inline-block">${escape(cta.label)}</a></p>`
     : "";
   const help = support.email ? `<p style="color:#6b7065;font-size:13px">Questions? Reply to this email or write to ${escape(support.email)}.</p>` : "";
-  return `<!doctype html><html><body style="margin:0;background:#f4f5ee;font-family:Arial,sans-serif;color:#0C0E0B"><div style="max-width:560px;margin:0 auto;padding:32px 24px"><p style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b7065">${escape(brand.publisher)}</p><h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:8px 0 24px">${escape(title)}</h1>${body}${button}${help}</div></body></html>`;
+  return `<!doctype html><html><body style="margin:0;background:#f5f5f4;font-family:Arial,sans-serif;color:#151412"><div style="max-width:560px;margin:0 auto;padding:32px 24px"><p style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6b7065">${escape(brand.publisher)}</p><h1 style="font-family:Georgia,serif;font-weight:400;font-size:26px;margin:8px 0 24px">${escape(title)}</h1>${body}${button}${help}</div></body></html>`;
 }
 
 function text(title: string, paragraphs: string[], cta?: { label: string; href: string }): string {

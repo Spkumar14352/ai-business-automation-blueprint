@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 
+const CENTRAL = "https://pay.prodxstore.com/checkout/ai-business-automation-blueprint";
+
 const routes = [
-  "/", "/details", "/checkout", "/payment/success", "/payment/failed",
+  "/", "/details", "/payment/success", "/payment/failed",
   "/download", "/order-recovery", "/sample", "/support", "/about", "/privacy", "/terms", "/refund-policy", "/license",
 ];
 
@@ -47,15 +49,18 @@ test.describe("pre-launch mode", () => {
     await expect(page.getByRole("link", { name: /get the complete blueprint/i })).toHaveCount(0);
   });
 
-  test("checkout page refuses sale", async ({ page }) => {
-    await page.goto("/checkout");
-    await expect(page.getByText(/not on sale yet/i).filter({ visible: true }).first()).toBeVisible();
-    await expect(page.getByRole("button", { name: /pay .* securely/i })).toHaveCount(0);
+  test("/checkout redirects to the central ProdXStore checkout", async ({ request }) => {
+    for (const path of ["/checkout", "/checkout?region=in"]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status()).toBe(307);
+      expect(res.headers()["location"]).toBe(CENTRAL);
+    }
   });
 
   test("payment routes refuse to sell without configuration", async ({ request }) => {
     const cfg = await (await request.get("/api/checkout/config")).json();
-    expect(cfg).toMatchObject({ mode: "closed", reason: "not_configured" });
+    // The site's own checkout is retired: config points at the central checkout, which is not on sale.
+    expect(cfg).toMatchObject({ mode: "closed", provider: "central", url: CENTRAL, price: "₹499", currency: "INR" });
     const start = await request.post("/api/checkout", { data: { region: "in", name: "A", email: "a@example.com", acceptTerms: true } });
     expect(start.status()).toBe(409);
     expect((await request.post("/api/webhooks/razorpay", { data: {} })).status()).toBe(503);
@@ -138,11 +143,22 @@ test("closed launch list shows a status, not a form (no fake success)", async ({
   expect(res.status()).toBe(503);
 });
 
-test("pre-launch CTA points to planned pricing while sign-up is closed", async ({ page }) => {
+test("every purchase button goes to the central ProdXStore checkout", async ({ page, isMobile }) => {
   await page.goto("/");
-  const cta = page.locator("#overview").getByRole("link", { name: /see planned pricing/i });
-  await expect(cta).toHaveAttribute("href", "/#pricing");
-  await expect(page.getByRole("link", { name: /join the launch list/i })).toHaveCount(0);
+  const label = /Checkout — ₹499/;
+  const hero = page.locator("#overview").getByRole("link", { name: label });
+  await expect(hero).toBeVisible();
+  await expect(hero).toHaveAttribute("href", CENTRAL);
+  await expect(page.locator("#overview").getByText(/not on sale yet/i).first()).toBeVisible();
+  if (!isMobile) await expect(page.locator("header").getByRole("link", { name: label })).toHaveAttribute("href", CENTRAL);
+  await expect(page.locator("#pricing").getByRole("link", { name: label })).toHaveAttribute("href", CENTRAL);
+  await expect(page.locator("section[aria-labelledby='final-title']").getByRole("link", { name: label })).toHaveAttribute("href", CENTRAL);
+  if (isMobile) {
+    await page.locator("#faq").scrollIntoViewIfNeeded();
+    await expect(page.locator("div.fixed.bottom-0").getByRole("link", { name: label })).toHaveAttribute("href", CENTRAL);
+  }
+  await expect(page.locator("a[href^='/checkout']")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /buy now/i })).toHaveCount(0);
 });
 
 test("compact placeholders: chapters, previews and sample", async ({ page }) => {

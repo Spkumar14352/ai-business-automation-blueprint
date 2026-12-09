@@ -3,11 +3,18 @@ import { NextResponse, type NextRequest } from "next/server";
 /**
  * 1. Every non-production response gets X-Robots-Tag: noindex, so preview and
  *    development deployments never appear in search engines.
+ * 0. /checkout redirects to the central ProdXStore checkout (pay.prodxstore.com).
  * 2. /admin is protected with HTTP Basic auth from ADMIN_USER / ADMIN_PASSWORD.
  *    If those are not set, /admin is closed entirely. (Phase 5 replaces this
  *    with Supabase Auth and server-side role checks.)
  */
+const CENTRAL_CHECKOUT = "https://pay.prodxstore.com/checkout/ai-business-automation-blueprint";
+
 export function proxy(req: NextRequest) {
+  // Payments live on the central ProdXStore checkout. The old local checkout page redirects there
+  // (kept only for the local payment test suite: LOCAL_CHECKOUT=yes, never on Vercel).
+  const localCheckout = process.env.LOCAL_CHECKOUT === "yes" && process.env.VERCEL_ENV === undefined;
+  if (!localCheckout && req.nextUrl.pathname === "/checkout") return NextResponse.redirect(CENTRAL_CHECKOUT, 307);
   if (req.nextUrl.pathname.startsWith("/admin")) {
     const user = process.env.ADMIN_USER;
     const pass = process.env.ADMIN_PASSWORD;
