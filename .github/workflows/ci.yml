@@ -1,0 +1,54 @@
+# Pull-request checks only. No deployment of any kind runs from here.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # No secrets: pre-launch, no database, admin closed. Payment tests use
+      # fake test keys and a local Razorpay API mock (playwright.payments.config.ts).
+      LAUNCH_MODE: prelaunch
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Production build
+        run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: No paid files in public/ or git
+        run: npm run check:private
+      - name: Playwright regression tests
+        run: npm run test:e2e
+      - name: Payment and delivery tests (Razorpay API mock, test keys, no network)
+        run: npm run test:payments
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

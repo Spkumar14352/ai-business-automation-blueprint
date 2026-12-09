@@ -1,0 +1,41 @@
+
+> ai-business-automation-blueprint@0.1.0 test:payments
+> playwright test -c playwright.payments.config.ts --reporter=line
+
+
+Running 29 tests using 1 worker
+
+[1/29] [desktop] › tests/payments/payments.spec.ts:17:7 › checkout configuration › reports Razorpay TEST mode and the server price
+[2/29] [desktop] › tests/payments/payments.spec.ts:26:7 › checkout configuration › checkout page shows the test-mode banner and terms checkbox @mobile
+[3/29] [desktop] › tests/payments/payments.spec.ts:35:7 › checkout configuration › price is server-controlled: a client amount is ignored
+[4/29] [desktop] › tests/payments/payments.spec.ts:47:7 › checkout configuration › terms acceptance and a valid email are required
+[5/29] [desktop] › tests/payments/payments.spec.ts:57:7 › successful payment and delivery › browser checkout → verified payment → confirmation → emails → ZIP download
+[6/29] [desktop] › tests/payments/payments.spec.ts:90:7 › successful payment and delivery › a second checkout for the same email is refused (no double charge)
+[7/29] [desktop] › tests/payments/payments.spec.ts:96:7 › successful payment and delivery › duplicate webhook delivery is processed once
+[8/29] [desktop] › tests/payments/payments.spec.ts:110:7 › successful payment and delivery › a second captured payment on a paid order is flagged, not re-delivered
+[WebServer] [orders] duplicate payment pay_DUP1796807192776 on PXD-CC41085D01: refund it in the Razorpay dashboard
+
+[9/29] [desktop] › tests/payments/payments.spec.ts:122:7 › duplicate payment protection › repeated checkout clicks reuse one unpaid Razorpay order
+[10/29] [desktop] › tests/payments/payments.spec.ts:132:7 › duplicate payment protection › two separate orders paid by the same buyer: the second is flagged duplicate and not delivered
+[WebServer] [orders] PXD-C8A31BB3DA is a duplicate purchase (pay_P21796807192865): refund it in the Razorpay dashboard
+
+[11/29] [desktop] › tests/payments/payments.spec.ts:154:7 › failed and cancelled payments › failed payment → failed page, order failed, nothing delivered
+[12/29] [desktop] › tests/payments/payments.spec.ts:166:7 › failed and cancelled payments › closing the payment window → cancelled page and order
+[13/29] [desktop] › tests/payments/payments.spec.ts:176:7 › failed and cancelled payments › a cancelled order still completes if Razorpay later captures it
+[14/29] [desktop] › tests/payments/payments.spec.ts:186:7 › failed and cancelled payments › payment.failed webhook marks an unpaid order failed
+[15/29] [desktop] › tests/payments/payments.spec.ts:195:7 › payment verification › a forged checkout signature is rejected and nothing is delivered
+[16/29] [desktop] › tests/payments/payments.spec.ts:207:7 › payment verification › a valid signature for an authorized (not captured) payment does not deliver
+[17/29] [desktop] › tests/payments/payments.spec.ts:222:7 › payment verification › a payment from another order can't be replayed against this one
+[18/29] [desktop] › tests/payments/payments.spec.ts:232:7 › payment verification › webhooks with a bad signature are rejected
+[19/29] [desktop] › tests/payments/payments.spec.ts:238:7 › payment verification › an amount mismatch is never fulfilled
+[20/29] [desktop] › tests/payments/payments.spec.ts:247:7 › payment verification › order status needs the checkout token; a URL alone proves nothing
+[21/29] [desktop] › tests/payments/payments.spec.ts:266:7 › download access › unauthorized downloads are refused
+[22/29] [desktop] › tests/payments/payments.spec.ts:278:7 › download access › a signed file URL expires
+[23/29] [desktop] › tests/payments/payments.spec.ts:288:7 › download access › expired download access is refused with recovery guidance
+[24/29] [desktop] › tests/payments/payments.spec.ts:299:7 › download access › order recovery issues a fresh link and retires the old one
+[25/29] [desktop] › tests/payments/payments.spec.ts:314:7 › download access › the download limit is enforced
+[26/29] [desktop] › tests/payments/payments.spec.ts:326:7 › refunds › a full refund revokes download access and notifies the buyer
+[27/29] [desktop] › tests/payments/payments.spec.ts:357:7 › refunds › a partial refund keeps access
+[28/29] [desktop] › tests/payments/payments.spec.ts:372:5 › the paid ZIP is not in /public or tracked by git
+[29/29] [mobile] › tests/payments/payments.spec.ts:26:7 › checkout configuration › checkout page shows the test-mode banner and terms checkbox @mobile
+  29 passed (10.6s)
