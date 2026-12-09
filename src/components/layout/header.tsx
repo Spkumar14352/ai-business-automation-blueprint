@@ -40,7 +40,7 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const cta = checkoutCta.open ? checkoutCta.label : checkoutCta.short === "Launch list" ? "Join the launch list" : checkoutCta.short;
+  const cta = checkoutCta.label;
   const ctaHref = checkoutCta.href;
 
   return (

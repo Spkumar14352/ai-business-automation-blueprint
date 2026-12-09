@@ -4,10 +4,11 @@ import { isLive } from "@/lib/launch";
 import { getStore } from "@/lib/store";
 import { storageConfigured } from "@/lib/storage";
 import { razorpayKeys } from "./razorpay";
+import { localCheckoutEnabled } from "./central";
 
 export type CheckoutAvailability =
   | { mode: "live" | "test" }
-  | { mode: "closed"; reason: "sales_disabled" | "not_configured" | "live_keys_blocked" };
+  | { mode: "closed"; reason: "sales_disabled" | "not_configured" | "live_keys_blocked" | "central_checkout" };
 
 /**
  * Decides, at request time, whether India (Razorpay) checkout can run.
@@ -24,6 +25,9 @@ export type CheckoutAvailability =
  * preview can never charge a real card.
  */
 export function checkoutAvailability(): CheckoutAvailability {
+  // Payments moved to the central ProdXStore checkout (pay.prodxstore.com). This site's own
+  // Razorpay flow stays off everywhere except the local payment test suite.
+  if (!localCheckoutEnabled()) return { mode: "closed", reason: "central_checkout" };
   const keys = razorpayKeys();
   const ready = keys.configured && getStore() !== null && storageConfigured() && (process.env.DOWNLOAD_TOKEN_SECRET ?? "").length >= 32;
   if (!ready) return { mode: "closed", reason: "not_configured" };

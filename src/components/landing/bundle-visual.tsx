@@ -23,11 +23,11 @@ export function BundleVisual() {
           <div className="grid h-full grid-cols-2">
             {[0, 1].map((p) => (
               <div key={p} className={`flex flex-col gap-1.5 p-[7%] ${p === 0 ? "border-r border-black/10" : ""}`}>
-                <span className="mb-1 h-1.5 w-1/3 bg-[#0c0e0b]/70" />
+                <span className="mb-1 h-1.5 w-1/3 bg-[#151412]/70" />
                 {Array.from({ length: 9 }).map((_, i) => (
-                  <span key={i} className="h-[3px] bg-[#0c0e0b]/18" style={{ width: `${70 + ((i * 37 + p * 13) % 30)}%` }} />
+                  <span key={i} className="h-[3px] bg-[#151412]/18" style={{ width: `${70 + ((i * 37 + p * 13) % 30)}%` }} />
                 ))}
-                {p === 1 && <span className="mt-2 h-[22%] w-full rounded-[2px] border border-[#0c0e0b]/20 bg-[#c9e64a]/50" />}
+                {p === 1 && <span className="mt-2 h-[22%] w-full rounded-[2px] border border-[#151412]/20 bg-[#ff800e]/50" />}
               </div>
             ))}
           </div>
@@ -79,10 +79,10 @@ export function BundleVisual() {
         </div>
 
         {/* Soft light behind the cover so the dark book separates from the dark page. */}
-        <div aria-hidden className="absolute left-[24%] top-[8%] h-[80%] w-[54%] rounded-full bg-[radial-gradient(closest-side,rgba(201,230,74,0.16),transparent)] blur-2xl" />
+        <div aria-hidden className="absolute left-[24%] top-[8%] h-[80%] w-[54%] rounded-full bg-[radial-gradient(closest-side,rgba(255,128,14,0.16),transparent)] blur-2xl" />
 
         {/* Cover */}
-        <div className="absolute left-[30%] top-[12%] h-[72%] w-[42%] overflow-hidden rounded-r-[4px] rounded-l-[2px] border border-[#4a5440] bg-[#13170f] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(201,230,74,0.10),0_0_40px_-8px_rgba(201,230,74,0.18)]">
+        <div className="absolute left-[30%] top-[12%] h-[72%] w-[42%] overflow-hidden rounded-r-[4px] rounded-l-[2px] border border-[#4a5440] bg-[#13170f] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,128,14,0.10),0_0_40px_-8px_rgba(255,128,14,0.18)]">
           {product.coverImage ? (
             <Image src={product.coverImage} alt={`${product.name} cover`} fill sizes="(min-width: 1024px) 240px, 40vw" className="object-cover" priority />
           ) : (

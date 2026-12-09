@@ -39,6 +39,17 @@ export type ResourceKey =
  * Razorpay TEST mode on non-production deployments is independent of these
  * (see src/lib/payments/availability.ts) and never takes real money.
  */
+/**
+ * Centralized ProdXStore checkout (pay.prodxstore.com). The only payment processor for this
+ * product: price (₹499), Razorpay keys, orders, delivery and the private ZIP are all decided
+ * server-side there. This site only links to it. The publishable key is public by design.
+ */
+export const centralCheckout = {
+  url: "https://pay.prodxstore.com/checkout/ai-business-automation-blueprint",
+  productApi: "https://xjqbhktzhhivbpgnqwgm.supabase.co/rest/v1/pxs_products?slug=eq.ai-business-automation-blueprint&select=sales_enabled,price_paise,is_active",
+  publishableKey: "sb_publishable_rTmxuh-mF0wnGzqOV2VEQA_3zYCZMc_",
+} as const;
+
 export const release = {
   published: false,
   salesEnabled: false,

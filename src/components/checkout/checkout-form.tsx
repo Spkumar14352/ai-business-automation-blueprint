@@ -85,7 +85,7 @@ export function CheckoutForm() {
       description: o.description,
       prefill: { name: o.prefill.name, email: o.prefill.email },
       notes: { internal_order_id: o.orderId },
-      theme: { color: "#C9E64A" },
+      theme: { color: "#ff800e" },
       handler: async (r: RazorpayHandlerResponse) => {
         await postJson("/api/checkout/verify", { orderId: o.orderId, token: o.checkoutToken, ...r });
         // The success page confirms the order from the server; it never trusts this redirect alone.

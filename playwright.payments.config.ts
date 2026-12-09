@@ -17,6 +17,8 @@ export const testEnv = {
   RAZORPAY_WEBHOOK_SECRET: "test_webhook_secret_for_local_tests",
   RAZORPAY_API_BASE: `http://localhost:${mockPort}`,
   CHECKOUT_TEST_MODE: "yes",
+  // The site's own checkout is retired (central pay.prodxstore.com); kept only for these tests.
+  LOCAL_CHECKOUT: "yes",
   STORE_DRIVER: "file",
   STORE_FILE: `${data}/store.json`,
   STORAGE_DRIVER: "local",

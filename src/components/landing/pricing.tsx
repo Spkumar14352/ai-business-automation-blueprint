@@ -27,7 +27,7 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
           <PricingNotes className="mt-8 hidden lg:block" />
         </div>
 
-        <div className="relative rounded-card border border-lime/40 bg-card p-5 sm:p-7 shadow-[0_0_0_1px_rgba(201,230,74,0.05),0_30px_80px_-40px_rgba(201,230,74,0.25)] md:p-10">
+        <div className="relative rounded-card border border-lime/40 bg-card p-5 sm:p-7 shadow-[0_0_0_1px_rgba(255,128,14,0.05),0_30px_80px_-40px_rgba(255,128,14,0.25)] md:p-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="eyebrow text-paper">The AI Business Automation Blueprint</p>
             <RegionSelect />
@@ -39,7 +39,7 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
             <p className="pb-2 font-mono text-xs uppercase tracking-[0.1em] text-muted">{pricing.currency}<br />one-time</p>
           </div>
           <p className="mt-3 text-sm text-faint">
-            {region === "in" && cta.open ? `Secure checkout via ${pricing.providerLabel}${cta.state === "test" ? " (test mode)" : ""}.` : region === "intl" ? "International checkout via Gumroad (USD) is not open yet." : `Planned launch price. Checkout will be via ${pricing.providerLabel}.`}
+            {region === "intl" ? "International checkout via Gumroad (USD) is not open yet. The ProdXStore checkout is in INR." : `Secure ProdXStore checkout (pay.prodxstore.com) via ${pricing.providerLabel}${cta.state === "test" ? ", test mode" : ""}.`}
           </p>
 
           <ul className="mt-6 grid gap-2 border-t border-line pt-5 text-sm sm:grid-cols-2 md:mt-8 md:gap-2.5 md:pt-6">
@@ -63,6 +63,7 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
               </div>
             ) : (
               <>
+                <div className="mb-6 flex flex-wrap items-center gap-3"><PrimaryCta note /></div>
                 <p className="mb-1 font-semibold">Not on sale yet</p>
                 <p className="mb-5 text-sm text-muted">The Blueprint is in final quality checks.{launchListOpen ? " Join the launch list and we'll email you when you can buy it." : ""}</p>
                 <InterestForm source="prelaunch" />
