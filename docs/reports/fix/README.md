@@ -29,3 +29,7 @@ with only filled categories, lightbox open + zoom, sample PDF served, no overflo
 ## Screenshots (`docs/screenshots/fix/`)
 Local production build with test keys (mock gateway): `landing-test-checkout-desktop.png`,
 `landing-test-checkout-mobile.png`, `sticky-test-checkout-mobile.png`, `admin-diagnostics-desktop.png`.
+
+Real Vercel preview (`ai-business-automation-blueprint-96eirnlf7.vercel.app`, commit 2e5aa54), no keys set yet:
+`vercel-preview-desktop-no-keys.jpg`. `/api/checkout/config` returns `closed / not_configured` and `/admin` is 404
+(no admin login set), both as designed until the owner adds the variables in docs/OWNER-SETUP.md.
