@@ -8,7 +8,7 @@
 //   Product_Cover_Mockup.png             -> public/product/mockup.webp
 //   Free_Sample.pdf                      -> public/samples/ai-business-automation-blueprint-sample.pdf
 //   Interior_Preview_NN_<Name>.png       -> public/product/previews/NN-<name>.webp
-//   Product_Manifest.json (optional)     -> chapter titles and bonus resources
+//   Product_Manifest*.json (optional)    -> chapter titles and bonus resources (e.g. Product_Manifest_v1.1.json)
 //
 // Images are resized (never upscaled) and re-encoded as WebP at high quality so
 // small text in page previews stays readable. Writes src/config/assets.json,
@@ -69,18 +69,19 @@ for (const f of previews) {
   out.previews.push({ tab, ...(await image(f, `public/product/previews/${slug}.webp`, 1800, 90)), alt: `Interior page preview: ${name}` });
 }
 
-const manifestFile = files.find((f) => /^Product_Manifest\.json$/i.test(f));
+const manifestFile = files.filter((f) => /^Product_Manifest.*\.json$/i.test(f)).sort().pop(); // newest revision wins
 if (!manifestFile) missing.push("Product_Manifest.json");
 else {
   const m = JSON.parse(readFileSync(join(src, manifestFile), "utf8"));
   const find = (obj, keys) => { for (const k of keys) { const v = k.split(".").reduce((o, p) => o?.[p], obj); if (Array.isArray(v)) return v; } return null; };
   const chapters = find(m, ["chapters", "ebook.chapters", "table_of_contents", "tableOfContents", "toc", "product.chapters", "contents.chapters"]);
-  if (chapters) out.chapters = chapters.map((c, i) => (typeof c === "string" ? { number: i + 1, title: c } : { number: Number(c.number ?? c.chapter ?? i + 1), title: String(c.title ?? c.name ?? ""), description: c.description ?? c.summary ?? null })).filter((c) => c.title);
-  const bonuses = find(m, ["bonuses", "bonus_resources", "bonusResources", "bonus", "product.bonuses", "contents.bonuses"]);
-  if (bonuses) out.bonuses = bonuses.map((b) => (typeof b === "string" ? { title: b, description: null } : { title: String(b.title ?? b.name ?? ""), description: b.description ?? b.summary ?? null })).filter((b) => b.title);
+  if (chapters) out.chapters = chapters.map((c, i) => (typeof c === "string" ? { number: i + 1, title: c } : { number: Number(c.number ?? c.chapter ?? i + 1), title: String(c.title ?? c.name ?? ""), description: c.description ?? c.summary ?? null, page: c.page != null ? Number(c.page) : null })).filter((c) => c.title);
+  const bonuses = find(m, ["bonuses", "included_bonus_resources", "bonus_resources", "bonusResources", "bonus", "product.bonuses", "contents.bonuses"]);
+  if (bonuses) out.bonuses = bonuses.map((b) => (typeof b === "string" ? { title: b, description: null } : { title: String(b.title ?? b.name ?? ""), description: b.description ?? b.summary ?? null, format: b.format ?? null })).filter((b) => b.title);
+  if (m.package_revision) out.packageRevision = String(m.package_revision);
   console.log(`  ${manifestFile}: ${out.chapters.length} chapter titles, ${out.bonuses.length} bonus resources`);
   if (out.chapters.length !== 14) console.warn(`  WARNING: expected 14 chapters, found ${out.chapters.length}. Check the manifest's structure.`);
-  if (out.bonuses.length !== 9) console.warn(`  WARNING: expected 9 bonus resources, found ${out.bonuses.length}.`);
+  if (out.bonuses.length !== 10) console.warn(`  WARNING: expected 10 bonus resources, found ${out.bonuses.length}.`);
 }
 
 writeFileSync("src/config/assets.json", JSON.stringify(out, null, 2) + "\n");

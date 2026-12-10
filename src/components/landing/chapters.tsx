@@ -13,6 +13,8 @@ export function ChapterExplorer() {
   // of 14 identical "to be confirmed" rows. The accordion returns automatically
   // as soon as any chapter has a title.
   const compact = chapters.every((c) => !c.title);
+  // Titles but no summaries yet: a plain table of contents, not an accordion of empty panels.
+  const titlesOnly = !compact && chapters.every((c) => !c.description && c.outcomes.length === 0 && c.relatedResources.length === 0);
   return (
     <section id="chapters" aria-labelledby="chapters-title" className="section bg-ink-2">
       <div className="container-x grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -41,6 +43,16 @@ export function ChapterExplorer() {
               Chapter titles, summaries and learning outcomes will be published here once the table of contents is approved.
             </p>
           </div>
+        ) : titlesOnly ? (
+          <ol aria-label="Chapters" className="divide-y divide-line border-y border-line">
+            {chapters.map((c) => (
+              <li key={c.number} className="flex items-baseline gap-6 py-4">
+                <span className="w-10 font-mono text-sm tabular-nums text-faint"><span className="sr-only">Chapter </span>{String(c.number).padStart(2, "0")}</span>
+                <span className={`flex-1 font-display text-xl md:text-2xl ${c.title ? "" : "text-faint"}`}>{c.title ?? `Chapter ${c.number}: title to be confirmed`}</span>
+                {c.page != null && <span className="font-mono text-xs tabular-nums text-muted">p. {c.page}</span>}
+              </li>
+            ))}
+          </ol>
         ) : (
         <ol className="divide-y divide-line border-y border-line">
           {chapters.map((c) => {

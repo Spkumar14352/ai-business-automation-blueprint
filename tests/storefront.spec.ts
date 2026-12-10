@@ -161,10 +161,17 @@ test("every purchase button goes to the central ProdXStore checkout", async ({ p
   await expect(page.getByRole("link", { name: /buy now/i })).toHaveCount(0);
 });
 
-test("compact placeholders: chapters, previews and sample", async ({ page }) => {
+test("manifest v1.1 content, and compact preview and sample placeholders", async ({ page }) => {
   await page.goto("/");
-  // 14 numbered chips, no 14 repeated "to be confirmed" rows
+  // 14 chapter titles from the v1.1 manifest, with no placeholder panels
   await expect(page.locator("#chapters ol[aria-label='Chapters'] li")).toHaveCount(14);
+  await expect(page.locator("#chapters").getByText("Understanding AI business automation")).toBeVisible();
+  await expect(page.locator("#chapters").getByText("30-day business transformation plan")).toBeVisible();
+  await expect(page.getByText(/development placeholder/i)).toHaveCount(0);
+  await expect(page.getByText(/table of contents pending approval/i)).toHaveCount(0);
+  // all 10 bonus resources, including the n8n pack
+  await expect(page.locator("#bonuses li")).toHaveCount(10);
+  await expect(page.locator("#bonuses").getByText("n8n Starter Automation Pack")).toBeVisible();
   await expect(page.getByText(/title to be confirmed/i)).toHaveCount(0);
   // one preview panel, not six empty tabs
   await expect(page.locator("#preview [role=tab]")).toHaveCount(0);
@@ -183,7 +190,7 @@ test("owner-confirmed counts are shown without planned labels", async ({ page })
     await expect(page.getByLabel("Product contents at a glance").getByText(t, { exact: true })).toBeVisible();
   }
   await expect(page.locator("#pricing").getByText("87-page premium eBook (14 chapters)")).toBeVisible();
-  await expect(page.locator("#pricing").getByText("9 bonus resources")).toBeVisible();
+  await expect(page.locator("#pricing").getByText("10 bonus resources")).toBeVisible();
   await page.goto("/details");
   await expect(page.getByText("Automate Your Business. Build Your AI Workforce. Work Smarter.")).toBeVisible();
   await expect(page.getByText("Edition 1.0")).toBeVisible();
