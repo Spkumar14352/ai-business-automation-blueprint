@@ -38,18 +38,40 @@ const MAX_BYTES = 15 * 1024 * 1024;
  * previews live in previews/ and are shown separately.
  */
 const SLOTS = [
-  { key: "ebookCover", file: "ebook-cover", section: "Product introduction", illustrative: false, legacy: ["cover"], alt: "Cover of The AI Business Automation Blueprint eBook" },
-  { key: "heroBundle", file: "hero-bundle", section: "Hero", illustrative: true, legacy: [], alt: "Illustrative mockup of The AI Business Automation Blueprint eBook and toolkit" },
-  { key: "completeBundle", file: "complete-bundle", section: "Bundle overview and pricing", illustrative: true, legacy: ["mockup"], alt: "Illustrative mockup of the complete Blueprint customer bundle" },
-  { key: "excelWorkbooks", file: "excel-workbooks", section: "Excel workbook showcase", illustrative: true, legacy: [], alt: "Illustrative mockup of the six Excel workbooks in the Blueprint" },
-  { key: "promptVault", file: "prompt-vault", section: "AI Prompt Vault", illustrative: true, legacy: [], alt: "Illustrative mockup of the AI Business Prompt Vault" },
-  { key: "agentTemplates", file: "agent-templates", section: "AI Agent Templates", illustrative: true, legacy: [], alt: "Illustrative mockup of the AI agent configuration templates" },
-  { key: "workflowLibrary", file: "workflow-library", section: "Automation workflows", illustrative: true, legacy: [], alt: "Illustrative mockup of the automation workflow library" },
-  { key: "n8nStarterPack", file: "n8n-starter-pack", section: "n8n Starter Automation Pack", illustrative: true, legacy: [], alt: "Illustrative mockup of the n8n Starter Automation Pack" },
-  { key: "ebookInterior", file: "ebook-interior", section: "Inside the eBook", illustrative: true, legacy: [], alt: "Illustrative mockup of pages inside the Blueprint eBook" },
-  { key: "freeSample", file: "free-sample", section: "Free sample", illustrative: true, legacy: [], alt: "Illustrative mockup of the free seven-page sample" },
-  { key: "heroBackground", file: "hero-background", section: "Hero and final CTA background", illustrative: false, decorative: true, legacy: [], alt: "" },
+  { key: "ebookCover", file: "ebook-cover", section: "Product introduction", illustrative: true, legacy: ["cover"],
+    alt: "Marketing cover artwork for The AI Business Automation Blueprint by ProdX Digital",
+    caption: "Marketing cover artwork · the eBook PDF keeps its own cover" },
+  { key: "heroBundle", file: "hero-bundle", section: "Hero", illustrative: true, legacy: [],
+    alt: "Illustrative bundle: the Blueprint cover beside two actual eBook pages, with 50 AI prompts, 20 workflow guides, 10 agent templates and 10 n8n JSON starters",
+    caption: "Illustrative bundle · the page images are actual eBook pages" },
+  { key: "completeBundle", file: "complete-bundle", section: "Bundle overview and pricing", illustrative: true, legacy: ["mockup"],
+    alt: "The complete product bundle, package revision 1.1: the eBook and the ten bonus resources BR-001 to BR-010 listed by title",
+    caption: "Illustrative bundle overview · package revision 1.1" },
+  { key: "excelWorkbooks", file: "excel-workbooks", section: "Excel workbook showcase", illustrative: true, legacy: [],
+    alt: "Illustrative mockup of the six Excel workbooks, with the Business Automation ROI Calculator open on a laptop",
+    caption: "Illustrative mockup · not a screenshot of the actual Excel files", zoom: true },
+  { key: "promptVault", file: "prompt-vault", section: "AI Prompt Vault", illustrative: true, legacy: [],
+    alt: "Ten selected prompt titles from the 50-prompt AI Business Prompt Vault",
+    caption: "Selected prompt titles from the vault", zoom: true },
+  { key: "agentTemplates", file: "agent-templates", section: "AI Agent Templates", illustrative: true, legacy: [],
+    alt: "The ten AI agent configuration template titles, AG-001 to AG-010",
+    caption: "Configuration templates, not deployed agents", zoom: true },
+  { key: "workflowLibrary", file: "workflow-library", section: "Automation workflows", illustrative: true, legacy: [],
+    alt: "Ten selected titles from the 20 documented automation workflows",
+    caption: "Selected workflow titles · documented guides, not installed integrations", zoom: true },
+  { key: "n8nStarterPack", file: "n8n-starter-pack", section: "n8n Starter Automation Pack", illustrative: true, legacy: [],
+    alt: "The ten n8n starter workflow JSON templates by title, and their flow: manual trigger, synthetic input, validate and process, human review",
+    caption: "Schematic · n8n import and runtime testing pending", zoom: true },
+  { key: "ebookInterior", file: "ebook-interior", section: "Inside the eBook", illustrative: true, legacy: [],
+    alt: "Illustrative mockup of the eBook open at chapter 1, Understanding AI business automation",
+    caption: "Illustrative mockup · actual pages are in the preview gallery" },
+  { key: "freeSample", file: "free-sample", section: "Free sample", illustrative: false, legacy: [],
+    alt: "Two actual pages from the free seven-page sample: its cover and the first page of chapter 1",
+    caption: "Actual pages from the free sample" },
+  { key: "heroBackground", file: "hero-background", section: "Hero and final CTA background", illustrative: false, decorative: true, legacy: [], alt: "", caption: null },
 ];
+/** Gallery tabs: images directly in previews/ are eBook pages; subfolders pick another tab. */
+const PREVIEW_TABS = ["workbooks", "prompts", "workflows", "agents", "implementation"];
 const SAMPLE_NAMES = ["Free_Sample.pdf", "ai-business-automation-blueprint-sample.pdf"]; // first wins; second is the old name
 
 const rel = (p) => p.slice(pub.length).split("\\").join("/"); // "/product/x.webp"
@@ -91,7 +113,7 @@ for (const s of SLOTS) {
   if (!file) { report.missing.push({ file: `/product/${s.file}.webp`, section: s.section }); slots[s.key] = null; continue; }
   const img = await readImage(join(productDir, file));
   if (!img) { slots[s.key] = null; continue; }
-  slots[s.key] = { src: img.src, width: img.width, height: img.height, alt: s.alt, illustrative: s.illustrative, decorative: Boolean(s.decorative), section: s.section };
+  slots[s.key] = { src: img.src, width: img.width, height: img.height, alt: s.alt, caption: s.caption ?? null, illustrative: s.illustrative, decorative: Boolean(s.decorative), zoom: Boolean(s.zoom), section: s.section };
   report.available.push({ file: img.path, section: s.section + (legacy ? " (legacy filename)" : ""), size: `${img.width}x${img.height}`, notes: img.notes });
 }
 const known = new Set(SLOTS.flatMap((s) => [s.file, ...s.legacy]).flatMap((b) => EXT_ORDER.map((e) => b + e)));
@@ -100,21 +122,25 @@ for (const f of productFiles) {
   if (!known.has(f.toLowerCase())) report.ignored.push({ file: `/product/${f}`, reason: "not a recognised slot name (see docs/ASSET-PLACEMENT.md)" });
 }
 
-// Interior previews: every supported image in previews/, sorted by file name.
-const TAB = (n) => (/workflow/i.test(n) ? "workflows" : /prompt/i.test(n) ? "prompts" : /agent/i.test(n) ? "agents" : /workbook|excel|sheet/i.test(n) ? "workbooks" : "ebook");
-const previewFiles = list(previewDir);
-const bases = [...new Set(previewFiles.filter((f) => EXT_ORDER.includes(extname(f).toLowerCase())).map((f) => f.slice(0, -extname(f).length)))];
+// Actual page previews: every supported image in previews/ (eBook pages), plus
+// previews/<tab>/ subfolders for other gallery tabs. Sorted by file name.
 const previews = [];
-for (const base of bases) {
-  const file = pick(previewFiles, base);
-  const img = await readImage(join(previewDir, file));
-  if (!img) continue;
-  const label = base.replace(/^Interior_Preview_/i, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim() || base;
-  previews.push({ src: img.src, width: img.width, height: img.height, alt: `Actual page from the eBook: ${label}`, tab: TAB(base) });
-  report.available.push({ file: img.path, section: "Interior preview gallery", size: `${img.width}x${img.height}`, notes: img.notes });
+async function scanPreviews(dir, tab, prefix) {
+  const files = list(dir);
+  const bases = [...new Set(files.filter((f) => EXT_ORDER.includes(extname(f).toLowerCase())).map((f) => f.slice(0, -extname(f).length)))];
+  for (const base of bases) {
+    const img = await readImage(join(dir, pick(files, base)));
+    if (!img) continue;
+    const raw = base.replace(/^Interior_Preview_/i, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ").trim() || base;
+    const label = raw.charAt(0).toUpperCase() + raw.slice(1);
+    previews.push({ src: img.src, width: img.width, height: img.height, alt: `Actual page from the eBook: ${label}`, tab });
+    report.available.push({ file: img.path, section: `Preview gallery (${tab})`, size: `${img.width}x${img.height}`, notes: img.notes });
+  }
+  for (const f of files) if (!f.startsWith(".") && !EXT_ORDER.includes(extname(f).toLowerCase())) report.ignored.push({ file: `${prefix}/${f}`, reason: "not a PNG, JPG, JPEG or WebP image" });
 }
-for (const f of previewFiles) if (!f.startsWith(".") && !EXT_ORDER.includes(extname(f).toLowerCase())) report.ignored.push({ file: `/product/previews/${f}`, reason: "not a PNG, JPG, JPEG or WebP image" });
-if (!previews.length) report.missing.push({ file: "/product/previews/*.webp", section: "Interior preview gallery" });
+await scanPreviews(previewDir, "ebook", "/product/previews");
+for (const t of PREVIEW_TABS) await scanPreviews(join(previewDir, t), t, `/product/previews/${t}`);
+if (!previews.length) report.missing.push({ file: "/product/previews/*.webp", section: "Preview gallery" });
 
 // Free sample PDF.
 let sample = null;
@@ -130,6 +156,19 @@ else {
     sample = { file: rel(path), pages, bytes: buf.length };
     report.available.push({ file: rel(path), section: "Free sample", size: `${pages ?? "?"} pages, ${Math.round(buf.length / 1024)} KB`, notes: pages && pages !== 7 ? [`expected 7 pages, found ${pages}`] : [] });
   }
+}
+
+// Optional: compare files with the owner's ASSET-MANIFEST.json (repository root).
+const manifestPath = join(root, "ASSET-MANIFEST.json");
+if (existsSync(manifestPath)) {
+  const m = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const entries = [...(m.assets ?? []), ...(m.sample ? [{ filename: m.sample.path, sha256: m.sample.sha256 }] : [])];
+  report.manifest = entries.map((e) => {
+    const p = join(root, e.filename);
+    if (!existsSync(p)) return { file: e.filename, status: "listed in ASSET-MANIFEST.json but missing" };
+    const same = createHash("sha256").update(readFileSync(p)).digest("hex") === e.sha256;
+    return { file: e.filename, status: same ? "matches ASSET-MANIFEST.json" : "CHANGED since ASSET-MANIFEST.json (sha256 differs)" };
+  });
 }
 
 // Only the exact URLs below may be optimized (Next.js images.localPatterns).
@@ -154,6 +193,7 @@ const md = [
   ...report.invalid.map((i) => row([i.file, i.reason])), "",
   "## Ignored", "", row(["File", "Reason"]), row(["---", "---"]),
   ...report.ignored.map((i) => row([i.file, i.reason])), "",
+  ...(report.manifest ? ["## ASSET-MANIFEST.json check", "", row(["File", "Status"]), row(["---", "---"]), ...report.manifest.map((x) => row([x.file, x.status])), ""] : []),
 ].join("\n");
 mkdirSync(join(root, ".asset-report"), { recursive: true });
 writeFileSync(join(root, ".asset-report/asset-validation.md"), md);
@@ -163,5 +203,10 @@ for (const a of report.available) console.log(`  ok       ${a.file} -> ${a.secti
 for (const m of report.missing) console.log(`  missing  ${m.file} (${m.section})`);
 for (const i of report.invalid) console.warn(`  INVALID  ${i.file}: ${i.reason}`);
 for (const i of report.ignored) console.log(`  ignored  ${i.file}: ${i.reason}`);
+if (report.manifest) {
+  const off = report.manifest.filter((x) => !x.status.startsWith("matches"));
+  console.log(`  ASSET-MANIFEST.json: ${report.manifest.length - off.length}/${report.manifest.length} files match`);
+  for (const x of off) console.warn(`  WARNING  ${x.file}: ${x.status}`);
+}
 console.log("Report: .asset-report/asset-validation.md");
 if (report.invalid.length && process.env.ASSET_STRICT === "1") { console.error("ASSET_STRICT=1: invalid files found."); process.exit(1); }

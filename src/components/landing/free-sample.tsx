@@ -15,6 +15,7 @@ export function FreeSample() {
           <p className="mt-4 leading-relaxed text-muted md:mt-6 md:text-lg">
             Read the free {product.sample.pages ?? 7}-page sample to see the writing style, the structure and how resources connect to each chapter. No email needed.
           </p>
+          {available && <p className="mt-3 text-sm leading-relaxed text-faint">The sample comes from the original edition files, so it mentions nine companion resources. Package revision {product.packageRevision} adds a tenth bonus, the n8n Starter Automation Pack, for ten bonus resources in total.</p>}
           <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
             {available ? (
               <>

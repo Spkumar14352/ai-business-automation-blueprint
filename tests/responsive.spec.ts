@@ -32,9 +32,10 @@ test.describe("responsive", () => {
       await expect(page.locator("#overview").getByText(/₹499|\$9\.99/).first()).toBeVisible();
 
       // Bundle visual begins within the first screen on every width.
-      const bundle = await page.locator("figure[aria-labelledby='bundle-caption']").boundingBox();
+      // (the owner's hero-bundle image when present, otherwise the drawn mockup).
+      const bundle = await page.locator("#overview figure").first().boundingBox();
       expect(bundle!.y, "bundle starts in first screen").toBeLessThan(vh);
-      await expect(page.getByText(/illustrative mockup/i)).toBeVisible();
+      await expect(page.locator("#overview figcaption").first()).toContainText(/illustrative/i);
     });
 
     test(`${w}px: navigation and pricing card`, async ({ page }) => {

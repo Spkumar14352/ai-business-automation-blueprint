@@ -4,7 +4,8 @@ import { slotImage, type SlotKey } from "@/config/asset-registry";
 /**
  * An owner-supplied marketing image for a fixed slot (public/product/<slot>.webp).
  * Renders nothing when the file is missing or failed build validation, so the
- * surrounding text layout stays intact. Mockups get an "Illustrative mockup" caption.
+ * surrounding text layout stays intact. Each image carries its caption from the registry
+ * (e.g. "Illustrative mockup"), and text-heavy graphics link to the full-size file.
  */
 export function SlotFigure({
   slot,
@@ -36,8 +37,16 @@ export function SlotFigure({
         style={{ maxHeight }}
         className={`mx-auto h-auto w-auto max-w-full object-contain ${imgClassName}`}
       />
-      {img.illustrative && (
-        <figcaption className="mt-2.5 text-center font-mono text-[0.62rem] uppercase tracking-[0.12em] text-faint">Illustrative mockup</figcaption>
+      {(img.caption || img.zoom) && (
+        <figcaption className="mt-2.5 text-center font-mono text-[0.62rem] uppercase tracking-[0.12em] text-faint">
+          {img.caption}
+          {img.zoom && (
+            <>
+              {img.caption && <span aria-hidden> · </span>}
+              <a href={img.src} target="_blank" rel="noopener" className="text-muted underline-offset-2 hover:text-paper hover:underline">View full size<span className="sr-only">: {img.alt} (opens in a new tab)</span></a>
+            </>
+          )}
+        </figcaption>
       )}
     </figure>
   );

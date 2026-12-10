@@ -94,6 +94,7 @@ export function PreviewStudio() {
         </div>
         </>
         )}
+        {anyAssets && <p className="mt-6 max-w-3xl text-sm leading-relaxed text-faint">The free sample and these preview pages come from the original edition files, so they mention nine companion resources. Package revision {product.packageRevision} adds a tenth bonus, the n8n Starter Automation Pack, for ten bonus resources in total.</p>}
         {product.sample.file && <div className="mt-8 flex flex-wrap items-center gap-3">
           {product.sample.file && <ButtonLink href="/sample" variant="secondary">Open the PDF sample</ButtonLink>}
         </div>}

@@ -23,8 +23,12 @@ export interface SlotImage {
   width: number;
   height: number;
   alt: string;
-  /** Marketing mockup rather than an actual page: captioned as illustrative. */
+  /** Short caption under the image (what it is, and what it isn't). */
+  caption: string | null;
+  /** Marketing mockup or graphic rather than an actual page. */
   illustrative: boolean;
+  /** Text-heavy graphic: show a "View full size" link. */
+  zoom: boolean;
   /** Background only: rendered with empty alt text. */
   decorative: boolean;
   section: string;

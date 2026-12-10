@@ -12,7 +12,7 @@ export function BundleVisual() {
     return (
       <figure className="relative mx-auto w-full max-w-[640px]" data-slot="heroBundle">
         <Image src={real.src} alt={real.alt} width={real.width} height={real.height} priority sizes="(min-width: 1024px) 640px, 100vw" style={{ maxHeight: 560 }} className="mx-auto h-auto w-auto max-w-full object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
-        <figcaption className="mt-3 text-center font-mono text-[0.68rem] uppercase tracking-[0.12em] text-faint">Illustrative mockup</figcaption>
+        {real.caption && <figcaption className="mt-3 text-center font-mono text-[0.68rem] uppercase tracking-[0.12em] text-faint">{real.caption}</figcaption>}
       </figure>
     );
   }

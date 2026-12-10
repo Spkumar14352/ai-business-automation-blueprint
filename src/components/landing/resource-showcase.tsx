@@ -41,7 +41,7 @@ export function ResourceShowcase() {
     { slot: "agentTemplates", icon: Bot, count: product.counts.agents.value, unit: "Agent templates", title: agents?.title ?? "AI Agent Configuration Pack", body: agents?.description ?? null, format: agents?.format ?? null },
     { slot: "workflowLibrary", icon: Workflow, count: product.counts.workflows.value, unit: "Documented workflows", title: workflows?.title ?? "Business Automation Workflow Library", body: workflows?.description ?? null, format: workflows?.format ?? null },
     {
-      slot: "n8nStarterPack", icon: Braces, count: product.n8nStarterWorkflows, unit: "n8n starter workflows",
+      slot: "n8nStarterPack", icon: Braces, count: product.n8nStarterWorkflows, unit: "n8n starter JSON templates",
       title: n8n?.title ?? "n8n Starter Automation Pack", body: n8n?.description ?? null, format: n8n?.format ?? null,
       note: (
         <>
@@ -66,7 +66,7 @@ export function ResourceShowcase() {
           <div className="space-y-12 md:space-y-20">
             {featured.map((item, i) => (
               <article key={item.slot} className="grid items-center gap-6 md:gap-12 lg:grid-cols-2">
-                <SlotFigure slot={item.slot} sizes="(min-width: 1024px) 560px, 100vw" maxHeight={360} imgClassName="max-sm:!max-h-[260px]" className={i % 2 === 1 ? "lg:order-2" : ""} />
+                <SlotFigure slot={item.slot} sizes="(min-width: 1024px) 560px, 100vw" maxHeight={440} className={i % 2 === 1 ? "lg:order-2" : ""} />
                 <Copy item={item} />
               </article>
             ))}
