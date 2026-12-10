@@ -10,6 +10,7 @@
  */
 
 import importedAssets from "./assets.json";
+import { previewImages, sampleFile, slotImage } from "./asset-registry";
 
 /** Shape of src/config/assets.json, written by scripts/import-assets.mjs from the owner's files. */
 interface ImportedImage { src: string; width: number; height: number; alt: string }
@@ -19,7 +20,7 @@ interface ImportedAssets {
   sample: { file: string; pages: number } | null;
   previews: (ImportedImage & { tab: string })[];
   chapters: { number: number; title: string; description?: string | null; page?: number | null }[];
-  bonuses: { title: string; description: string | null; format?: string | null }[];
+  bonuses: { id?: string | null; title: string; description: string | null; format?: string | null }[];
   packageRevision?: string;
 }
 const assets = importedAssets as unknown as ImportedAssets;
@@ -121,6 +122,8 @@ export const product = {
   notIncluded:
     "Software subscriptions, deployed agents, live integrations and implementation services are not included. Examples are illustrative; results and costs are not guaranteed.",
   pageCount: 87,
+  /** BR-010: n8n-format starter workflows (manifest n8n_starter_workflows). */
+  n8nStarterWorkflows: 10,
   tagline: "Practical AI implementation toolkit",
   headline: "Automate repetitive work. Save time. Build a smarter business with AI.",
   /** Shorter hero copy for small screens (< 640px). Desktop keeps the full versions. */
@@ -158,20 +161,20 @@ export const product = {
    * public/samples/ai-business-automation-blueprint-sample.pdf.
    */
   sample: {
-    file: (assets.sample?.file ?? null) as string | null,
-    pages: (assets.sample?.pages ?? 7) as number | null,
+    file: (sampleFile?.file ?? null) as string | null,
+    pages: (sampleFile?.pages ?? 7) as number | null,
   },
 
   /**
    * Approved cover art (path under /public, portrait ~2:3, e.g. "/product/cover.webp").
    * Leave null to keep the typographic placeholder cover in the bundle mockup.
    */
-  coverImage: (assets.cover?.src ?? null) as string | null,
+  coverImage: (slotImage("ebookCover")?.src ?? null) as string | null,
   /**
    * Approved full bundle render. When set, it replaces the CSS mockup entirely
    * and the "illustrative" caption is removed.
    */
-  bundleImage: (assets.mockup ?? assets.cover ?? null) as { src: string; width: number; height: number; alt: string } | null,
+  bundleImage: slotImage("heroBundle"),
 } as const;
 
 export const resources: Resource[] = [
@@ -244,8 +247,9 @@ export const chapters: Chapter[] = Array.from({ length: product.counts.chapters.
   relatedResources: [],
 }));
 
+/** Actual interior previews, discovered at build time from public/product/previews/. */
 const previewsFor = (tab: PreviewTabKey): PreviewAsset[] =>
-  assets.previews.filter((p) => p.tab === tab).map(({ src, alt, width, height }) => ({ src, alt, width, height }));
+  previewImages.filter((p) => p.tab === tab).map(({ src, alt, width, height }) => ({ src, alt, width, height }));
 
 /** Tabs without approved assets are hidden once any real preview exists (no empty tabs). */
 export const previewTabs: PreviewTab[] = (
@@ -260,4 +264,7 @@ export const previewTabs: PreviewTab[] = (
 ).filter((t, _, all) => t.assets.length > 0 || all.every((x) => x.assets.length === 0));
 
 /** The ten bonus resources, from the approved manifest (v1.1). Empty until imported. */
-export const bonusItems: { title: string; description: string | null; format?: string | null }[] = assets.bonuses;
+export const bonusItems: { id?: string | null; title: string; description: string | null; format?: string | null }[] = assets.bonuses;
+
+/** One bonus resource by its manifest id (e.g. "BR-010"), or null if the manifest lacks it. */
+export const bonusById = (id: string) => bonusItems.find((b) => b.id === id) ?? null;

@@ -4,14 +4,15 @@ import { product } from "@/config/product";
 /**
  * Illustrative product bundle, drawn in CSS so it stays sharp and light.
  * It is clearly labelled as a mockup: it is not a screenshot of real files.
- * Swap in approved renders by setting `product.coverImage` and preview assets.
+ * An approved render at public/product/hero-bundle.webp replaces it automatically.
  */
 export function BundleVisual() {
   const real = product.bundleImage;
   if (real) {
     return (
-      <figure className="relative mx-auto w-full max-w-[640px]">
-        <Image src={real.src} alt={real.alt} width={real.width} height={real.height} priority sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
+      <figure className="relative mx-auto w-full max-w-[640px]" data-slot="heroBundle">
+        <Image src={real.src} alt={real.alt} width={real.width} height={real.height} priority sizes="(min-width: 1024px) 640px, 100vw" style={{ maxHeight: 560 }} className="mx-auto h-auto w-auto max-w-full object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
+        <figcaption className="mt-3 text-center font-mono text-[0.68rem] uppercase tracking-[0.12em] text-faint">Illustrative mockup</figcaption>
       </figure>
     );
   }
