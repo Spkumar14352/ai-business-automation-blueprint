@@ -1,7 +1,7 @@
 import { Gift } from "lucide-react";
-import { bonusItems } from "@/config/product";
+import { bonusItems, product } from "@/config/product";
 
-/** The nine bonus resources from the approved manifest. Renders nothing until they are imported. */
+/** The ten bonus resources from the approved manifest. Renders nothing until they are imported. */
 export function BonusResources() {
   if (bonusItems.length === 0) return null;
   return (
@@ -15,10 +15,12 @@ export function BonusResources() {
               <span>
                 <span className="flex items-center gap-2 font-semibold"><Gift aria-hidden className="size-4 text-lime" />{b.title}</span>
                 {b.description && <span className="mt-1 block text-sm leading-relaxed text-muted">{b.description}</span>}
+                {b.format && <span className="mt-2 block font-mono text-xs text-muted">{b.format}</span>}
               </span>
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-sm text-muted">{product.notIncluded}</p>
       </div>
     </section>
   );

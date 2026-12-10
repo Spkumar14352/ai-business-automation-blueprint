@@ -18,8 +18,9 @@ interface ImportedAssets {
   mockup: ImportedImage | null;
   sample: { file: string; pages: number } | null;
   previews: (ImportedImage & { tab: string })[];
-  chapters: { number: number; title: string; description?: string | null }[];
-  bonuses: { title: string; description: string | null }[];
+  chapters: { number: number; title: string; description?: string | null; page?: number | null }[];
+  bonuses: { title: string; description: string | null; format?: string | null }[];
+  packageRevision?: string;
 }
 const assets = importedAssets as unknown as ImportedAssets;
 
@@ -77,6 +78,8 @@ export interface Chapter {
   /** null until the owner supplies the approved table of contents. */
   title: string | null;
   description: string | null;
+  /** Starting page in the eBook, from the manifest table of contents. */
+  page: number | null;
   outcomes: string[];
   relatedResources: ResourceKey[];
 }
@@ -111,6 +114,12 @@ export const product = {
   version: "1.0" as string | null, // Edition 1.0 (owner-confirmed, Dec 2026)
   subtitle: "Automate Your Business. Build Your AI Workforce. Work Smarter.",
   edition: "Edition 1.0",
+  /** Package revision from the manifest (1.1 adds the n8n Starter Automation Pack). */
+  packageRevision: (assets.packageRevision ?? "1.1") as string,
+  formats: "PDF, XLSX, Markdown, TXT and JSON",
+  /** From the v1.1 manifest description. Shown wherever the contents are listed. */
+  notIncluded:
+    "Software subscriptions, deployed agents, live integrations and implementation services are not included. Examples are illustrative; results and costs are not guaranteed.",
   pageCount: 87,
   tagline: "Practical AI implementation toolkit",
   headline: "Automate repetitive work. Save time. Build a smarter business with AI.",
@@ -129,16 +138,17 @@ export const product = {
   ],
 
   /**
-   * Product counts confirmed by the owner for Edition 1.0 (9 Dec 2026):
+   * Product counts from Product_Manifest v1.1 (package revision 1.1, 10 Dec 2026):
    * 87-page eBook, 14 chapters, 50 prompts, 10 agent configuration templates,
-   * 20 automation workflow specifications, 9 bonus resources incl. 6 Excel workbooks.
+   * 20 automation workflow specifications, 10 bonus resources: nine original companion
+   * resources (incl. 6 Excel workbooks) plus the n8n Starter Automation Pack.
    */
   counts: {
     chapters: { value: 14, unit: "Chapters", approved: true },
     prompts: { value: 50, unit: "AI prompts", approved: true },
     workflows: { value: 20, unit: "Automation workflows", approved: true },
     agents: { value: 10, unit: "Agent configurations", approved: true },
-    bonuses: { value: 9, unit: "Bonus resources", approved: true },
+    bonuses: { value: 10, unit: "Bonus resources", approved: true },
     workbooks: { value: 6, unit: "Excel workbooks", approved: true },
   } satisfies Record<string, CountSpec>,
 
@@ -214,9 +224,7 @@ export const resources: Resource[] = [
     key: "bonuses",
     title: "Bonus resources",
     description:
-      assets.bonuses.length > 0
-        ? "Nine bonus resources that support implementation, including the six Excel workbooks above. Each one is listed below."
-        : "Nine bonus resources that support implementation, including the six Excel workbooks above. Full list published with the approved manifest.",
+      "Ten bonus resources: nine original companion resources, including the six Excel workbooks above, plus an n8n Starter Automation Pack of 10 manual-trigger starter workflows. Each one is listed below.",
     benefit: "Extra tools to put the method into practice.",
     count: product.counts.bonuses,
     previewTab: "implementation",
@@ -231,6 +239,7 @@ export const chapters: Chapter[] = Array.from({ length: product.counts.chapters.
   number: i + 1,
   title: assets.chapters.find((c) => c.number === i + 1)?.title ?? null,
   description: assets.chapters.find((c) => c.number === i + 1)?.description ?? null,
+  page: assets.chapters.find((c) => c.number === i + 1)?.page ?? null,
   outcomes: [],
   relatedResources: [],
 }));
@@ -250,5 +259,5 @@ export const previewTabs: PreviewTab[] = (
   ] satisfies PreviewTab[]
 ).filter((t, _, all) => t.assets.length > 0 || all.every((x) => x.assets.length === 0));
 
-/** The nine bonus resources, from the approved manifest. Empty until imported. */
-export const bonusItems: { title: string; description: string | null }[] = assets.bonuses;
+/** The ten bonus resources, from the approved manifest (v1.1). Empty until imported. */
+export const bonusItems: { title: string; description: string | null; format?: string | null }[] = assets.bonuses;

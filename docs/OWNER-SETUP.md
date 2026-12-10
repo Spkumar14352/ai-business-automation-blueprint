@@ -23,14 +23,14 @@ Put these in one folder on your computer and send them, or run the importer your
 | `Interior_Preview_01_Chapter_Opening.png` | preview gallery, eBook pages |
 | `Interior_Preview_02_Tool_Comparison.png` | preview gallery, eBook pages |
 | `Interior_Preview_03_Workflow_Map.png` | preview gallery, Workflow maps |
-| `Product_Manifest.json` | 14 chapter titles and 9 bonus resource descriptions |
+| `Product_Manifest*.json` (e.g. `Product_Manifest_v1.1.json`) | 14 chapter titles with page numbers, 10 bonus resource descriptions and formats |
 | *(optional)* `Interior_Preview_04_<Name>.png` … | more previews; names containing Workbook / Prompt / Agent go to those tabs |
 
 ```bash
 npm run import:assets -- /path/to/folder   # resizes to WebP, copies the PDF, writes src/config/assets.json
 npm run build && npm run test:e2e
 ```
-The importer warns if there aren't 14 chapters, 9 bonuses or 7 sample pages. Paid files (ZIP, XLSX) are refused:
+The importer warns if there aren't 14 chapters, 10 bonuses or 7 sample pages. Paid files (ZIP, XLSX) are refused:
 they belong only in private storage (step 3).
 
 ## 2. Database (Supabase)
