@@ -31,7 +31,7 @@ export function PreviewStudio() {
           eyebrow="Preview studio"
           id="preview-title"
           title={<>Look inside <em className="text-lime">before you decide.</em></>}
-          intro="Browse pages and resources from the package. Previews appear here as each part passes final review."
+          intro={anyAssets ? "Actual pages from the package, not mockups. Select a page to view it full size." : "Browse pages and resources from the package. Previews appear here as each part passes final review."}
         />
         {!anyAssets ? (
           // Compact fallback: one panel instead of six empty tabs.

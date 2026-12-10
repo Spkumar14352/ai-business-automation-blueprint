@@ -11,6 +11,8 @@ Vercel project: **ai-business-automation-blueprint** (team *prasannaskvd-7818's 
 Stable preview URL for test checkout (branch alias of `migrate-single-product-site`):
 `https://ai-business-automation-b-git-2d0ca2-prasannaskvd-7818s-projects.vercel.app`
 
+> Individual marketing images: see docs/ASSET-PLACEMENT.md for the folder-based slots (no import step needed).
+
 ## 1. Product files (needed for the visuals)
 
 Put these in one folder on your computer and send them, or run the importer yourself:

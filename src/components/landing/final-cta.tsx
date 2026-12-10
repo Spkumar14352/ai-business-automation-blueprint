@@ -3,12 +3,14 @@
 import { useStore } from "@/components/layout/store-provider";
 import { PrimaryCta, useCheckoutCta } from "./cta";
 import { PriceLine } from "./price-line";
+import { SlotBackground } from "./slot-image";
 
 export function FinalCta() {
   const { mode } = useStore();
   const cta = useCheckoutCta();
   return (
     <section aria-labelledby="final-title" className="relative overflow-hidden border-t border-line bg-lime text-ink">
+      <SlotBackground slot="heroBackground" className="opacity-20 mix-blend-multiply" />
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,#151412_1px,transparent_1px),linear-gradient(to_bottom,#151412_1px,transparent_1px)] [background-size:64px_64px]" />
       <div className="container-x relative py-14 text-center md:py-28">
         <h2 id="final-title" className="mx-auto max-w-4xl font-display text-display-lg text-balance">Your first AI-assisted business workflow <em>starts here.</em></h2>
