@@ -85,33 +85,32 @@ test.describe("pre-launch mode", () => {
   });
 });
 
-test.describe("regional pricing", () => {
-  test("switches currency and persists the choice", async ({ page }) => {
-    await page.goto("/#pricing");
-    const card = page.locator("#pricing");
-    await card.getByRole("radio", { name: /india/i }).click();
-    await expect(card.getByText("₹499").first()).toBeVisible();
-    await card.getByRole("radio", { name: /international/i }).click();
-    await expect(card.getByText("$9.99").first()).toBeVisible();
-    await expect(card.getByText(/Gumroad/)).toBeVisible();
-    await page.reload();
-    await expect(page.locator("#pricing").getByRole("radio", { name: /international/i })).toHaveAttribute("aria-checked", "true");
+test.describe("India-only pricing", () => {
+  for (const tz of ["Asia/Kolkata", "Europe/London", "America/New_York"]) {
+    test(`shows ₹499 INR with no region selector (${tz})`, async ({ browser }) => {
+      const ctx = await browser.newContext({ timezoneId: tz });
+      const page = await ctx.newPage();
+      await page.goto("/");
+      await expect(page.getByRole("radiogroup")).toHaveCount(0);
+      await expect(page.getByText(/Intl \$|\$9\.99|USD|Gumroad/)).toHaveCount(0);
+      const card = page.locator("#pricing");
+      await expect(card.getByText("₹499").first()).toBeVisible();
+      await expect(card.getByText(/Indian rupees/)).toBeVisible();
+      await ctx.close();
+    });
+  }
+
+  test("no international or USD wording on customer pages", async ({ page }) => {
+    for (const r of ["/", "/terms", "/privacy", "/refund-policy", "/order-recovery", "/support", "/details"]) {
+      await page.goto(r);
+      await expect(page.locator("main")).not.toContainText(/Gumroad|USD|\$9\.99|international (customers|buyers|purchases)/i);
+    }
   });
 
-  test("India time zone suggests INR", async ({ browser }) => {
-    const ctx = await browser.newContext({ timezoneId: "Asia/Kolkata" });
-    const page = await ctx.newPage();
-    await page.goto("/#pricing");
-    await expect(page.locator("#pricing").getByRole("radio", { name: /india/i })).toHaveAttribute("aria-checked", "true");
-    await ctx.close();
-  });
-
-  test("other time zones suggest USD", async ({ browser }) => {
-    const ctx = await browser.newContext({ timezoneId: "Europe/London", locale: "en-GB" });
-    const page = await ctx.newPage();
-    await page.goto("/#pricing");
-    await expect(page.locator("#pricing").getByRole("radio", { name: /international/i })).toHaveAttribute("aria-checked", "true");
-    await ctx.close();
+  test("lost links go to support, not the retired recovery form", async ({ page }) => {
+    await page.goto("/order-recovery");
+    await expect(page.getByRole("link", { name: /@/ })).toHaveAttribute("href", /^mailto:/);
+    await expect(page.locator("main form")).toHaveCount(0);
   });
 });
 

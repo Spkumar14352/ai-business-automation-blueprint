@@ -1,4 +1,4 @@
-import { policies, support } from "./site";
+import { orderHelpEmail, policies, support } from "./site";
 import { regions } from "./pricing";
 
 const pending = "This policy is being finalised and will be published before launch.";
@@ -15,8 +15,8 @@ export function faqItems() {
     { q: "What is the n8n Starter Automation Pack?", a: "Ten n8n-format starter workflows with setup guides, sample inputs and expected outputs. They use manual triggers and synthetic sample data for local processing and draft preparation. They don't include live connections or preconfigured AI API calls. Their logic has passed local checks; testing inside n8n itself is still pending." },
     { q: "What isn't included?", a: "Software subscriptions, deployed agents, live integrations and implementation services are not included. The agent configurations and workflow specifications are templates you set up yourself. Examples are illustrative; results and costs are not guaranteed." },
     { q: "What software do I need for the Excel workbooks?", a: "Microsoft Excel, or a compatible spreadsheet app that can open .xlsx files. Compatibility details will be confirmed with the final files." },
-    { q: "Can I use the resources outside India?", a: `Yes. The product is in English and designed for businesses worldwide. International customers pay ${regions.intl.currency} through ${regions.intl.providerLabel}.` },
-    { q: "How do I receive the product?", a: `It's a digital download. Indian purchases via ${regions.in.providerLabel} are delivered by email as a private download link that expires after a set time and can be re-sent from the order recovery page; international purchases via ${regions.intl.providerLabel} are delivered by ${regions.intl.providerLabel}. The product isn't on sale yet.` },
+    { q: "Can I buy from outside India?", a: "Not at the moment. The Blueprint is sold in India only, for ₹499 (INR) through the ProdXStore checkout with Razorpay." },
+    { q: "How do I receive the product?", a: `It's a digital download. After your ${regions.in.providerLabel} payment is confirmed, you get a private download link on the confirmation page and by email. The link expires after a set time; if you lose it, email ${orderHelpEmail} with your order number and we'll send a fresh one. The product isn't on sale yet.` },
     { q: "Can I use these resources for my business?", a: policies.licenceSummary ?? `Licence terms are being finalised. ${pending}` },
     { q: "Can I redistribute or resell these files?", a: policies.licenceSummary ? `See the Product Licence. ${policies.licenceSummary}` : `Licence terms, including redistribution, are being finalised. ${pending}` },
     { q: "Are future updates included?", a: policies.updatesSummary ?? "The update policy hasn't been confirmed yet. It will be stated clearly before launch." },

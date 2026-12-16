@@ -34,7 +34,7 @@ export default function CheckoutPage() {
               <li key={r.key} className="flex gap-2.5"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-lime" />{summary[r.key] ?? r.title}</li>
             ))}
           </ul>
-          <p className="mt-5 border-t border-line pt-4 text-sm text-muted">One ZIP download, delivered by email as a private link. {product.edition}. International buyers pay in USD through Gumroad once international sales open.</p>
+          <p className="mt-5 border-t border-line pt-4 text-sm text-muted">One ZIP download, delivered by email as a private link. {product.edition}.</p>
         </aside>
       </div>
     </>

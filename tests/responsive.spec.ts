@@ -52,9 +52,8 @@ test.describe("responsive", () => {
       }
       await page.locator("#pricing").scrollIntoViewIfNeeded();
       const card = page.locator("#pricing");
-      await card.getByRole("radio", { name: /international/i }).click();
-      await expect(card.getByText("$9.99").first()).toBeVisible();
-      await card.getByRole("radio", { name: /india/i }).click();
+      // India-only: no region selector, ₹499 INR everywhere.
+      await expect(page.getByRole("radiogroup")).toHaveCount(0);
       await expect(card.getByText("₹499").first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     });
