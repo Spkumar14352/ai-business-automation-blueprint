@@ -49,3 +49,6 @@ next-env.d.ts
 /private/
 *.zip
 /.test-data/
+
+# asset validation report (generated before dev/build)
+/.asset-report/

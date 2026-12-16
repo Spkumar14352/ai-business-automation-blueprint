@@ -1,0 +1,137 @@
+{
+  "package_revision": "1.1",
+  "status": "owner_review_pending",
+  "assets": [
+    {
+      "filename": "public/product/ebook-cover.webp",
+      "section": "Product introduction",
+      "alt": "Alternative marketing cover; paid PDF cover remains unchanged.",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 183418,
+      "sha256": "c2bc8d026c1c2d0307a52a0b8e1a0cb1d2615c1f6f6095fdfe632e38e0da14b7"
+    },
+    {
+      "filename": "public/product/hero-bundle.webp",
+      "section": "Hero",
+      "alt": "Illustrative digital bundle with actual page previews.",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 205936,
+      "sha256": "13f9742cf16f3222d43080a368839d2e6025cfd5a4c177a14e40fe4e9bb753be"
+    },
+    {
+      "filename": "public/product/complete-bundle.webp",
+      "section": "What’s included / pricing",
+      "alt": "Ten bonus resource titles from manifest v1.1.",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 148100,
+      "sha256": "2200027ac19176f9c22181b80f3277b3734d88a0fd98019181c20ded22e69634"
+    },
+    {
+      "filename": "public/product/excel-workbooks.webp",
+      "section": "Workbook showcase",
+      "alt": "Illustrative mockup, not actual native Excel screen.",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 231584,
+      "sha256": "4bacdacff9b331334f985b6b2c6af1916629ba462bea6efd1a8b55a19228bd21"
+    },
+    {
+      "filename": "public/product/prompt-vault.webp",
+      "section": "Prompt showcase",
+      "alt": "Selected exact prompt titles.",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 83282,
+      "sha256": "05ebbd2d2548f32330a116dd143946706e7f81bff5292f9b67f6588b87256401"
+    },
+    {
+      "filename": "public/product/agent-templates.webp",
+      "section": "Agent showcase",
+      "alt": "Exact agent configuration titles; no deployed agents.",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 95546,
+      "sha256": "766927b6b8dd83c61d715f0f4714dfe96f766bfdbc9f97e7c6e6f1aeee30ba4e"
+    },
+    {
+      "filename": "public/product/workflow-library.webp",
+      "section": "Workflow showcase",
+      "alt": "Selected exact workflow titles; documented guides.",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 98248,
+      "sha256": "0d2d72e516f68bc2aa9950883843b24d41e30f1a632403e7a12ac45f405e7e85"
+    },
+    {
+      "filename": "public/product/n8n-starter-pack.webp",
+      "section": "New n8n bonus after workflow library",
+      "alt": "Ten actual starter names; schematic, runtime UAT pending.",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 104428,
+      "sha256": "3845de6947a2aa26b85a4279e5ef3c1dc1f9927716d7c9328b63b75abe1c1869"
+    },
+    {
+      "filename": "public/product/ebook-interior.webp",
+      "section": "Book preview",
+      "alt": "Illustrative mockup; separate actual preview gallery.",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 236808,
+      "sha256": "ae0c42b397d426829c737e9e6fedaccdc7713b87e944362564ee49bf7696532d"
+    },
+    {
+      "filename": "public/product/free-sample.webp",
+      "section": "Free sample",
+      "alt": "Actual sample PDF page images.",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 103590,
+      "sha256": "6d0de104355f7f2d69326c5fabae0c2f9743687612d50b9450a43bb3bc28e1bb"
+    },
+    {
+      "filename": "public/product/hero-background.webp",
+      "section": "Hero and final CTA background",
+      "alt": "Decorative text-free backdrop.",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 15950,
+      "sha256": "5e13914d63e09b936e57ba3d1c6a7fc90e1b40294b8dc0a2937c43da3d4c659a"
+    },
+    {
+      "filename": "public/product/previews/chapter-opening.webp",
+      "section": "Actual preview gallery",
+      "alt": "chapter opening",
+      "width": 1191,
+      "height": 1684,
+      "bytes": 66820,
+      "sha256": "69c1a1de36b02997a2be6af2327cbb01b626664bfcbb9e2e8111eca49a03429c"
+    },
+    {
+      "filename": "public/product/previews/tool-comparison.webp",
+      "section": "Actual preview gallery",
+      "alt": "tool comparison",
+      "width": 1191,
+      "height": 1684,
+      "bytes": 75230,
+      "sha256": "be4bf9083ac5772b8ac1669b467d6695eb98a18d397824d71379d21730e4cda0"
+    },
+    {
+      "filename": "public/product/previews/workflow-map.webp",
+      "section": "Actual preview gallery",
+      "alt": "workflow map",
+      "width": 1191,
+      "height": 1684,
+      "bytes": 91700,
+      "sha256": "dd479f09d0daef61c44eaae8f6eb80ebe9c63488752a987b41eb376ae8ea5b29"
+    }
+  ],
+  "sample": {
+    "path": "public/samples/Free_Sample.pdf",
+    "pages": 7,
+    "sha256": "296d57d317b573c528323adf07139046e2cb3acfffd74423da80428d3ad68b15"
+  }
+}

@@ -31,7 +31,7 @@ export function PreviewStudio() {
           eyebrow="Preview studio"
           id="preview-title"
           title={<>Look inside <em className="text-lime">before you decide.</em></>}
-          intro="Browse pages and resources from the package. Previews appear here as each part passes final review."
+          intro={anyAssets ? "Actual pages from the package, not mockups. Select a page to view it full size." : "Browse pages and resources from the package. Previews appear here as each part passes final review."}
         />
         {!anyAssets ? (
           // Compact fallback: one panel instead of six empty tabs.
@@ -94,6 +94,7 @@ export function PreviewStudio() {
         </div>
         </>
         )}
+        {anyAssets && <p className="mt-6 max-w-3xl text-sm leading-relaxed text-faint">The free sample and these preview pages come from the original edition files, so they mention nine companion resources. Package revision {product.packageRevision} adds a tenth bonus, the n8n Starter Automation Pack, for ten bonus resources in total.</p>}
         {product.sample.file && <div className="mt-8 flex flex-wrap items-center gap-3">
           {product.sample.file && <ButtonLink href="/sample" variant="secondary">Open the PDF sample</ButtonLink>}
         </div>}

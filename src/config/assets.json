@@ -92,51 +92,61 @@
   ],
   "bonuses": [
     {
+      "id": "BR-001",
       "title": "Business Automation ROI Calculator",
       "description": "Estimate time and cost benefits, pilot costs and payback using your own assumptions.",
       "format": "XLSX + PDF and Markdown guide"
     },
     {
+      "id": "BR-002",
       "title": "AI Tool Comparison Spreadsheet",
       "description": "Compare tools, pricing assumptions, eligibility and evidence status.",
       "format": "XLSX + PDF and Markdown guide"
     },
     {
+      "id": "BR-003",
       "title": "Sales Lead Tracker",
       "description": "Organize leads, permissions, follow-ups and approval status.",
       "format": "XLSX + PDF and Markdown guide"
     },
     {
+      "id": "BR-004",
       "title": "Social Media Content Calendar",
       "description": "Plan content and track review and publishing approvals.",
       "format": "XLSX + PDF and Markdown guide"
     },
     {
+      "id": "BR-005",
       "title": "Business Automation Audit Checklist",
       "description": "Identify and prioritize automation opportunities with risk checks.",
       "format": "XLSX + PDF and Markdown guide"
     },
     {
+      "id": "BR-006",
       "title": "30-Day Implementation Planner",
       "description": "Track tasks, dependencies, evidence and budget.",
       "format": "XLSX + PDF and Markdown guide"
     },
     {
+      "id": "BR-007",
       "title": "AI Agent Configuration Pack",
       "description": "10 configuration templates for human-supervised AI assistants; not deployed agents.",
       "format": "PDF + Markdown"
     },
     {
+      "id": "BR-008",
       "title": "Business Automation Workflow Library",
       "description": "20 workflow specifications with implementation and approval guidance; not installed integrations.",
       "format": "PDF + Markdown"
     },
     {
+      "id": "BR-009",
       "title": "AI Business Prompt Vault",
       "description": "50 copy-ready prompts for practical business tasks.",
       "format": "PDF + Markdown + TXT"
     },
     {
+      "id": "BR-010",
       "title": "n8n Starter Automation Pack",
       "description": "10 manual-trigger, synthetic-data n8n-format starter workflows with setup guides, sample inputs and expected outputs; local JavaScript checks passed, actual n8n UAT pending. No live connections or AI API calls included.",
       "format": "JSON + Markdown"

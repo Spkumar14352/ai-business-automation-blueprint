@@ -5,6 +5,7 @@ import { PainPoints } from "@/components/landing/pain-points";
 import { Introduction } from "@/components/landing/introduction";
 import { Bento } from "@/components/landing/bento";
 import { BonusResources } from "@/components/landing/bonus-resources";
+import { ResourceShowcase } from "@/components/landing/resource-showcase";
 import { ChapterExplorer } from "@/components/landing/chapters";
 import { PreviewStudio } from "@/components/landing/preview-studio";
 import { FreeSample } from "@/components/landing/free-sample";
@@ -39,6 +40,7 @@ export default function Home() {
       <PainPoints />
       <Introduction />
       <Bento mode={mode} />
+      <ResourceShowcase />
       <BonusResources />
       <ChapterExplorer />
       <PreviewStudio />

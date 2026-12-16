@@ -5,6 +5,7 @@ import { Plus, Minus } from "lucide-react";
 import { chapters, resources } from "@/config/product";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
+import { SlotFigure } from "./slot-image";
 
 export function ChapterExplorer() {
   const [open, setOpen] = useState<number | null>(null);
@@ -29,6 +30,7 @@ export function ChapterExplorer() {
           {pending && (
             <div className="-mt-3 md:-mt-6"><Badge tone="warning">Table of contents pending approval</Badge></div>
           )}
+          <SlotFigure slot="ebookInterior" sizes="(min-width: 1024px) 420px, 100vw" maxHeight={360} className="mb-2" />
         </div>
         {compact ? (
           <div>

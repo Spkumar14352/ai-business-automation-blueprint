@@ -161,7 +161,7 @@ test("every purchase button goes to the central ProdXStore checkout", async ({ p
   await expect(page.getByRole("link", { name: /buy now/i })).toHaveCount(0);
 });
 
-test("manifest v1.1 content, and compact preview and sample placeholders", async ({ page }) => {
+test("manifest v1.1 content, actual previews and the free sample", async ({ page }) => {
   await page.goto("/");
   // 14 chapter titles from the v1.1 manifest, with no placeholder panels
   await expect(page.locator("#chapters ol[aria-label='Chapters'] li")).toHaveCount(14);
@@ -173,13 +173,13 @@ test("manifest v1.1 content, and compact preview and sample placeholders", async
   await expect(page.locator("#bonuses li")).toHaveCount(10);
   await expect(page.locator("#bonuses").getByText("n8n Starter Automation Pack")).toBeVisible();
   await expect(page.getByText(/title to be confirmed/i)).toHaveCount(0);
-  // one preview panel, not six empty tabs
-  await expect(page.locator("#preview [role=tab]")).toHaveCount(0);
-  await expect(page.locator("#preview").getByText(/previews are in final review/i)).toBeVisible();
+  // actual eBook pages in one gallery tab (no empty tabs)
+  await expect(page.locator("#preview [role=tab]")).toHaveCount(1);
+  await expect(page.locator("#preview ul img")).toHaveCount(3);
   // "coming soon" phrasing is not repeated across the page
   expect(await page.getByText(/coming soon/i).count()).toBeLessThanOrEqual(1);
   await page.goto("/sample");
-  await expect(page.getByText(/sample pdf in final review/i)).toBeVisible();
+  await expect(page.getByText(/sample pdf in final review/i)).toHaveCount(0);
 });
 
 test("owner-confirmed counts are shown without planned labels", async ({ page }) => {

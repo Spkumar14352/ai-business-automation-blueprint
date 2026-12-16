@@ -4,15 +4,18 @@
 //   npm run import:assets -- /path/to/folder
 //
 // Expected files in the folder (exact names, as supplied by the owner):
-//   Ebook_Cover_High_Resolution.png      -> public/product/cover.webp
-//   Product_Cover_Mockup.png             -> public/product/mockup.webp
-//   Free_Sample.pdf                      -> public/samples/ai-business-automation-blueprint-sample.pdf
+//   Ebook_Cover_High_Resolution.png      -> public/product/ebook-cover.webp
+//   Product_Cover_Mockup.png             -> public/product/complete-bundle.webp
+//   Free_Sample.pdf                      -> public/samples/Free_Sample.pdf
 //   Interior_Preview_NN_<Name>.png       -> public/product/previews/NN-<name>.webp
 //   Product_Manifest*.json (optional)    -> chapter titles and bonus resources (e.g. Product_Manifest_v1.1.json)
 //
 // Images are resized (never upscaled) and re-encoded as WebP at high quality so
-// small text in page previews stays readable. Writes src/config/assets.json,
-// which src/config/product.ts reads. Paid files (ZIP/XLSX) are refused.
+// small text in page previews stays readable. Images land in the fixed slots read by
+// scripts/generate-asset-registry.mjs (run afterwards). Manifest text goes to
+// src/config/assets.json. Paid files (ZIP/XLSX) are refused.
+// Individual marketing images can also be dropped straight into public/product/
+// with the slot names in docs/ASSET-PLACEMENT.md; no import step is needed.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import sharp from "sharp";
@@ -43,20 +46,20 @@ async function image(file, dest, maxWidth, quality) {
 const need = (name) => (files.includes(name) ? name : (missing.push(name), null));
 
 const cover = need("Ebook_Cover_High_Resolution.png");
-if (cover) out.cover = { ...(await image(cover, "public/product/cover.webp", 1200, 88)), alt: "The AI Business Automation Blueprint eBook cover" };
+if (cover) out.cover = { ...(await image(cover, "public/product/ebook-cover.webp", 1200, 88)), alt: "The AI Business Automation Blueprint eBook cover" };
 
 const mockup = need("Product_Cover_Mockup.png");
-if (mockup) out.mockup = { ...(await image(mockup, "public/product/mockup.webp", 1600, 86)), alt: "The AI Business Automation Blueprint eBook and toolkit, product mockup" };
+if (mockup) out.mockup = { ...(await image(mockup, "public/product/complete-bundle.webp", 1600, 86)), alt: "The AI Business Automation Blueprint eBook and toolkit, product mockup" };
 
 const sample = need("Free_Sample.pdf");
 if (sample) {
-  const dest = "public/samples/ai-business-automation-blueprint-sample.pdf";
+  const dest = "public/samples/Free_Sample.pdf";
   copyFileSync(join(src, sample), dest);
   const buf = readFileSync(dest).toString("latin1");
   const pages = (buf.match(/\/Type\s*\/Page(?!s)/g) || []).length;
   console.log(`  ${sample} -> ${dest} (${Math.round(statSync(dest).size / 1024)} KB, ~${pages} pages)`);
   if (pages && pages !== 7) console.warn(`  WARNING: sample has ${pages} pages; the site says 7.`);
-  out.sample = { file: "/samples/ai-business-automation-blueprint-sample.pdf", pages: pages || 7 };
+  out.sample = { file: "/samples/Free_Sample.pdf", pages: pages || 7 };
 }
 
 const previews = files.filter((f) => /^Interior_Preview_\d+_.+\.(png|jpe?g|webp)$/i.test(f)).sort();
@@ -77,13 +80,15 @@ else {
   const chapters = find(m, ["chapters", "ebook.chapters", "table_of_contents", "tableOfContents", "toc", "product.chapters", "contents.chapters"]);
   if (chapters) out.chapters = chapters.map((c, i) => (typeof c === "string" ? { number: i + 1, title: c } : { number: Number(c.number ?? c.chapter ?? i + 1), title: String(c.title ?? c.name ?? ""), description: c.description ?? c.summary ?? null, page: c.page != null ? Number(c.page) : null })).filter((c) => c.title);
   const bonuses = find(m, ["bonuses", "included_bonus_resources", "bonus_resources", "bonusResources", "bonus", "product.bonuses", "contents.bonuses"]);
-  if (bonuses) out.bonuses = bonuses.map((b) => (typeof b === "string" ? { title: b, description: null } : { title: String(b.title ?? b.name ?? ""), description: b.description ?? b.summary ?? null, format: b.format ?? null })).filter((b) => b.title);
+  if (bonuses) out.bonuses = bonuses.map((b) => (typeof b === "string" ? { title: b, description: null } : { id: b.id ?? null, title: String(b.title ?? b.name ?? ""), description: b.description ?? b.summary ?? null, format: b.format ?? null })).filter((b) => b.title);
   if (m.package_revision) out.packageRevision = String(m.package_revision);
   console.log(`  ${manifestFile}: ${out.chapters.length} chapter titles, ${out.bonuses.length} bonus resources`);
   if (out.chapters.length !== 14) console.warn(`  WARNING: expected 14 chapters, found ${out.chapters.length}. Check the manifest's structure.`);
   if (out.bonuses.length !== 10) console.warn(`  WARNING: expected 10 bonus resources, found ${out.bonuses.length}.`);
 }
 
-writeFileSync("src/config/assets.json", JSON.stringify(out, null, 2) + "\n");
+// Images and the sample are now listed by the registry; keep only the manifest text here.
+writeFileSync("src/config/assets.json", JSON.stringify({ ...out, cover: null, mockup: null, sample: null, previews: [] }, null, 2) + "\n");
 console.log("Wrote src/config/assets.json");
+await import("./generate-asset-registry.mjs");
 if (missing.length) { console.warn(`Still missing from ${basename(src)}:\n  - ${missing.join("\n  - ")}`); process.exitCode = 2; }

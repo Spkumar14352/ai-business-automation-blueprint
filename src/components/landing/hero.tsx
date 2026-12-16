@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { PrimaryCta } from "./cta";
 import { BundleVisual } from "./bundle-visual";
 import { PriceLine } from "./price-line";
+import { SlotBackground } from "./slot-image";
 
 /**
  * Mobile (< 640px): short headline and copy, CTA + price, then the bundle, then
@@ -13,6 +14,7 @@ import { PriceLine } from "./price-line";
 export function Hero() {
   return (
     <section id="overview" aria-labelledby="hero-title" className="relative overflow-hidden">
+      <SlotBackground slot="heroBackground" className="opacity-40 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" overlay="bg-[linear-gradient(90deg,#151412_0%,rgba(21,20,18,0.88)_45%,rgba(21,20,18,0.35)_100%)] max-lg:bg-[#151412]/80" />
       <div aria-hidden className="rule-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_30%,black,transparent_70%)] opacity-60" />
       <div className="container-x relative grid items-center gap-8 pb-12 pt-7 sm:gap-14 sm:pb-20 sm:pt-14 md:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-28">
         <div>

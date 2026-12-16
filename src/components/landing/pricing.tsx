@@ -6,6 +6,7 @@ import { RegionSelect } from "@/components/layout/region-select";
 import { product, resources } from "@/config/product";
 import { PrimaryCta, useCheckoutCta } from "./cta";
 import { InterestForm } from "./interest-form";
+import { SlotFigure } from "./slot-image";
 
 const notes = [
   "One-time purchase. No recurring subscription to the eBook.",
@@ -24,6 +25,7 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
           <p className="eyebrow flex items-center gap-3"><span className="text-lime">13</span><span aria-hidden className="h-px w-8 bg-line-2" />Pricing</p>
           <h2 id="pricing-title" className="mt-5 font-display text-display-lg text-balance">One package. <em className="text-lime">One payment.</em></h2>
           <p className="mt-4 leading-relaxed text-muted md:mt-6 md:text-lg">Everything in the Blueprint, with regional pricing for India and international customers.</p>
+          <SlotFigure slot="completeBundle" sizes="(min-width: 1024px) 480px, 100vw" maxHeight={360} className="mt-8" />
           <PricingNotes className="mt-8 hidden lg:block" />
         </div>
 
