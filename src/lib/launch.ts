@@ -96,8 +96,20 @@ export function isIndexable(): boolean {
   return process.env.VERCEL_ENV === "production" && process.env.ALLOW_INDEXING === "yes";
 }
 
+/**
+ * Absolute site origin for canonical URLs, Open Graph images, the sitemap and
+ * structured data. Set NEXT_PUBLIC_SITE_URL (production:
+ * https://ai-business-automation.prodxstore.com). Without it, Vercel builds
+ * fall back to the project's production domain or the deployment URL, so a
+ * deployed page never points at localhost.
+ */
 export function siteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, "");
+  if (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL)
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return "http://localhost:3000";
 }
 
 /**
