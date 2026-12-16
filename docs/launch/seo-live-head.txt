@@ -1,0 +1,29 @@
+HTTP 200 x-robots-tag: noindex, nofollow
+<title>The AI Business Automation Blueprint | ProdX Digital</title>
+<meta name="description" content="Discover practical AI business automation with a step-by-step implementation guide, reusable prompts, workflows and editable business resources published by ProdX Digital."/>
+<meta name="robots" content="noindex, nofollow, nocache"/>
+<link rel="canonical" href="https://ai-business-automation.prodxstore.com"/>
+<meta property="og:title" content="The AI Business Automation Blueprint"/>
+<meta property="og:description" content="Discover practical AI business automation with a step-by-step implementation guide, reusable prompts, workflows and editable business resources published by ProdX Digital."/>
+<meta property="og:site_name" content="AI Business Automation Blueprint"/>
+<meta property="og:image" content="https://ai-business-automation.prodxstore.com/opengraph-image?5a186f9f802ecf89"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="The AI Business Automation Blueprint by ProdX Digital"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="The AI Business Automation Blueprint"/>
+<meta name="twitter:description" content="Discover practical AI business automation with a step-by-step implementation guide, reusable prompts, workflows and editable business resources published by ProdX Digital."/>
+<meta name="twitter:image" content="https://ai-business-automation.prodxstore.com/opengraph-image?5a186f9f802ecf89"/>
+<meta name="twitter:image:alt" content="The AI Business Automation Blueprint by ProdX Digital"/>
+<meta name="twitter:image:type" content="image/png"/>
+<meta name="twitter:image:width" content="1200"/>
+<meta name="twitter:image:height" content="630"/>
+localhost: 0 | vercel.app: 0 | blueprint.prodxstore: 0
+LD-JSON: {"@context":"https://schema.org","@type":"Product","name":"The AI Business Automation Blueprint","description":"A practical step-by-step guide and implementation toolkit for entrepreneurs, small business owners and independent professionals who want to put AI to work in their everyday business operations.","url":"https://ai-business-automation.prodxstore.com","brand":{"@type":"Brand","name":"ProdX Digital"},"category":"Digital product / eBook and business toolkit"}
+CLAIM-SCAN "review": 18 ->  Automation Blueprint by ProdX Digital Overview What's included Book preview How it works Pricing FAQ IN ₹ Intl $ Checkout — ₹499 ₹499 ProdX Digit || your business for you. You choose the tools, set up the workflows and review what the AI produces. 03 What's included Practical resources, not jus ||  day-to-day operations. → Learn the method without technical jargon. Preview : Complete premium eBook 50 AI prompts AI prompt library Copy-ready p
+CLAIM-SCAN "guarantee": 4 -> re not included. Examples are illustrative; results and costs are not guaranteed. 10 bonus resources included 01 Business Automation ROI Calculator E || re not included. Examples are illustrative; results and costs are not guaranteed. 04 Inside the book 14 chapters, from first audit to working process ||  no coding background Probably not the right fit for People expecting guaranteed income People looking for a fully automated, done-for-you business P
+CLAIM-SCAN "save ": 1 -> Blueprint Build a smarter business with AI. Automate repetitive work. Save time. Build a smarter business with AI. Practical AI workflows, reusab
+CLAIM-SCAN "guaranteed": 4 -> re not included. Examples are illustrative; results and costs are not guaranteed. 10 bonus resources included 01 Business Automation ROI Calculator Es || re not included. Examples are illustrative; results and costs are not guaranteed. 04 Inside the book 14 chapters, from first audit to working process. ||  no coding background Probably not the right fit for People expecting guaranteed income People looking for a fully automated, done-for-you business Pe
+pay links: ['https://pay.prodxstore.com/checkout/ai-business-automation-blueprint']

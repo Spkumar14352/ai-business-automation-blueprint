@@ -14,6 +14,7 @@ import { policies } from "@/config/site";
  * and /admin lists what is missing.
  */
 
+import { localCheckoutEnabled } from "@/lib/payments/central";
 export type { LaunchMode } from "./launch-types";
 import type { LaunchMode } from "./launch-types";
 
@@ -59,6 +60,15 @@ export function readinessChecks(): ReadinessCheck[] {
     { id: "version", label: "Product version set", ok: Boolean(product.version) },
     { id: "policies", label: "Privacy, terms, refund and licence approved", ok: Object.values(policies.approved).every(Boolean) },
     { id: "support", label: "Support email configured", ok: Boolean(env.NEXT_PUBLIC_SUPPORT_EMAIL) },
+    // Payment, delivery and email now run on the central checkout (pay.prodxstore.com), which
+    // has its own release gate (pxs_products.sales_enabled). These checks apply only when this
+    // site's own local checkout is enabled (local test suite), never on Vercel.
+    ...(localCheckoutEnabled() ? localCheckoutChecks(env) : []),
+  ];
+}
+
+function localCheckoutChecks(env: NodeJS.ProcessEnv): ReadinessCheck[] {
+  return [
     {
       id: "razorpay",
       label: "Razorpay keys and webhook secret configured",
