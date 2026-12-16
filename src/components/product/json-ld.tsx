@@ -20,13 +20,15 @@ export function ProductJsonLd({ mode }: { mode: LaunchMode }) {
     category: "Digital product / eBook and business toolkit",
   };
   if (mode === "live") {
-    data.offers = Object.values(regions).map((r) => ({
+    // India-only: one INR offer.
+    data.offers = [{
       "@type": "Offer",
-      price: (r.amountMinor / 100).toFixed(2),
-      priceCurrency: r.currency,
+      price: (regions.in.amountMinor / 100).toFixed(2),
+      priceCurrency: regions.in.currency,
       availability: "https://schema.org/InStock",
+      eligibleRegion: { "@type": "Country", name: "India" },
       url,
-    }));
+    }];
   }
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./logo";
-import { RegionSelect } from "./region-select";
 import { useStore } from "./store-provider";
 import { buttonClass } from "@/components/ui/button";
 import { useCheckoutCta } from "@/components/landing/cta";
@@ -58,7 +57,6 @@ export function Header() {
           </ul>
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
-          <RegionSelect compact />
           <Link href={ctaHref} className={buttonClass("primary", "sm")}>{cta}</Link>
         </div>
         <div className="flex items-center gap-2 lg:hidden">
@@ -87,8 +85,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <RegionSelect compact />
+            <div className="mt-4 flex flex-wrap items-center justify-end gap-3">
               <Link href={ctaHref} onClick={() => setOpen(false)} className={buttonClass("primary", "sm")}>{cta}</Link>
             </div>
           </nav>

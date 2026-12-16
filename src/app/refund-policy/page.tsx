@@ -3,7 +3,6 @@ import { LegalPage } from "@/components/ui/legal-page";
 import { Tbc } from "@/components/ui/tbc";
 import { policies, refundDraft, support } from "@/config/site";
 import { product } from "@/config/product";
-import { regions } from "@/config/pricing";
 
 export const metadata: Metadata = { title: "Refund Policy", alternates: { canonical: "/refund-policy" } };
 
@@ -36,7 +35,7 @@ export default function RefundPolicy() {
       </ul>
 
       <h2>How refunds are paid</h2>
-      <p>Approved refunds go back to the original payment method. Processing usually takes <Tbc value={r.refundProcessingDays} suffix=" days" /> depending on the payment provider and your bank. Purchases made through {regions.intl.providerLabel} may also be subject to {regions.intl.providerLabel}&apos;s own refund process. When a refund is issued, access to the product download is withdrawn.</p>
+      <p>Approved refunds go back to the original payment method. Processing usually takes <Tbc value={r.refundProcessingDays} suffix=" days" /> depending on the payment provider and your bank. When a refund is issued, access to the product download is withdrawn.</p>
 
       <h2>How to request help</h2>
       <p>Use the <a href="/support" className="text-paper underline">support form</a>{support.email ? <> or email {support.email}</> : null} with your order reference and a description of the problem.</p>

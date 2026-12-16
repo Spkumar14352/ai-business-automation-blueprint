@@ -1,8 +1,24 @@
 # Final launch readiness: The AI Business Automation Blueprint v1.1
 
-Checked: 16 December 2026 (IST).
+Checked: 16 December 2026 (IST). **Updated 17:45 IST for the India-only launch** (see "India-only update" below).
 Live site: https://ai-business-automation.prodxstore.com
 Checkout: https://pay.prodxstore.com/checkout/ai-business-automation-blueprint
+
+## India-only update (16 Dec, evening)
+
+| Item | Status |
+|---|---|
+| Launch market | India only: ₹499, server price 49900 paise INR, central Razorpay checkout. International checkout is off. |
+| Region selector and USD wording | Removed from the header, mobile menu, pricing, FAQ, terms, privacy, refund and order-recovery pages (Blueprint PR #9). Other products are untouched. |
+| Central checkout page | Its Terms and Refund links pointed to the unused `blueprint.prodxstore.com` domain (and `/refund`); now `ai-business-automation.prodxstore.com/terms` and `/refund-policy`. "Nine bonus resources" is now "10 bonus resources, including six Excel workbooks and ten n8n starter workflow templates". Deployed to pay.prodxstore.com (`dpl_95xz5nGgkx2LKnEFAsJX8tUY7VVz`), committed to ProdxStore-Store PR #3 (`92f8785`). Mega Vault checkout unchanged (still "Pay ₹399 securely"). |
+| v1.1 ZIP | Uploaded by the owner as `…v1.1 (1).zip` (browser duplicate name); renamed in the Supabase dashboard to `ai-business-automation-blueprint/v1.1/ProdX_Digital_AI_Business_Automation_Blueprint_v1.1.zip`. Size 2,078,498 bytes matches the manifest. **SHA-256 is still to be confirmed from the first sandbox download.** |
+| Delivery mapping | Switched to v1.1 at 11:58 UTC with the size-guarded update (section 7, step 2). The v1.0 file stays in the bucket for rollback. |
+| "Not on sale yet" on the checkout | Expected and correct: `sales_enabled = false`. It changes only at activation (section 9). |
+| Lost download links | The site now sends buyers to support email. The old recovery form couldn't see central-checkout orders, which clears blocker B8. |
+| Supabase function secrets (names only) | Present: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` (live). **Missing:** `RAZORPAY_TEST_KEY_ID`, `RAZORPAY_TEST_KEY_SECRET`, `RAZORPAY_TEST_WEBHOOK_SECRET`, `PXS_TEST_ACCESS_KEY`, **`RESEND_API_KEY`**. Without Resend, no order emails are sent by the central checkout for any product; buyers see the link only on the confirmation page. |
+| Supabase plan | The project's organisation is on the Free plan. Free projects can be paused after a period of inactivity, which would stop checkout. Check this before launch. |
+
+Still open: B2 (sandbox purchase), B3 (email), B4 (policies), B5 (support email), B6 (GST), B7 (hosting plans: Vercel and Supabase). B1 (v1.1 file) is done pending the SHA check in the sandbox download. B8 is resolved.
 
 ## Decision: NO-GO for commercial launch
 
@@ -176,14 +192,14 @@ Optional clean-up: the Blueprint Vercel project still holds old settings from th
 
 | # | Blocker | Who |
 |---|---|---|
-| B1 | v1.1 ZIP not uploaded; delivery still maps to v1.0 | Owner uploads, then I switch the mapping (step 2) |
+| B1 | ~~v1.1 ZIP not uploaded~~ Uploaded, renamed and mapped (16 Dec); SHA-256 to be confirmed in the sandbox download | Done; verify in step 4 |
 | B2 | No real sandbox transaction: test secrets and test webhook missing | Owner (step 3), then a joint test (step 4) |
 | B3 | Customer email not proven | Owner confirms `RESEND_API_KEY` and the sender domain; proven in step 4 |
 | B4 | Privacy, terms, refund and licence not approved | Owner / legal |
 | B5 | Support email not shown on the site | Owner (step 7) |
 | B6 | GST / invoice position undecided | Owner / accountant |
 | B7 | Commercial hosting plan unconfirmed | Owner |
-| B8 | Order-recovery wording points to a page that can't find central orders | Owner decision; small copy change |
+| B8 | ~~Order-recovery wording points to a page that can't find central orders~~ Now points to support email (PR #9) | Done |
 
 Not blockers: Razorpay live mode is already working for the other ProdXStore products (live captured payments are recorded), and the Blueprint's live purchase path is correctly held closed by `sales_enabled = false`.
 

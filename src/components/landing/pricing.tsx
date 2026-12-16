@@ -2,7 +2,6 @@
 
 import { Check, Info } from "lucide-react";
 import { useStore } from "@/components/layout/store-provider";
-import { RegionSelect } from "@/components/layout/region-select";
 import { product, resources } from "@/config/product";
 import { PrimaryCta, useCheckoutCta } from "./cta";
 import { InterestForm } from "./interest-form";
@@ -16,7 +15,7 @@ const notes = [
 ];
 
 export function Pricing({ counts }: { counts: Record<string, number | null> }) {
-  const { price, pricing, region, suggested, launchListOpen } = useStore();
+  const { price, pricing, launchListOpen } = useStore();
   const cta = useCheckoutCta();
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section">
@@ -24,24 +23,20 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
         <div>
           <p className="eyebrow flex items-center gap-3"><span className="text-lime">13</span><span aria-hidden className="h-px w-8 bg-line-2" />Pricing</p>
           <h2 id="pricing-title" className="mt-5 font-display text-display-lg text-balance">One package. <em className="text-lime">One payment.</em></h2>
-          <p className="mt-4 leading-relaxed text-muted md:mt-6 md:text-lg">Everything in the Blueprint, with regional pricing for India and international customers.</p>
+          <p className="mt-4 leading-relaxed text-muted md:mt-6 md:text-lg">Everything in the Blueprint for one payment of {price} (INR). Available to customers in India.</p>
           <SlotFigure slot="completeBundle" sizes="(min-width: 1024px) 480px, 100vw" maxHeight={360} className="mt-8" />
           <PricingNotes className="mt-8 hidden lg:block" />
         </div>
 
         <div className="relative rounded-card border border-lime/40 bg-card p-5 sm:p-7 shadow-[0_0_0_1px_rgba(255,128,14,0.05),0_30px_80px_-40px_rgba(255,128,14,0.25)] md:p-10">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="eyebrow text-paper">The AI Business Automation Blueprint</p>
-            <RegionSelect />
-          </div>
-          {suggested && <p className="mt-3 text-xs text-faint">Region suggested from your browser settings. Change it if it&apos;s wrong.</p>}
+          <p className="eyebrow text-paper">The AI Business Automation Blueprint</p>
 
           <div className="mt-6 flex items-end gap-3 md:mt-8">
             <p className="font-display text-6xl sm:text-7xl leading-none tabular-nums md:text-8xl" aria-live="polite">{price}</p>
             <p className="pb-2 font-mono text-xs uppercase tracking-[0.1em] text-muted">{pricing.currency}<br />one-time</p>
           </div>
           <p className="mt-3 text-sm text-faint">
-            {region === "intl" ? "International checkout via Gumroad (USD) is not open yet. The ProdXStore checkout is in INR." : `Secure ProdXStore checkout (pay.prodxstore.com) via ${pricing.providerLabel}${cta.state === "test" ? ", test mode" : ""}.`}
+            {`Secure ProdXStore checkout (pay.prodxstore.com) via ${pricing.providerLabel}, in Indian rupees${cta.state === "test" ? ", test mode" : ""}.`}
           </p>
 
           <ul className="mt-6 grid gap-2 border-t border-line pt-5 text-sm sm:grid-cols-2 md:mt-8 md:gap-2.5 md:pt-6">
@@ -61,7 +56,6 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
             {cta.open ? (
               <div className="flex flex-wrap items-center gap-3">
                 <PrimaryCta note />
-                {region === "intl" && <p className="basis-full text-xs text-faint">Checkout is in Indian rupees (Razorpay). USD checkout opens later.</p>}
               </div>
             ) : (
               <>

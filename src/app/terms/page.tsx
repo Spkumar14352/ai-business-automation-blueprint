@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/ui/legal-page";
 import { Tbc } from "@/components/ui/tbc";
-import { brand, policies } from "@/config/site";
+import { brand, orderHelpEmail, policies } from "@/config/site";
 import { product } from "@/config/product";
 import { GRANT_DAYS, GRANT_LIMIT } from "@/lib/delivery";
 
@@ -16,9 +16,9 @@ export default function Terms() {
       <h2>Third-party tools</h2>
       <p>The resources refer to third-party AI and software tools. Those tools are governed by their own terms and pricing. You are responsible for reviewing any AI-generated output before you use it.</p>
       <h2>Prices and payment</h2>
-      <p>Prices are shown in your selected region&apos;s currency before checkout and are set by us, not by your browser. Payments in India are processed by Razorpay; international purchases by Gumroad. A purchase is complete only when the payment provider confirms the payment. Applicable taxes: <Tbc value={null} />.</p>
+      <p>The product is sold to customers in India. Prices are shown in Indian rupees (INR) before checkout and are set by us, not by your browser. Payments are processed by Razorpay through the ProdXStore checkout (pay.prodxstore.com). A purchase is complete only when the payment provider confirms the payment. Applicable taxes: <Tbc value={null} />.</p>
       <h2>Delivery</h2>
-      <p>{product.name} is a digital download delivered as one ZIP file. For purchases in India, a private download link is emailed after the payment is confirmed by the payment provider. The link expires after {GRANT_DAYS} days and allows {GRANT_LIMIT} downloads; you can request a fresh link from the order recovery page. Please keep your own copy of the files.</p>
+      <p>{product.name} is a digital download delivered as one ZIP file. For purchases in India, a private download link is emailed after the payment is confirmed by the payment provider. The link expires after {GRANT_DAYS} days and allows {GRANT_LIMIT} downloads; you can request a fresh link by emailing {orderHelpEmail} with your order number. Please keep your own copy of the files.</p>
       <h2>Licence</h2>
       <p>Your use of the files is governed by the <a href="/license" className="text-paper underline">Product Licence</a>.</p>
       <h2>Refunds</h2>

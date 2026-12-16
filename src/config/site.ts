@@ -33,6 +33,12 @@ export const support = {
   email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || null,
 };
 
+/**
+ * Where buyers get help with an order: the configured support address, else the address the
+ * central ProdXStore checkout publishes and puts in every order email (it can resend links).
+ */
+export const orderHelpEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "prodxstoresupport@gmail.com";
+
 /** Social links. Add only real profiles owned by ProdX Digital. */
 export const social: { label: string; href: string }[] = [];
 
