@@ -27,7 +27,7 @@ export function PreviewStudio() {
     <section id="preview" aria-labelledby="preview-title" className="section">
       <div className="container-x">
         <SectionHeader
-          index="05"
+         
           eyebrow="Preview studio"
           id="preview-title"
           title={<>Look inside <em className="text-lime">before you decide.</em></>}

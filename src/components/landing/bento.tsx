@@ -22,7 +22,7 @@ export function Bento({ mode }: { mode: LaunchMode }) {
     <section id="included" aria-labelledby="included-title" className="section">
       <div className="container-x">
         <SectionHeader
-          index="03"
+         
           eyebrow="What's included"
           id="included-title"
           title={<>Practical resources, <em className="text-lime">not just pages.</em></>}
@@ -34,7 +34,7 @@ export function Bento({ mode }: { mode: LaunchMode }) {
             const count = r.count ? visibleCount(r.count, mode) : null;
             const feature = r.key === "ebook";
             return (
-              <li key={r.key} className={`group relative flex flex-col rounded-card border p-5 transition-colors md:p-6 ${feature ? "border-lime bg-lime text-ink sm:col-span-2 lg:p-10" : "border-line bg-card hover:border-line-2"} ${spans[r.key]}`}>
+              <li key={r.key} className={`reveal group relative flex flex-col rounded-card border p-5 transition-colors md:p-6 ${feature ? "border-lime bg-lime text-ink sm:col-span-2 lg:p-10" : "border-line bg-card hover:border-line-2"} ${spans[r.key]}`}>
                 <div className="flex items-start justify-between gap-4">
                   <span className={`grid size-10 place-items-center rounded-[4px] border ${feature ? "border-ink/20 bg-ink text-lime" : "border-line-2 bg-ink-2 text-lime"}`}>
                     <Icon aria-hidden className="size-5" />
@@ -42,7 +42,7 @@ export function Bento({ mode }: { mode: LaunchMode }) {
                   {count !== null && r.count && (
                     <span className="text-right">
                       <span className={`block font-display tabular-nums ${feature ? "text-5xl md:text-6xl" : "text-3xl md:text-4xl"}`}>{count}</span>
-                      <span className={`font-mono text-[0.62rem] uppercase tracking-[0.12em] ${feature ? "text-ink/60" : "text-faint"}`}>{r.count.unit}{!r.count.approved && " · planned"}</span>
+                      <span className={`font-mono text-[0.62rem] uppercase tracking-[0.12em] ${feature ? "text-ink/80" : "text-faint"}`}>{r.count.unit}{!r.count.approved && " · planned"}</span>
                     </span>
                   )}
                 </div>
@@ -58,7 +58,7 @@ export function Bento({ mode }: { mode: LaunchMode }) {
                 <p className={`mt-auto flex items-center justify-between gap-3 border-t pt-3 text-sm md:pt-4 ${feature ? "border-ink/20" : "border-line"}`}>
                   <span><span className={feature ? "" : "text-lime"}>→</span> {r.benefit}</span>
                   {r.previewTab && (
-                    <a href={`#preview`} className={`inline-flex shrink-0 items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.1em] ${feature ? "text-ink/70 hover:text-ink" : "text-faint hover:text-paper"}`}>
+                    <a href={`#preview`} className={`inline-flex shrink-0 items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.1em] ${feature ? "text-ink/80 hover:text-ink" : "text-faint hover:text-paper"}`}>
                       Preview<span className="sr-only">: {r.title}</span> <ArrowUpRight aria-hidden className="size-3" />
                     </a>
                   )}

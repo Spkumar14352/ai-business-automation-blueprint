@@ -15,7 +15,7 @@ export function PainPoints() {
     <section aria-labelledby="pain-title" className="section">
       <div className="container-x">
         <SectionHeader
-          index="01"
+         
           eyebrow="The problem"
           id="pain-title"
           title={<>Your business shouldn&apos;t depend on <em className="text-lime">endless manual work.</em></>}

@@ -16,7 +16,7 @@ export function Audience() {
   return (
     <section aria-labelledby="aud-title" className="section">
       <div className="container-x">
-        <SectionHeader index="11" eyebrow="Who it's for" id="aud-title" title={<>Built for people who <em className="text-lime">run the business themselves.</em></>} />
+        <SectionHeader eyebrow="Who it's for" id="aud-title" title={<>Built for people who <em className="text-lime">run the business themselves.</em></>} />
         <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <div className="rounded-card border border-line bg-card p-5 md:p-9">
             <h3 className="font-display text-2xl md:text-3xl">A good fit if you are</h3>

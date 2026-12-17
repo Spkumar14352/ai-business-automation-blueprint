@@ -9,10 +9,10 @@ import { buttonClass } from "@/components/ui/button";
 import { useCheckoutCta } from "@/components/landing/cta";
 
 export const navLinks = [
-  { href: "/#overview", label: "Overview" },
   { href: "/#included", label: "What's included" },
+  { href: "/#demo", label: "Demo" },
+  { href: "/#sample", label: "Free sample" },
   { href: "/#preview", label: "Book preview" },
-  { href: "/#how-it-works", label: "How it works" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
 ];
