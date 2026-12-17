@@ -19,7 +19,7 @@ export function FinalCta() {
           <PrimaryCta />
         </div>
         {cta.state === "test" && <p className="mt-3 text-sm font-semibold text-ink/80" role="note">Razorpay test mode: no real money will be charged.</p>}
-        <div className="mt-4 [&_p]:text-ink/60 [&_span]:text-ink"><PriceLine /></div>
+        <div className="mt-4 [&_p]:text-ink/80 [&_span]:text-ink"><PriceLine /></div>
         {mode === "prelaunch" && !cta.open && <p className="sr-only">The product is not on sale yet.</p>}
       </div>
     </section>

@@ -82,7 +82,20 @@
       linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
     background-size: 64px 64px;
   }
+  /* Orange accent treatments */
+  .accent-glow { box-shadow: 0 0 0 1px rgba(255,128,14,0.08), 0 30px 80px -40px rgba(255,128,14,0.35); }
+  .accent-text-gradient { background: linear-gradient(90deg, #ff800e, #ffb066); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .chip { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--color-line-2); border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.75rem; color: color-mix(in oklab, var(--color-paper) 90%, transparent); background: color-mix(in oklab, var(--color-card) 70%, transparent); }
   .prose-legal h2 { font-family: var(--font-display); font-size: 1.75rem; margin: 2.5rem 0 0.75rem; }
   .prose-legal p, .prose-legal li { color: var(--color-muted); line-height: 1.75; margin-bottom: 0.9rem; }
   .prose-legal ul { list-style: disc; padding-left: 1.25rem; }
+}
+
+/* Subtle scroll reveal. CSS-only (no JS, nothing hidden if unsupported) and skipped entirely
+   when the visitor prefers reduced motion. */
+@keyframes reveal-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
 }

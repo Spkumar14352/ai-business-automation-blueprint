@@ -11,7 +11,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section bg-ink-2">
       <div className="container-x grid gap-2 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <SectionHeader index="14" eyebrow="FAQ" id="faq-title" title={<>Questions, <em className="text-lime">answered.</em></>} intro="Can't find what you need? Contact support from the link in the footer." />
+        <SectionHeader eyebrow="FAQ" id="faq-title" title={<>Questions, <em className="text-lime">answered.</em></>} intro="Can't find what you need? Contact support from the link in the footer." />
         <div className="divide-y divide-line border-y border-line">
           {items.map((item, i) => {
             const isOpen = open === i;

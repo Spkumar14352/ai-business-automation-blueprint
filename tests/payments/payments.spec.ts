@@ -121,7 +121,8 @@ test.describe("admin diagnostics", () => {
     }
     await page.setExtraHTTPHeaders(auth);
     await page.goto("/admin");
-    const d = page.getByTestId("diagnostics");
+    // While the Suspense stream is swapped in, a hidden copy of the panel briefly exists outside <main>.
+    const d = page.getByTestId("diagnostics").filter({ visible: true });
     await expect(d.getByText("Test checkout open (Razorpay TEST, no real money)")).toBeVisible();
     for (const g of ["Payment gateway (Razorpay)", "Database (Supabase)", "Private product storage", "Transactional email", "Site and admin"]) {
       await expect(d.getByRole("heading", { name: g })).toBeVisible();

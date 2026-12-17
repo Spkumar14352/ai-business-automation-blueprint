@@ -1,33 +1,75 @@
+import { Store, ShoppingBag, MessageCircleQuestion, Briefcase, ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
+import { Badge } from "@/components/ui/badge";
 
-const rows = [
-  ["Random prompts typed from memory", "An organised prompt library for each business task"],
-  ["Follow-ups sent when someone remembers", "A structured follow-up workflow with a review step"],
-  ["Customer details scattered across apps", "Editable trackers that keep information in one place"],
-  ["Trying tool after tool", "Guided criteria for choosing tools that fit the job"],
-  ["No plan, just experiments", "A prioritised action plan, one workflow at a time"],
+/**
+ * Illustrative examples only: how the method could change a routine task. Each names the
+ * Blueprint resources it uses (workflow IDs from the n8n starter pack and workflow library).
+ * No customer results, savings or time figures.
+ */
+const examples = [
+  {
+    icon: Store, who: "A coaching business", task: "New enquiries",
+    before: "Enquiries arrive in chat and email and get answered whenever there's time, in whatever order.",
+    after: "Enquiries are captured in one place and scored with a written rubric. The owner reviews each suggested score before replying.",
+    uses: ["WF-001 Lead capture", "WF-002 Lead qualification", "AG-003 Lead Generation Agent"],
+  },
+  {
+    icon: ShoppingBag, who: "An online store", task: "Product listings",
+    before: "Every product description is written from scratch, and the tone differs from one listing to the next.",
+    after: "A reusable prompt drafts each description from the product facts. A person edits and approves it before publishing.",
+    uses: ["WF-011 Product descriptions", "AG-009 E-commerce Operations Agent"],
+  },
+  {
+    icon: MessageCircleQuestion, who: "A local service business", task: "Customer questions",
+    before: "The same questions about prices, timings and bookings are typed out by hand, every day.",
+    after: "Approved answers live in one FAQ source. An assistant drafts replies from it, and anything unusual goes to the owner.",
+    uses: ["WF-010 FAQ automation", "AG-008 Customer Support Agent"],
+  },
+  {
+    icon: Briefcase, who: "A consultant", task: "Meeting follow-up",
+    before: "Notes sit in a notebook, and the summary and next steps go out days later, if at all.",
+    after: "Notes are turned into a structured summary draft with actions and owners, checked before it's sent.",
+    uses: ["WF-017 Meeting summaries", "Prompt Vault"],
+  },
 ];
 
 export function BeforeAfter() {
   return (
-    <section aria-labelledby="ba-title" className="section bg-ink-2">
+    <section id="examples" aria-labelledby="ba-title" className="section bg-ink-2">
       <div className="container-x">
-        <SectionHeader index="08" eyebrow="Before and after" id="ba-title" title={<>From ad-hoc experiments to <em className="text-lime">a repeatable system.</em></>} />
-        <div className="overflow-hidden rounded-card border border-line">
-          <div className="grid grid-cols-2 border-b border-line font-mono text-[0.68rem] uppercase tracking-[0.12em]">
-            <p className="px-3.5 py-3 text-faint md:px-8">Without a system</p>
-            <p className="border-l border-line px-3.5 py-3 text-lime md:px-8">With the Blueprint</p>
-          </div>
-          <ul className="divide-y divide-line">
-            {rows.map(([before, after]) => (
-              <li key={before} className="grid grid-cols-2">
-                <p className="px-3.5 py-3.5 text-sm text-muted line-through decoration-line-2 md:px-8 md:py-5 md:text-base">{before}</p>
-                <p className="border-l border-line bg-card px-3.5 py-3.5 text-sm md:px-8 md:py-5 md:text-base">{after}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="mt-4 text-sm text-faint">Results depend on your business, the tools you choose and how consistently you apply them.</p>
+        <SectionHeader
+          eyebrow="Before and after"
+          id="ba-title"
+          title={<>From ad-hoc tasks to <em className="text-lime">a repeatable routine.</em></>}
+          intro={<><Badge>Illustrative examples</Badge> <span className="ml-1">How the method could be applied to everyday tasks. These are not customer results.</span></>}
+        />
+        <ul className="grid gap-4 md:grid-cols-2">
+          {examples.map(({ icon: Icon, who, task, before, after, uses }) => (
+            <li key={who} className="reveal flex flex-col overflow-hidden rounded-card border border-line bg-card">
+              <div className="flex items-center gap-3 border-b border-line px-5 py-4 md:px-6">
+                <Icon aria-hidden className="size-5 text-lime" />
+                <h3 className="font-semibold">{who}</h3>
+                <span className="ml-auto font-mono text-[0.68rem] uppercase tracking-[0.1em] text-faint">{task}</span>
+              </div>
+              <div className="grid flex-1 sm:grid-cols-[1fr_auto_1fr]">
+                <div className="p-5 md:p-6">
+                  <p className="eyebrow text-faint">Before</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{before}</p>
+                </div>
+                <span aria-hidden className="hidden items-center text-lime sm:flex"><ArrowRight className="size-5" /></span>
+                <div className="border-t border-line bg-lime/[0.05] p-5 sm:border-l sm:border-t-0 md:p-6">
+                  <p className="eyebrow text-lime">With the Blueprint</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/90">{after}</p>
+                </div>
+              </div>
+              <p className="border-t border-line px-5 py-3 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted md:px-6">
+                <span className="text-faint">Uses:</span> {uses.join(" · ")}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-sm text-faint">Results depend on your business, the tools you choose and how consistently you apply them.</p>
       </div>
     </section>
   );

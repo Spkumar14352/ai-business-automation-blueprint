@@ -257,3 +257,52 @@ test.describe("single-product site", () => {
     await expect(page.getByText(/all products/i)).toHaveCount(0);
   });
 });
+
+test.describe("conversion polish", () => {
+  test("workflow walkthrough scores the complete enquiry and holds the incomplete one", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const demo = page.locator("#demo");
+    await demo.getByRole("button", { name: /run the walkthrough/i }).click();
+    await expect(demo.getByRole("status")).toContainText("Suggested score 92 of 100 (High)");
+    await demo.getByText("L-0002 · budget unknown").click();
+    await demo.getByRole("button", { name: /run the walkthrough/i }).click();
+    await expect(demo.getByRole("status")).toContainText(/no final score/i);
+    await expect(demo.getByRole("note")).toContainText(/not a live automation/i);
+    await expect(demo.getByRole("note")).toContainText(/manual triggers and synthetic sample data/i);
+  });
+
+  test("walkthrough is keyboard operable", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const run = page.locator("#demo").getByRole("button", { name: /run the walkthrough/i });
+    await run.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#demo").getByRole("status")).toContainText("92");
+  });
+
+  test("no empty testimonial section, no invented claims", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: /what buyers say/i })).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText(/money-back|guaranteed (savings|results)|you will (earn|save)|\d+\+? (happy )?customers|limited time|offer ends|was ₹/i);
+    await expect(page.locator("#examples").getByText(/illustrative examples/i)).toBeVisible();
+    await expect(page.locator("#examples").getByText(/not customer results/i)).toBeVisible();
+  });
+
+  test("pricing summarises the whole bundle", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator("#pricing");
+    await expect(card.getByText("Everything in the bundle")).toBeVisible();
+    await expect(card.getByText(/n8n Starter Automation Pack \(10 JSON starter templates\)/)).toBeVisible();
+    await expect(card.getByText(/One ZIP download with a private link/)).toBeVisible();
+  });
+
+  test("chapter explorer expands with page ranges", async ({ page }) => {
+    await page.goto("/");
+    const ch = page.locator("#chapters");
+    await expect(ch.getByText("Pages 4–8 · 5 pages")).toBeVisible();
+    await ch.getByRole("button", { name: /Building your AI toolkit on a budget/ }).click();
+    await expect(ch.getByText("Pages 9–15 · 7 pages")).toBeVisible();
+    await expect(ch.getByText("Pages 4–8 · 5 pages")).toBeHidden();
+  });
+});

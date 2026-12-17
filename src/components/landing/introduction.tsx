@@ -12,7 +12,7 @@ export function Introduction() {
     <section aria-labelledby="intro-title" className="section bg-ink-2">
       <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <p className="eyebrow flex items-center gap-3"><span className="text-lime">02</span><span aria-hidden className="h-px w-8 bg-line-2" />Why the Blueprint exists</p>
+          <p className="eyebrow flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-line-2" />Why the Blueprint exists</p>
           <h2 id="intro-title" className="mt-5 font-display text-display-lg text-balance">
             The bridge between <em className="text-lime">learning</em> about AI and <em className="text-lime">using</em> it.
           </h2>

@@ -65,7 +65,7 @@ export function ResourceShowcase() {
         {featured.length > 0 && (
           <div className="space-y-12 md:space-y-20">
             {featured.map((item, i) => (
-              <article key={item.slot} className="grid items-center gap-6 md:gap-12 lg:grid-cols-2">
+              <article key={item.slot} className="reveal grid items-center gap-6 md:gap-12 lg:grid-cols-2">
                 <SlotFigure slot={item.slot} sizes="(min-width: 1024px) 560px, 100vw" maxHeight={440} className={i % 2 === 1 ? "lg:order-2" : ""} />
                 <Copy item={item} />
               </article>

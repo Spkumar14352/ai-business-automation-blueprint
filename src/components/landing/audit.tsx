@@ -62,7 +62,7 @@ export function AutomationAudit() {
     <section id="audit" aria-labelledby="audit-title" className="section">
       <div className="container-x">
         <SectionHeader
-          index="07"
+         
           eyebrow="The audit"
           id="audit-title"
           title={<>Know what to automate <em className="text-lime">before you touch a tool.</em></>}

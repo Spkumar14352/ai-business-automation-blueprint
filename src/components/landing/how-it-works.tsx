@@ -11,7 +11,7 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" aria-labelledby="how-title" className="section">
       <div className="container-x">
-        <SectionHeader index="09" eyebrow="How it works" id="how-title" title={<>From audit to working process <em className="text-lime">in three moves.</em></>} />
+        <SectionHeader eyebrow="How it works" id="how-title" title={<>From audit to working process <em className="text-lime">in three moves.</em></>} />
         <ol className="relative grid gap-3 md:grid-cols-3 md:gap-4">
           <span aria-hidden className="absolute left-0 right-0 top-[3.25rem] hidden h-px bg-gradient-to-r from-lime/60 via-line-2 to-line md:block" />
           {steps.map(({ n, icon: Icon, title, body }) => (

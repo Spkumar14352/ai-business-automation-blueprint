@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Plus, Minus } from "lucide-react";
-import { chapters, resources } from "@/config/product";
+import { chapters, product, resources } from "@/config/product";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
 import { SlotFigure } from "./slot-image";
@@ -21,7 +22,6 @@ export function ChapterExplorer() {
       <div className="container-x grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeader
-            index="04"
             eyebrow="Inside the book"
             id="chapters-title"
             title={<>{chapters.length} chapters, from first audit to <em className="text-lime">working process.</em></>}
@@ -46,15 +46,7 @@ export function ChapterExplorer() {
             </p>
           </div>
         ) : titlesOnly ? (
-          <ol aria-label="Chapters" className="divide-y divide-line border-y border-line">
-            {chapters.map((c) => (
-              <li key={c.number} className="flex items-baseline gap-6 py-4">
-                <span className="w-10 font-mono text-sm tabular-nums text-faint"><span className="sr-only">Chapter </span>{String(c.number).padStart(2, "0")}</span>
-                <span className={`flex-1 font-display text-xl md:text-2xl ${c.title ? "" : "text-faint"}`}>{c.title ?? `Chapter ${c.number}: title to be confirmed`}</span>
-                {c.page != null && <span className="font-mono text-xs tabular-nums text-muted">p. {c.page}</span>}
-              </li>
-            ))}
-          </ol>
+          <TitleExplorer />
         ) : (
         <ol className="divide-y divide-line border-y border-line">
           {chapters.map((c) => {
@@ -101,5 +93,57 @@ export function ChapterExplorer() {
         )}
       </div>
     </section>
+  );
+}
+
+/** Titles and page numbers only (no approved summaries): an explorer with a book map and page ranges. */
+function TitleExplorer() {
+  const [open, setOpen] = useState<number | null>(1);
+  const total = product.pageCount;
+  const rows = chapters.map((c, i) => {
+    const next = chapters[i + 1]?.page ?? null;
+    const end = c.page != null && next != null ? next - 1 : null;
+    return { ...c, end, length: c.page != null && end != null ? end - c.page + 1 : null };
+  });
+  const longest = Math.max(...rows.map((r) => r.length ?? 0), 1);
+  return (
+    <div>
+      <div aria-hidden className="mb-5 flex h-2.5 overflow-hidden rounded-full bg-line">
+        {rows.map((r) => (
+          <span key={r.number} className={`h-full border-r border-ink-2 transition-colors ${open === r.number ? "bg-lime" : "bg-line-2"}`} style={{ flexGrow: r.length ?? 4 }} />
+        ))}
+      </div>
+      <p className="mb-4 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-faint">{chapters.length} chapters · {total}-page eBook · select a chapter to expand</p>
+      <ol aria-label="Chapters" className="divide-y divide-line border-y border-line">
+        {rows.map((c) => {
+          const isOpen = open === c.number;
+          const panelId = `chapter-panel-${c.number}`;
+          return (
+            <li key={c.number}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? null : c.number)}
+                className={`group flex w-full items-center gap-4 py-4 text-left transition-colors md:gap-6 ${isOpen ? "text-lime" : "hover:text-lime"}`}
+              >
+                <span className={`grid size-9 shrink-0 place-items-center rounded-[4px] border font-mono text-xs tabular-nums ${isOpen ? "border-lime bg-lime text-ink" : "border-line-2 text-faint"}`}><span className="sr-only">Chapter </span>{String(c.number).padStart(2, "0")}</span>
+                <span className="flex-1 font-display text-xl text-paper md:text-2xl">{c.title}</span>
+                {c.page != null && <span className="hidden font-mono text-xs tabular-nums text-muted sm:inline">p. {c.page}</span>}
+                <ChevronDown aria-hidden className={`size-4 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+              </button>
+              <div id={panelId} role="region" aria-label={`Chapter ${c.number} details`} hidden={!isOpen} className="pb-5 pl-[3.25rem] pr-2 md:pl-[3.75rem]">
+                <p className="text-sm text-muted">
+                  {c.page != null && c.end != null ? <>Pages {c.page}–{c.end} · {c.length} pages</> : c.page != null ? <>Starts on page {c.page}</> : null}
+                </p>
+                {c.length != null && (
+                  <div aria-hidden className="mt-2 h-1.5 max-w-sm overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full bg-lime" style={{ width: `${(c.length / longest) * 100}%` }} /></div>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
