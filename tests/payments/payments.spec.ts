@@ -130,7 +130,7 @@ test.describe("admin diagnostics", () => {
     await expect(d.getByText("authenticated (test keys)")).toBeVisible();
     await expect(d.getByText("found", { exact: true })).toBeVisible();
     await expect(d.getByText(/Live release blockers/)).toBeVisible();
-    await expect(d.getByText(/release.salesEnabled is false/)).toBeVisible();
+    await expect(d.getByText(/LAUNCH_MODE is not live/)).toBeVisible();
     await expect(d.getByText("Gumroad", { exact: false }).first()).toBeVisible();
     await page.screenshot({ path: "test-results/evidence/admin-diagnostics-desktop.png", fullPage: true });
   });
