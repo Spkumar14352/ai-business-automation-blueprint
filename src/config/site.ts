@@ -48,19 +48,19 @@ export const social: { label: string; href: string }[] = [];
  */
 export const policies = {
   /** Short refund summary, e.g. "7-day refund on request". */
-  refundSummary: null as string | null,
+  refundSummary: "Refunds for duplicate payments, non-delivery, faulty files or a product materially different from its description, reported within 7 days of purchase. Approved refunds usually take 5–7 business days." as string | null,
   /** What future updates the purchase includes. */
-  updatesSummary: null as string | null,
+  updatesSummary: "Free updates to this edition (version 1.x) are included. A new edition (version 2 or later) is not included." as string | null,
   /** Licence summary, e.g. "Use in your own business; no redistribution." */
-  licenceSummary: null as string | null,
+  licenceSummary: "For use in your own business only. You may not resell, share or redistribute the files." as string | null,
   /** Set true for each policy page after legal review. */
   approved: {
     privacy: false,
     terms: false,
     refund: false,
-    licence: false,
+    licence: true,
   },
-  lastUpdated: null as string | null,
+  lastUpdated: "22 December 2026" as string | null,
 };
 
 /**
@@ -70,11 +70,20 @@ export const policies = {
  */
 export const refundDraft = {
   /** Days after purchase within which issues should be reported. */
-  reportWindowDays: null as number | null,
+  reportWindowDays: 7 as number | null,
   /** Business days to resolve a delivery problem before a refund is offered. */
   resolveWithinBusinessDays: null as number | null,
   /** Typical days for a refund to reach the original payment method (provider-dependent). */
-  refundProcessingDays: null as number | null,
+  refundProcessingDays: "5–7 business" as string | number | null,
   /** Jurisdiction governing consumer rights statements. */
   jurisdiction: "India" as string | null,
+};
+
+/** Owner-confirmed legal details. null renders as "[to be confirmed]". */
+export const legal = {
+  /** City (and state) whose courts have jurisdiction, e.g. "Hyderabad, Telangana". */
+  courtCity: null as string | null,
+  /** Name of the grievance officer shown in the privacy policy. */
+  grievanceOfficer: null as string | null,
+  grievanceEmail: "prodxstoresupport@gmail.com",
 };
