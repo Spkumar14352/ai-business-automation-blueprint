@@ -23,6 +23,8 @@ export default function Licence() {
         <li>Resell, share, give away, sublicense or redistribute the files, or substantial parts of them, including inside other products, courses or templates.</li>
         <li>Share your private download link.</li>
       </ul>
+      <h2>Optional add-on: Business Communication Template Kit</h2>
+      <p>If you buy the Business Communication Template Kit with the Blueprint, the same licence applies to it: use and adapt the drafts in your own business, and do not resell, share or redistribute the template collection.</p>
     </LegalPage>
   );
 }

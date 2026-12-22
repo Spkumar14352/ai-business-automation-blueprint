@@ -37,6 +37,9 @@ export default function RefundPolicy() {
       <h2>How refunds are paid</h2>
       <p>Approved refunds go back to the original payment method. Processing usually takes <Tbc value={r.refundProcessingDays} suffix=" days" /> depending on the payment provider and your bank. When a refund is issued, access to the product download is withdrawn.</p>
 
+      <h2>Optional add-on: Business Communication Template Kit</h2>
+      <p>If you add the Business Communication Template Kit (₹199) at checkout, this same refund policy applies to it. If only the Kit is refunded, access to the Kit download is withdrawn and the Blueprint stays available. If the whole order is refunded, access to both is withdrawn.</p>
+
       <h2>How to request help</h2>
       <p>Email <a href={`mailto:${orderHelpEmail}`} className="text-paper underline">{orderHelpEmail}</a> with your order number (it starts with PXS-) and a description of the problem.</p>
     </LegalPage>
