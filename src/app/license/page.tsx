@@ -21,7 +21,6 @@ export default function Licence() {
       <h2>What you may not do</h2>
       <ul>
         <li>Resell, share, give away, sublicense or redistribute the files, or substantial parts of them, including inside other products, courses or templates.</li>
-        <li>Use the files to deliver work for clients or other businesses.</li>
         <li>Share your private download link.</li>
       </ul>
     </LegalPage>

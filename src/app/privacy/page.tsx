@@ -22,11 +22,11 @@ export default function Privacy() {
       <h2>Service providers</h2>
       <p>We use: Razorpay (payments, through the ProdXStore checkout at pay.prodxstore.com), Supabase (order database and private file storage), Vercel (website hosting) and Google Gmail (order and support emails, sent from prodxstoresupport@gmail.com). Each processes only the data it needs for that service.</p>
       <h2>Retention</h2>
-      <p>Order, payment and invoice records are kept for 8 years, as needed for accounting and tax records. Support messages are kept for 2 years after your last message. Launch-list entries are kept until you unsubscribe or ask us to delete them.</p>
+      <p>Order, payment and invoice records are kept for 8 years, as needed for accounting and tax records. Support messages are kept for 2 years after your last message.</p>
       <h2>Your rights</h2>
       <p>You can ask to access, correct or delete your personal data, or withdraw consent for marketing, by contacting us{support.email ? <> at {support.email}</> : null}.</p>
       <h2>Contact</h2>
-      <p>Grievance officer: <Tbc value={legal.grievanceOfficer} />, {legal.grievanceEmail}. We aim to acknowledge complaints within 48 hours.</p>
+      <p>Grievance officer: <Tbc value={legal.grievanceOfficer} />, {legal.grievanceEmail}.</p>
     </LegalPage>
   );
 }
