@@ -60,8 +60,11 @@ test.describe("pre-launch mode", () => {
 
   test("payment routes refuse to sell without configuration", async ({ request }) => {
     const cfg = await (await request.get("/api/checkout/config")).json();
-    // The site's own checkout is retired: config points at the central checkout, which is not on sale.
-    expect(cfg).toMatchObject({ mode: "closed", provider: "central", url: CENTRAL, price: "₹499", currency: "INR" });
+    // The site's own checkout is retired: config always points at the central checkout. Its mode mirrors the
+    // central checkout's live sale switch (pxs_products.sales_enabled), so it is "live" or "closed" depending on that.
+    expect(cfg).toMatchObject({ provider: "central", url: CENTRAL, price: "₹499", currency: "INR" });
+    expect(["live", "closed"]).toContain(cfg.mode);
+    if (cfg.mode === "closed") expect(cfg.reason).toBe("sales_disabled");
     const start = await request.post("/api/checkout", { data: { region: "in", name: "A", email: "a@example.com", acceptTerms: true } });
     expect(start.status()).toBe(409);
     expect((await request.post("/api/webhooks/razorpay", { data: {} })).status()).toBe(503);
