@@ -55,9 +55,9 @@ export const policies = {
   licenceSummary: "For use in your own business only. You may not resell, share or redistribute the files." as string | null,
   /** Set true for each policy page after legal review. */
   approved: {
-    privacy: false,
-    terms: false,
-    refund: false,
+    privacy: true,
+    terms: true,
+    refund: true,
     licence: true,
   },
   lastUpdated: "22 December 2026" as string | null,
@@ -72,7 +72,7 @@ export const refundDraft = {
   /** Days after purchase within which issues should be reported. */
   reportWindowDays: 7 as number | null,
   /** Business days to resolve a delivery problem before a refund is offered. */
-  resolveWithinBusinessDays: null as number | null,
+  resolveWithinBusinessDays: 3 as number | null,
   /** Typical days for a refund to reach the original payment method (provider-dependent). */
   refundProcessingDays: "5–7 business" as string | number | null,
   /** Jurisdiction governing consumer rights statements. */
@@ -82,8 +82,8 @@ export const refundDraft = {
 /** Owner-confirmed legal details. null renders as "[to be confirmed]". */
 export const legal = {
   /** City (and state) whose courts have jurisdiction, e.g. "Hyderabad, Telangana". */
-  courtCity: null as string | null,
+  courtCity: "Hyderabad" as string | null,
   /** Name of the grievance officer shown in the privacy policy. */
-  grievanceOfficer: null as string | null,
+  grievanceOfficer: "ProdXStore" as string | null,
   grievanceEmail: "prodxstoresupport@gmail.com",
 };
