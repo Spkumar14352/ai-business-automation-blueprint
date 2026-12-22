@@ -34,8 +34,8 @@ export type ResourceKey =
   | "bonuses";
 
 /**
- * Release gates. Both stay false until the owner accepts every mandatory
- * release gate (see docs/PHASE-2.md). Nothing in code flips them.
+ * Release gates. Turned on 22 Dec 2026 with explicit owner approval for the India (₹499)
+ * launch. To stop sales, set both to false (and pxs_products.sales_enabled=false).
  *  - published: the product may be shown as available / indexed as for sale.
  *  - salesEnabled: live (real-money) checkout may open.
  * Razorpay TEST mode on non-production deployments is independent of these
@@ -53,8 +53,8 @@ export const centralCheckout = {
 } as const;
 
 export const release = {
-  published: false,
-  salesEnabled: false,
+  published: true,
+  salesEnabled: true,
 } as const;
 
 export interface CountSpec {
