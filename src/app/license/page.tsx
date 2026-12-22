@@ -12,12 +12,16 @@ export default function Licence() {
       <p>This licence sets out how you may use {product.name} after purchase. {brand.publisher} keeps ownership and copyright in the product.</p>
       <h2>Summary</h2>
       <p><Tbc value={policies.licenceSummary} /></p>
-      <h2>Points the owner needs to decide</h2>
+      <h2>What you may do</h2>
       <ul>
-        <li>Whether use is limited to the buyer&apos;s own business, or also client work (freelancers and agencies).</li>
-        <li>Whether prompts and templates may be adapted and used in outputs shared publicly.</li>
-        <li>Number of users or devices per purchase.</li>
-        <li>Prohibition on reselling, sharing or redistributing the files themselves.</li>
+        <li>Use the eBook, prompts, workflows, agent templates and workbooks in your own business, and adapt them for that use.</li>
+        <li>Use the content you create with them (for example, text produced with the prompts) in your business, including publicly.</li>
+        <li>Keep copies for your own backup.</li>
+      </ul>
+      <h2>What you may not do</h2>
+      <ul>
+        <li>Resell, share, give away, sublicense or redistribute the files, or substantial parts of them, including inside other products, courses or templates.</li>
+        <li>Share your private download link.</li>
       </ul>
     </LegalPage>
   );

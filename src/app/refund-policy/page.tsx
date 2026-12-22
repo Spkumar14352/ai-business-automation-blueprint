@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/ui/legal-page";
 import { Tbc } from "@/components/ui/tbc";
-import { policies, refundDraft, support } from "@/config/site";
+import { orderHelpEmail, policies, refundDraft } from "@/config/site";
 import { product } from "@/config/product";
 
 export const metadata: Metadata = { title: "Refund Policy", alternates: { canonical: "/refund-policy" } };
@@ -13,7 +13,7 @@ export default function RefundPolicy() {
       <p>This policy covers {product.name}, a downloadable digital product. Because digital files can&apos;t be returned once downloaded, refunds are handled for the specific situations below rather than as an unconditional guarantee.</p>
 
       <h2>1. Duplicate payments</h2>
-      <p>If you were charged more than once for the same product, we will refund the duplicate charge in full once it is confirmed with the payment provider. Our checkout also refuses a second purchase from an email that already owns the product. Please contact us with the payment references.</p>
+      <p>If you were charged more than once for the same product, we will refund the duplicate charge in full once it is confirmed with the payment provider. Please contact us with the payment references.</p>
 
       <h2>2. Payment completed but product not delivered</h2>
       <p>If your payment succeeded but you did not receive access to the product, contact us within <Tbc value={r.reportWindowDays} suffix=" days" /> of purchase. We will first try to deliver the product. If we cannot deliver it within <Tbc value={r.resolveWithinBusinessDays} suffix=" business days" />, we will refund the payment in full.</p>
@@ -38,7 +38,7 @@ export default function RefundPolicy() {
       <p>Approved refunds go back to the original payment method. Processing usually takes <Tbc value={r.refundProcessingDays} suffix=" days" /> depending on the payment provider and your bank. When a refund is issued, access to the product download is withdrawn.</p>
 
       <h2>How to request help</h2>
-      <p>Use the <a href="/support" className="text-paper underline">support form</a>{support.email ? <> or email {support.email}</> : null} with your order reference and a description of the problem.</p>
+      <p>Email <a href={`mailto:${orderHelpEmail}`} className="text-paper underline">{orderHelpEmail}</a> with your order number (it starts with PXS-) and a description of the problem.</p>
     </LegalPage>
   );
 }

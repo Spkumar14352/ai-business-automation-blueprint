@@ -1,3 +1,4 @@
+import { policies } from "../src/config/site";
 import { test, expect } from "@playwright/test";
 
 const CENTRAL = "https://pay.prodxstore.com/checkout/ai-business-automation-blueprint";
@@ -201,10 +202,12 @@ test("support form is replaced by a status while no database is configured", asy
   await expect(page.locator("textarea")).toHaveCount(0);
 });
 
-test("legal pages are marked as drafts", async ({ page }) => {
-  for (const r of ["/privacy", "/terms", "/refund-policy", "/license"]) {
-    await page.goto(r);
-    await expect(page.getByText(/draft, not yet approved/i)).toBeVisible();
+test("legal pages show the draft marker exactly while not approved", async ({ page }) => {
+  const pages = { privacy: "/privacy", terms: "/terms", refund: "/refund-policy", licence: "/license" } as const;
+  for (const [key, route] of Object.entries(pages) as [keyof typeof pages, string][]) {
+    await page.goto(route);
+    await expect(page.getByText(/draft, not yet approved/i)).toHaveCount(policies.approved[key] ? 0 : 1);
+    if (policies.approved[key]) await expect(page.getByText("[to be confirmed]")).toHaveCount(0);
   }
 });
 
