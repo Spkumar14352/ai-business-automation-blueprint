@@ -50,6 +50,7 @@ export const centralCheckout = {
   url: "https://pay.prodxstore.com/checkout/ai-business-automation-blueprint",
   productApi: "https://xjqbhktzhhivbpgnqwgm.supabase.co/rest/v1/pxs_products?slug=eq.ai-business-automation-blueprint&select=sales_enabled,price_paise,is_active",
   publishableKey: "sb_publishable_rTmxuh-mF0wnGzqOV2VEQA_3zYCZMc_",
+  offersApi: "https://xjqbhktzhhivbpgnqwgm.supabase.co/functions/v1/pxs-checkout",
 } as const;
 
 export const release = {
