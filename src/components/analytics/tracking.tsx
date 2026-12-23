@@ -64,7 +64,11 @@ export function Tracking() {
         const n: Fbq = function (...args: unknown[]) { if (n.callMethod) n.callMethod(...args); else n.queue!.push(args); } as Fbq;
         n.queue = []; n.loaded = true; n.version = "2.0"; n.push = n;
         window.fbq = n; window._fbq = n;
-        const s = document.createElement("script"); s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      }
+      // Add Meta's script even if something else (e.g. a browser extension) already defined an fbq stub.
+      const src = "https://connect.facebook.net/en_US/fbevents.js";
+      if (!document.querySelector(`script[src="${src}"]`)) {
+        const s = document.createElement("script"); s.async = true; s.src = src;
         document.head.appendChild(s);
       }
       window.fbq("init", cfg.pixelId); window.fbq("track", "PageView");

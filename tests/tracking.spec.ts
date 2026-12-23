@@ -68,4 +68,18 @@ test.describe("with the pixel switched on", () => {
     await page.locator("[data-cookie-settings] button").click();
     await expect(page.locator("#consentbar")).toBeVisible();
   });
+
+  test("an existing fbq stub (e.g. from an extension) does not stop Meta's script loading", async ({ page }) => {
+    let loads = 0;
+    await page.route("https://connect.facebook.net/**", (r) => { loads++; return r.fulfill({ body: "", contentType: "text/javascript" }); });
+    await page.addInitScript(() => {
+      const n = function (...a: unknown[]) { (n as unknown as { queue: unknown[] }).queue.push(a); } as unknown as { queue: unknown[]; loaded: boolean; version: string };
+      n.queue = []; n.loaded = true; n.version = "2.0";
+      (window as unknown as { fbq: unknown }).fbq = n;
+    });
+    await page.goto("/");
+    await page.locator("#consentbar").getByRole("button", { name: "Allow" }).click();
+    await expect.poll(() => loads).toBe(1);
+    expect((await queue(page))[0]).toEqual(["init", "TESTPIXEL"]);
+  });
 });
