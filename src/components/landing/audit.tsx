@@ -78,7 +78,7 @@ export function AutomationAudit() {
                 const a = answers[t.id];
                 const v = verdict(a.f, a.j);
                 return (
-                  <li key={t.id} className="grid grid-cols-2 gap-x-2 gap-y-2.5 px-4 py-3.5 md:grid-cols-[1.6fr_1fr_1.2fr_0.9fr] md:items-center md:gap-4 md:px-5 md:py-4">
+                  <li key={t.id} className="grid grid-cols-[3fr_5fr] gap-x-2 gap-y-2.5 px-4 py-3.5 md:grid-cols-[1.6fr_1fr_1.2fr_0.9fr] md:items-center md:gap-4 md:px-5 md:py-4">
                     <div className="col-span-2 flex items-start justify-between gap-3 md:col-span-1 md:block">
                       <div>
                       <p className="font-medium">{t.label}</p>

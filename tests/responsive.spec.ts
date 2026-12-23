@@ -63,7 +63,7 @@ test.describe("responsive", () => {
     await open(page, 390);
     const bar = page.locator("div.fixed.bottom-0");
     await expect(bar).toHaveAttribute("aria-hidden", "true");
-    await page.locator("#audit").scrollIntoViewIfNeeded();
+    await page.locator("#examples").scrollIntoViewIfNeeded();
     await expect(bar).toHaveAttribute("aria-hidden", "false");
     await page.locator("#pricing").scrollIntoViewIfNeeded();
     await expect(bar).toHaveAttribute("aria-hidden", "true");
@@ -71,6 +71,7 @@ test.describe("responsive", () => {
 
   test("automation assessment works with keyboard on mobile width", async ({ page }) => {
     await open(page, 360);
+    await page.goto("/details#audit");
     const select = page.getByLabel("Nature of the work: Responding to customer enquiries");
     await select.focus();
     await select.selectOption("personal");

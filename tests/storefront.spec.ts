@@ -129,7 +129,7 @@ test("FAQ accordion is keyboard operable", async ({ page }) => {
 });
 
 test("automation audit updates its result", async ({ page }) => {
-  await page.goto("/#audit");
+  await page.goto("/details#audit");
   const result = page.locator("aside[aria-labelledby='audit-result']");
   await expect(result.getByText("Responding to customer enquiries")).toBeVisible();
   await page.getByLabel("Nature of the work: Responding to customer enquiries").selectOption("personal");
@@ -174,6 +174,7 @@ test("manifest v1.1 content, actual previews and the free sample", async ({ page
   await expect(page.getByText(/table of contents pending approval/i)).toHaveCount(0);
   // all 10 bonus resources, including the n8n pack
   await expect(page.locator("#bonuses li")).toHaveCount(10);
+  await page.locator("#bonuses summary").click();
   await expect(page.locator("#bonuses").getByText("n8n Starter Automation Pack")).toBeVisible();
   await expect(page.getByText(/title to be confirmed/i)).toHaveCount(0);
   // actual eBook pages in one gallery tab (no empty tabs)
@@ -197,6 +198,23 @@ test("owner-confirmed counts are shown without planned labels", async ({ page })
   await page.goto("/details");
   await expect(page.getByText("Automate Your Business. Build Your AI Workforce. Work Smarter.")).toBeVisible();
   await expect(page.getByText("Edition 1.0")).toBeVisible();
+});
+
+test("home page stays short: package described once, price before the detail sections", async ({ page }) => {
+  await page.goto("/");
+  // 14 sections, plus the checkout add-on while the central checkout offers it.
+  expect(await page.locator("main > section:not(#checkout-addon)").count()).toBeLessThanOrEqual(14);
+  const top = (id: string) => page.locator(id).evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
+  expect(await top("#included")).toBeLessThan(await top("#pricing"));
+  for (const id of ["#demo", "#sample", "#chapters", "#preview", "#examples", "#faq"]) expect(await top("#pricing"), id).toBeLessThan(await top(id));
+});
+
+test("policies are linked beside the purchase button", async ({ page }) => {
+  await page.goto("/");
+  const links = page.locator("#pricing").getByRole("navigation", { name: "Before you buy" });
+  for (const [name, href] of [["Refund policy", "/refund-policy"], ["Licence", "/license"], ["Support", "/support"]]) {
+    await expect(links.getByRole("link", { name })).toHaveAttribute("href", href);
+  }
 });
 
 test("support form is replaced by a status while no database is configured", async ({ page }) => {

@@ -80,11 +80,11 @@ export function PreviewStudio() {
               </div>
             </div>
           ) : (
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:p-0 lg:grid-cols-3">
               {active.assets.map((a, i) => (
-                <li key={a.src}>
+                <li key={a.src} className="w-[72%] shrink-0 snap-start sm:w-auto">
                   <button type="button" onClick={() => setLightbox(i)} className="group relative block w-full overflow-hidden rounded-card border border-line bg-card" aria-label={`Open preview: ${a.alt}`}>
-                    <Image src={a.src} alt={a.alt} width={a.width} height={a.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]" />
+                    <Image src={a.src} alt={a.alt} width={a.width} height={a.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 72vw" className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]" />
                     <span className="absolute right-3 top-3 grid size-8 place-items-center rounded-[3px] bg-ink/80"><Expand aria-hidden className="size-4" /></span>
                   </button>
                 </li>

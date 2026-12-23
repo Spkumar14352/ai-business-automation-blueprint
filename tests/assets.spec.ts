@@ -4,7 +4,7 @@ import { test, expect, type Page } from "@playwright/test";
 // The empty / added / replaced / removed / invalid scenarios are covered at
 // generator level in tests/assets/registry.test.mjs.
 
-const SLOTS = ["heroBundle", "heroBackground", "ebookCover", "excelWorkbooks", "promptVault", "agentTemplates", "workflowLibrary", "n8nStarterPack", "ebookInterior", "freeSample", "completeBundle"];
+const SLOTS = ["heroBundle", "heroBackground", "excelWorkbooks", "promptVault", "agentTemplates", "workflowLibrary", "n8nStarterPack", "ebookInterior", "freeSample", "completeBundle"];
 
 async function loadAll(page: Page) {
   await page.goto("/");
@@ -13,14 +13,15 @@ async function loadAll(page: Page) {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
-test("every slot renders its image in the right section", async ({ page }) => {
+test("every slot renders its image in the right section", async ({ page, isMobile }) => {
   await loadAll(page);
   for (const s of SLOTS) await expect(page.locator(`[data-slot="${s}"]`).first(), s).toBeAttached();
   await expect(page.locator("#overview [data-slot=heroBackground]")).toBeAttached();
   await expect(page.locator("#resources [data-slot=n8nStarterPack]")).toBeVisible();
   await expect(page.locator("#chapters [data-slot=ebookInterior]")).toBeVisible();
   await expect(page.locator("#sample [data-slot=freeSample]")).toBeVisible();
-  await expect(page.locator("#pricing [data-slot=completeBundle]")).toBeVisible();
+  // Phones already show the bundle in the hero, so the pricing copy is desktop-only.
+  await expect(page.locator("#pricing [data-slot=completeBundle]")).toBeVisible({ visible: !isMobile });
   const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src));
   expect(broken).toEqual([]);
 });
@@ -31,10 +32,11 @@ test("mockups are labelled; actual previews are separate", async ({ page }) => {
   await expect(page.locator("#resources figcaption", { hasText: "Illustrative mockup · not a screenshot of the actual Excel files" })).toBeVisible();
   await expect(page.locator("#resources figcaption", { hasText: "Configuration templates, not deployed agents" })).toBeVisible();
   await expect(page.locator("#resources figcaption", { hasText: /n8n import and runtime testing pending/i })).toBeVisible();
-  await expect(page.locator("[data-slot=ebookCover] figcaption")).toContainText(/eBook PDF keeps its own cover/i);
   await expect(page.locator("#preview").getByText(/actual pages from the package, not mockups/i)).toBeVisible();
   await expect(page.locator("#preview ul img")).toHaveCount(3);
   await expect(page.locator("#preview").getByText(/mention nine companion resources/i)).toBeVisible();
+  await page.goto("/details");
+  await expect(page.locator("[data-slot=ebookCover] figcaption")).toContainText(/eBook PDF keeps its own cover/i);
 });
 
 test("text-heavy graphics link to their full-size file", async ({ page, request }) => {

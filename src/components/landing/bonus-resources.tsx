@@ -1,8 +1,9 @@
-import { Sheet, BookOpenText, Braces, Gift } from "lucide-react";
+import { Sheet, BookOpenText, Braces, ChevronDown, Gift } from "lucide-react";
 import { bonusItems, product } from "@/config/product";
 
 /**
- * The ten bonus resources from the approved manifest, grouped by what they are.
+ * The full bonus list from the approved manifest, grouped by what each is. Collapsed by default,
+ * because the showcase above already presents the same items.
  * Renders nothing until they are imported. Exactly one <li> per bonus.
  */
 export function BonusResources() {
@@ -14,18 +15,19 @@ export function BonusResources() {
   ].filter((g) => g.items.length > 0);
   let n = 0;
   return (
-    <section id="bonuses" aria-labelledby="bonuses-title" className="section">
-      <div className="container-x">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
-          <div className="max-w-2xl">
-            <p className="eyebrow flex items-center gap-3"><Gift aria-hidden className="size-4 text-lime" /><span aria-hidden className="h-px w-8 bg-line-2" />Included bonuses</p>
-            <h2 id="bonuses-title" className="mt-4 font-display text-display-lg text-balance">{bonusItems.length} bonus resources, <em className="text-lime">included in the price.</em></h2>
-          </div>
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-faint">IDs BR-001 to BR-{String(bonusItems.length).padStart(3, "0")}</p>
-        </div>
+    <details id="bonuses" className="group mt-10 rounded-card border border-line bg-card/50 md:mt-16">
+      <summary className="flex cursor-pointer list-none items-center gap-3 p-5 hover:bg-card md:p-6 [&::-webkit-details-marker]:hidden">
+        <Gift aria-hidden className="size-5 shrink-0 text-lime" />
+        <span className="flex-1">
+          <span className="block font-semibold">See all {bonusItems.length} bonus resources</span>
+          <span className="block text-sm text-muted">Included in the price: the workbooks and packs above, with formats</span>
+        </span>
+        <ChevronDown aria-hidden className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="border-t border-line p-4 md:p-6">
         <div className="grid gap-4 lg:grid-cols-3">
           {groups.map(({ key, icon: Icon, title, note, items }) => (
-            <div key={key} className={`reveal flex flex-col rounded-card border p-5 md:p-6 ${key === "n8n" ? "border-lime/50 bg-lime/[0.05] accent-glow" : "border-line bg-card"}`}>
+            <div key={key} className={`flex flex-col rounded-card border p-5 md:p-6 ${key === "n8n" ? "border-lime/50 bg-lime/[0.05] accent-glow" : "border-line bg-card"}`}>
               <div className="flex items-center gap-3">
                 <span className="grid size-10 place-items-center rounded-[4px] border border-line-2 bg-ink text-lime"><Icon aria-hidden className="size-5" /></span>
                 <div>
@@ -51,8 +53,7 @@ export function BonusResources() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-sm text-muted">{product.notIncluded}</p>
       </div>
-    </section>
+    </details>
   );
 }

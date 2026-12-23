@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Check, Info, Package } from "lucide-react";
 import { useStore } from "@/components/layout/store-provider";
 import { product, resources } from "@/config/product";
+import { brand } from "@/config/site";
 import { PrimaryCta, useCheckoutCta } from "./cta";
 import { InterestForm } from "./interest-form";
 import { SlotFigure } from "./slot-image";
@@ -24,6 +26,13 @@ const notes = [
   "Applicable taxes may vary by location and are shown at checkout.",
 ];
 
+const assurances = [
+  { href: "/refund-policy", label: "Refund policy" },
+  { href: "/license", label: "Licence" },
+  { href: "/support", label: "Support" },
+  { href: "/about", label: `About ${brand.publisher}` },
+];
+
 export function Pricing({ counts }: { counts: Record<string, number | null> }) {
   const { price, pricing, launchListOpen } = useStore();
   const cta = useCheckoutCta();
@@ -34,7 +43,7 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
           <p className="eyebrow flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-line-2" />Pricing</p>
           <h2 id="pricing-title" className="mt-5 font-display text-display-lg text-balance">One package. <em className="text-lime">One payment.</em></h2>
           <p className="mt-4 leading-relaxed text-muted md:mt-6 md:text-lg">Everything in the Blueprint for one payment of {price} (INR). Available to customers in India.</p>
-          <SlotFigure slot="completeBundle" sizes="(min-width: 1024px) 480px, 100vw" maxHeight={360} className="mt-8" />
+          <SlotFigure slot="completeBundle" sizes="(min-width: 1024px) 480px, 100vw" maxHeight={360} className="mt-8 hidden lg:block" />
           <PricingNotes className="mt-8 hidden lg:block" />
         </div>
 
@@ -87,6 +96,11 @@ export function Pricing({ counts }: { counts: Record<string, number | null> }) {
               </>
             )}
           </div>
+          <nav aria-label="Before you buy" className="mt-5 flex flex-wrap items-center gap-x-5 border-t border-line pt-3 text-sm text-muted">
+            {assurances.map((l) => (
+              <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-paper">{l.label}</Link>
+            ))}
+          </nav>
         </div>
         <PricingNotes className="lg:hidden" />
       </div>
