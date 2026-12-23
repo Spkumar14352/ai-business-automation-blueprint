@@ -12,7 +12,8 @@ export async function GET() {
   if (!localCheckoutEnabled()) {
     // Central checkout: buttons link to pay.prodxstore.com; "live" only when it is on sale there.
     const open = await centralSalesOpen();
-    return json({ mode: open ? "live" : "closed", reason: open ? undefined : "sales_disabled", provider: "central", url: centralCheckout.url, ...base });
+    const mode = open === null ? "unknown" : open ? "live" : "closed";
+    return json({ mode, reason: open === false ? "sales_disabled" : undefined, provider: "central", url: centralCheckout.url, ...base });
   }
   return json({ ...checkoutAvailability(), provider: "local", url: "/checkout?region=in", ...base });
 }

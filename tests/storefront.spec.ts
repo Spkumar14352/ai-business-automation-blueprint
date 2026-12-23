@@ -1,4 +1,5 @@
 import { policies } from "../src/config/site";
+import { initialCheckoutState, resolveCheckoutState } from "../src/lib/checkout-state";
 import { test, expect } from "@playwright/test";
 
 const CENTRAL = "https://pay.prodxstore.com/checkout/ai-business-automation-blueprint";
@@ -63,7 +64,8 @@ test.describe("pre-launch mode", () => {
     // The site's own checkout is retired: config always points at the central checkout. Its mode mirrors the
     // central checkout's live sale switch (pxs_products.sales_enabled), so it is "live" or "closed" depending on that.
     expect(cfg).toMatchObject({ provider: "central", url: CENTRAL, price: "₹499", currency: "INR" });
-    expect(["live", "closed"]).toContain(cfg.mode);
+    // "unknown" when the central checkout can't be reached (for example, a test run without network).
+    expect(["live", "closed", "unknown"]).toContain(cfg.mode);
     if (cfg.mode === "closed") expect(cfg.reason).toBe("sales_disabled");
     const start = await request.post("/api/checkout", { data: { region: "in", name: "A", email: "a@example.com", acceptTerms: true } });
     expect(start.status()).toBe(409);
@@ -207,6 +209,22 @@ test("home page stays short: package described once, price before the detail sec
   const top = (id: string) => page.locator(id).evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
   expect(await top("#included")).toBeLessThan(await top("#pricing"));
   for (const id of ["#demo", "#sample", "#chapters", "#preview", "#examples", "#faq"]) expect(await top("#pricing"), id).toBeLessThan(await top(id));
+});
+
+test("a launched site never shows 'not on sale' while loading or when the status is unavailable", () => {
+  expect(initialCheckoutState("live")).toBe("live");
+  expect(resolveCheckoutState("live", undefined)).toBe("live");
+  expect(resolveCheckoutState("live", "unknown")).toBe("live");
+  // An explicit "closed" from the central checkout still stops the sale wording.
+  expect(resolveCheckoutState("live", "closed")).toBe("closed");
+  // Pre-launch never claims to be on sale by itself.
+  expect(initialCheckoutState("prelaunch")).toBe("loading");
+  expect(resolveCheckoutState("prelaunch", "unknown")).toBe("closed");
+});
+
+test("pricing has no variable-tax wording", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#pricing")).not.toContainText(/applicable taxes/i);
 });
 
 test("policies are linked beside the purchase button", async ({ page }) => {
