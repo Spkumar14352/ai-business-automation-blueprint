@@ -4,20 +4,21 @@ import { centralCheckout } from "@/config/product";
 
 /**
  * Live-sale status of this product in the central ProdXStore checkout (pxs_products.sales_enabled).
- * Read-only public data. Any error or timeout counts as "not on sale".
+ * Read-only public data. null means the checkout did not answer (error or timeout),
+ * which is different from an explicit "not on sale".
  */
-export async function centralSalesOpen(): Promise<boolean> {
+export async function centralSalesOpen(): Promise<boolean | null> {
   try {
     const res = await fetch(centralCheckout.productApi, {
       headers: { apikey: centralCheckout.publishableKey },
       signal: AbortSignal.timeout(3000),
       cache: "no-store",
     });
-    if (!res.ok) return false;
+    if (!res.ok) return null;
     const [p] = (await res.json()) as { sales_enabled?: boolean; is_active?: boolean; price_paise?: number }[];
     return Boolean(p?.is_active && p?.sales_enabled && p?.price_paise === 49900);
   } catch {
-    return false;
+    return null;
   }
 }
 

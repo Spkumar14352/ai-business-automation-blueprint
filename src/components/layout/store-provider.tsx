@@ -1,5 +1,6 @@
 "use client";
 
+import { initialCheckoutState, resolveCheckoutState, type CheckoutState } from "@/lib/checkout-state";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { regions, formatPrice, type RegionPricing } from "@/config/pricing";
 import type { LaunchMode } from "@/lib/launch-types";
@@ -8,11 +9,10 @@ import { centralCheckout } from "@/config/product";
 const CENTRAL_URL = centralCheckout.url;
 
 /**
- * India checkout state, read from /api/checkout/config (server-side
- * checkoutAvailability() is the only authority). "loading" until it answers;
- * any error is treated as closed.
+ * India checkout state, read from /api/checkout/config. The rules for what shows
+ * before it answers, or when it can't, are in lib/checkout-state.ts.
  */
-export type CheckoutState = "loading" | "test" | "live" | "closed";
+export type { CheckoutState };
 
 interface StoreState {
   mode: LaunchMode;
@@ -32,20 +32,20 @@ interface StoreState {
 const StoreContext = createContext<StoreState | null>(null);
 
 export function StoreProvider({ mode, launchListOpen, children }: { mode: LaunchMode; launchListOpen: boolean; children: ReactNode }) {
-  const [checkout, setCheckout] = useState<CheckoutState>("loading");
+  const [checkout, setCheckout] = useState<CheckoutState>(() => initialCheckoutState(mode));
   const [checkoutUrl, setCheckoutUrl] = useState<string>(CENTRAL_URL);
   useEffect(() => {
     let alive = true;
     fetch("/api/checkout/config", { cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<{ mode?: string; url?: string }>) : { mode: "closed", url: undefined }))
+      .then((r) => (r.ok ? (r.json() as Promise<{ mode?: string; url?: string }>) : { mode: undefined, url: undefined }))
       .then((c) => {
         if (!alive) return;
-        setCheckout(c.mode === "test" || c.mode === "live" ? c.mode : "closed");
+        setCheckout(resolveCheckoutState(mode, c.mode));
         if (c.url) setCheckoutUrl(c.url);
       })
-      .catch(() => alive && setCheckout("closed"));
+      .catch(() => alive && setCheckout(resolveCheckoutState(mode, undefined)));
     return () => { alive = false; };
-  }, []);
+  }, [mode]);
 
   const value = useMemo<StoreState>(() => {
     const pricing = regions.in;

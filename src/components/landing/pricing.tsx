@@ -23,7 +23,6 @@ const notes = [
   "One-time purchase. No recurring subscription to the eBook.",
   "Complete digital product package, delivered as downloadable files.",
   "Third-party AI tools may have their own separate charges.",
-  "Applicable taxes may vary by location and are shown at checkout.",
 ];
 
 const assurances = [

@@ -8,7 +8,8 @@ import { buttonClass } from "@/components/ui/button";
  * Label and target for every purchase button. All buttons go to the central ProdXStore checkout
  * (pay.prodxstore.com/checkout/ai-business-automation-blueprint), which alone decides price and sale.
  *  - live:   "Buy Now — ₹499" (the product is on sale in the central checkout)
- *  - closed / loading: "Checkout — ₹499", with "not on sale yet" shown beside it
+ *           Also shown while the status loads or is unavailable on a launched site (see lib/checkout-state.ts)
+ *  - closed, or loading in pre-launch: "Checkout — ₹499", with "not on sale yet" shown beside it
  *  - test:   local payment test suite only (LOCAL_CHECKOUT=yes), never on Vercel
  */
 export function useCheckoutCta(): { state: CheckoutState; label: string; short: string; href: string; open: boolean } {
