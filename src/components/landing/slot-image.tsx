@@ -43,7 +43,7 @@ export function SlotFigure({
           {img.zoom && (
             <>
               {img.caption && <span aria-hidden> · </span>}
-              <a href={img.src} target="_blank" rel="noopener" className="text-muted underline-offset-2 hover:text-paper hover:underline">View full size<span className="sr-only">: {img.alt} (opens in a new tab)</span></a>
+              <a href={img.src} target="_blank" rel="noopener" className="inline-block py-1.5 text-muted underline-offset-2 hover:text-paper hover:underline">View full size<span className="sr-only">: {img.alt} (opens in a new tab)</span></a>
             </>
           )}
         </figcaption>

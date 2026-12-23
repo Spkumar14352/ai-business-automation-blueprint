@@ -10,10 +10,10 @@ import { useCheckoutCta } from "@/components/landing/cta";
 
 export const navLinks = [
   { href: "/#included", label: "What's included" },
+  { href: "/#pricing", label: "Pricing" },
   { href: "/#demo", label: "Demo" },
   { href: "/#sample", label: "Free sample" },
   { href: "/#preview", label: "Book preview" },
-  { href: "/#pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
 ];
 

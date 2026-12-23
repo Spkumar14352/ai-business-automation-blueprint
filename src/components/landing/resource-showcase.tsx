@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { bonusById, bonusItems, product } from "@/config/product";
 import { slotImage, type SlotKey } from "@/config/asset-registry";
 import { SectionHeader } from "@/components/ui/section-header";
+import { BonusResources } from "./bonus-resources";
 import { SlotFigure } from "./slot-image";
 
 interface Item {
@@ -18,10 +19,10 @@ interface Item {
 }
 
 /**
- * Resource showcase. All copy comes from the product manifest (v1.1).
- * Items whose image exists render as alternating image-and-text rows; items
- * without an image render as compact cards, so a missing image never leaves an
- * empty frame.
+ * What's included. All copy comes from the product manifest (v1.1).
+ * The workbooks and the n8n pack are image-and-text rows; the three packs sit between them
+ * as cards (a swipeable strip on phones). SlotFigure renders nothing when an image is
+ * missing, so a missing image never leaves an empty frame.
  */
 export function ResourceShowcase() {
   const workbooks = bonusItems.filter((b) => /^XLSX/i.test(b.format ?? ""));
@@ -50,38 +51,45 @@ export function ResourceShowcase() {
       ),
     },
   ];
-  const featured = items.filter((i) => slotImage(i.slot));
-  const compact = items.filter((i) => !slotImage(i.slot));
+  const isRow = (i: Item) => i.slot === "excelWorkbooks" || i.slot === "n8nStarterPack";
+  const [firstRow, lastRow] = items.filter(isRow);
+  const packs = items.filter((i) => !isRow(i));
 
   return (
-    <section id="resources" aria-labelledby="resources-title" className="section bg-ink-2">
+    <section id="included" aria-labelledby="resources-title" className="section bg-ink-2">
       <div className="container-x">
         <SectionHeader
-          eyebrow="Inside the toolkit"
+          eyebrow="What's included"
           id="resources-title"
-          title={<>The resources, <em className="text-lime">up close.</em></>}
-          intro="What each part of the package contains, as listed in the product manifest."
+          title={<>Practical resources, <em className="text-lime">not just pages.</em></>}
+          intro={`The ${product.pageCount}-page eBook, plus everything below. Every part is built to be adapted and reused in your own business.`}
         />
-        {featured.length > 0 && (
-          <div className="space-y-12 md:space-y-20">
-            {featured.map((item, i) => (
-              <article key={item.slot} className="reveal grid items-center gap-6 md:gap-12 lg:grid-cols-2">
-                <SlotFigure slot={item.slot} sizes="(min-width: 1024px) 560px, 100vw" maxHeight={440} className={i % 2 === 1 ? "lg:order-2" : ""} />
-                <Copy item={item} />
-              </article>
-            ))}
-          </div>
-        )}
-        {compact.length > 0 && (
-          <ul className={`grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3 ${featured.length ? "mt-12 md:mt-20" : ""}`}>
-            {compact.map((item) => (
-              <li key={item.slot} className="rounded-card border border-line bg-card p-5 md:p-6"><Copy item={item} compact /></li>
+        <div id="resources" className="space-y-10 md:space-y-20">
+          <Row item={firstRow} />
+          <ul aria-label="Prompt, agent and workflow packs" className="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:p-0">
+            {packs.map((item) => (
+              <li key={item.slot} className="w-[82%] shrink-0 snap-start rounded-card border border-line bg-card p-4 md:w-auto md:p-6">
+                <SlotFigure slot={item.slot} sizes="(min-width: 768px) 380px, 80vw" maxHeight={300} className="mb-5" />
+                <Copy item={item} compact />
+              </li>
             ))}
           </ul>
-        )}
+          <Row item={lastRow} flip />
+        </div>
+        <BonusResources />
         <p className="mt-8 text-sm text-muted">{product.notIncluded}</p>
       </div>
     </section>
+  );
+}
+
+function Row({ item, flip = false }: { item: Item; flip?: boolean }) {
+  const hasImage = Boolean(slotImage(item.slot));
+  return (
+    <article className={`reveal grid items-center gap-6 md:gap-12 ${hasImage ? "lg:grid-cols-2" : ""}`}>
+      <SlotFigure slot={item.slot} sizes="(min-width: 1024px) 560px, 100vw" maxHeight={440} className={flip ? "lg:order-2" : ""} />
+      <Copy item={item} />
+    </article>
   );
 }
 

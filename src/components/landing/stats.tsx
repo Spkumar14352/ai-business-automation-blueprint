@@ -20,20 +20,20 @@ export function Stats({ mode }: { mode: LaunchMode }) {
   return (
     <section aria-label="Product contents at a glance" className="border-y border-line bg-ink-2">
       <div className="container-x py-8 md:py-12">
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6 md:gap-4">
-          <li className="reveal flex flex-col justify-between rounded-card border border-lime/50 bg-lime p-5 text-ink">
+        <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-6 md:gap-4">
+          <li className="reveal flex flex-col justify-between rounded-card border border-lime/50 bg-lime p-4 text-ink md:p-5">
             <BookOpen aria-hidden className="size-5" />
-            <div className="mt-4">
-              <p className="font-display text-5xl leading-none tabular-nums md:text-6xl">{product.pageCount}</p>
+            <div className="mt-3 md:mt-4">
+              <p className="font-display text-4xl leading-none tabular-nums md:text-6xl">{product.pageCount}</p>
               <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink/80">Page premium eBook</p>
             </div>
           </li>
           {items.map(({ k, icon: Icon, note, spec, value }) => (
-            <li key={k} className="reveal flex flex-col rounded-card border border-line bg-card p-5 transition-colors hover:border-lime/50">
+            <li key={k} className="reveal flex flex-col rounded-card border border-line bg-card p-4 transition-colors hover:border-lime/50 md:p-5">
               <Icon aria-hidden className="size-5 text-lime" />
-              <p className="mt-4 font-display text-5xl leading-none tabular-nums">{value}</p>
+              <p className="mt-3 font-display text-4xl leading-none tabular-nums md:mt-4 md:text-5xl">{value}</p>
               <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-paper/90">{spec.unit}</p>
-              <p className="mt-2 text-xs leading-relaxed text-faint">{note}</p>
+              <p className="mt-2 hidden text-xs leading-relaxed text-faint md:block">{note}</p>
             </li>
           ))}
         </ul>

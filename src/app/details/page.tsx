@@ -8,6 +8,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProductJsonLd } from "@/components/product/json-ld";
 import { PrimaryCta } from "@/components/landing/cta";
+import { AutomationAudit } from "@/components/landing/audit";
+import { SlotFigure } from "@/components/landing/slot-image";
 import { PriceLine } from "@/components/landing/price-line";
 
 export const metadata: Metadata = {
@@ -64,9 +66,11 @@ export default function ProductDetail() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-sm text-muted">Full chapter list, previews and the automation audit are on the <Link href="/#chapters" className="text-paper underline underline-offset-4">product overview</Link>.</p>
+          <p className="mt-4 text-sm text-muted">The full chapter list and page previews are on the <Link href="/#chapters" className="text-paper underline underline-offset-4">product overview</Link>.</p>
+          <SlotFigure slot="ebookCover" sizes="220px" maxHeight={330} className="mt-8 w-fit max-w-[220px]" />
         </aside>
       </div>
+      <AutomationAudit />
     </>
   );
 }

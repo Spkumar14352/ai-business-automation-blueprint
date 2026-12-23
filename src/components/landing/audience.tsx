@@ -29,6 +29,9 @@ export function Audience() {
             <ul className="mt-4 space-y-2.5 text-sm text-muted md:mt-6 md:space-y-3 md:text-base">
               {notFor.map((i) => <li key={i} className="flex gap-2.5"><X aria-hidden className="mt-0.5 size-4 shrink-0 text-faint" />{i}</li>)}
             </ul>
+            <p className="mt-5 border-t border-line pt-4 text-sm leading-relaxed text-muted">
+              The Blueprint isn&apos;t software and doesn&apos;t run your business for you. You choose the tools, set up the workflows and review what the AI produces.
+            </p>
           </div>
         </div>
       </div>
