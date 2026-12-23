@@ -4,6 +4,7 @@ import { StoreProvider } from "@/components/layout/store-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PrelaunchBar } from "@/components/layout/prelaunch-bar";
+import { Tracking } from "@/components/analytics/tracking";
 import { getLaunchMode, isIndexable, isLaunchListOpen, siteUrl } from "@/lib/launch";
 import { brand } from "@/config/site";
 import { product } from "@/config/product";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main" className="flex-1">{children}</main>
           <Footer />
         </StoreProvider>
+        <Tracking />
       </body>
     </html>
   );

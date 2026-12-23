@@ -1,3 +1,4 @@
+import { CookieSettings } from "@/components/analytics/cookie-settings";
 import Link from "next/link";
 import { Logo } from "./logo";
 import { brand, social, support } from "@/config/site";
@@ -67,6 +68,7 @@ export async function Footer() {
               {g.links.map((l) => (
                 <li key={l.href}><Link href={l.href} className="text-muted transition-colors hover:text-paper">{l.label}</Link></li>
               ))}
+              {g.title === "Policies" && <CookieSettings className="text-muted transition-colors hover:text-paper" />}
             </ul>
           </nav>
         ))}
