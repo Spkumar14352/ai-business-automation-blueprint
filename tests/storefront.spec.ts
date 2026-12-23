@@ -312,3 +312,17 @@ test.describe("conversion polish", () => {
     await expect(ch.getByText("Pages 4–8 · 5 pages")).toBeHidden();
   });
 });
+
+test("optional checkout add-on preview is separate from the Blueprint bundle", async ({ page }) => {
+  await page.goto("/");
+  const addon = page.locator("#checkout-addon");
+  // Shown only while the central checkout offers the add-on; hidden when it is off or unreachable.
+  if ((await addon.count()) === 0) return;
+  await expect(addon.getByText("Optional add-on", { exact: true })).toBeVisible();
+  await expect(addon.getByText("Not included in the Blueprint")).toBeVisible();
+  await expect(addon.locator("h2")).toContainText(/\+₹\d+/);
+  await expect(addon.locator("img")).toHaveAttribute("alt", /Template Kit/);
+  // Never listed among the bundle contents or bonuses.
+  await expect(page.locator("#pricing")).not.toContainText("Template Kit");
+  await expect(page.locator("#checkout-addon a, #checkout-addon button")).toHaveCount(0);
+});

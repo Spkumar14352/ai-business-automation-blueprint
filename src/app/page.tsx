@@ -16,6 +16,7 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { Audience } from "@/components/landing/audience";
 import { AboutAuthor } from "@/components/landing/about-author";
 import { Pricing } from "@/components/landing/pricing";
+import { CheckoutAddon } from "@/components/landing/checkout-addon";
 import { Trust } from "@/components/landing/trust";
 import { Faq } from "@/components/landing/faq";
 import { FinalCta } from "@/components/landing/final-cta";
@@ -66,6 +67,7 @@ export default function Home() {
       <Audience />
       <AboutAuthor />
       <Pricing counts={counts} />
+      <CheckoutAddon />
       <Trust />
       <Faq items={faqItems()} />
       <FinalCta />
